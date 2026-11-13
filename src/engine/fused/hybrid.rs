@@ -510,7 +510,14 @@ impl Lexer {
         groups.sort_by_key(|g| (g.head, g.exc, Reverse(g.support), g.morphs));
         groups.truncate(cap);
         let unknown_chars = groups.first()?.head;
-        let all: Vec<Vec<Segment>> = groups.into_iter().map(|g| g.segs).collect();
+        let mut all: Vec<Vec<Segment>> = groups.into_iter().map(|g| g.segs).collect();
+        // Pieces depend only on the stem's spelling, so they are cut once
+        // per kept reading, not once per candidate.
+        for seg in all.iter_mut().flatten() {
+            if let Segment::Unknown { surface, pieces, .. } = seg {
+                *pieces = self.trie.tokenize(surface);
+            }
+        }
         let segments = all.first()?.clone();
         Some(WordOutput::Hybrid { segments, all, unknown_chars })
     }
@@ -576,7 +583,7 @@ impl Lexer {
             }
         };
         let surface = w.span(a, b).to_string();
-        let pieces = self.trie.tokenize(&surface);
-        Some((entry, Segment::Unknown { start: a, end: b, surface, lemma, guess, pieces }))
+        // `pieces` is filled in by `hybrid_parse` for the readings it keeps.
+        Some((entry, Segment::Unknown { start: a, end: b, surface, lemma, guess, pieces: Vec::new() }))
     }
 }

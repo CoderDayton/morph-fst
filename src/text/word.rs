@@ -96,7 +96,7 @@ impl Word {
         let parts = &self.parts;
         match &mut self.detail {
             WordOutput::Analyzed { best, all } => {
-                if let Some(i) = all.iter().position(|a| a.iter().map(known).eq(parts.iter().cloned())) {
+                if let Some(i) = all.iter().position(|a| a.len() == parts.len() && a.iter().zip(parts).all(|(m, p)| is_morph(m, p))) {
                     all[..=i].rotate_right(1);
                     if let Some(a) = all.first() {
                         *best = a.clone();
@@ -104,7 +104,7 @@ impl Word {
                 }
             }
             WordOutput::Hybrid { segments, all, .. } => {
-                if let Some(i) = all.iter().position(|r| r.iter().map(segment).eq(parts.iter().cloned())) {
+                if let Some(i) = all.iter().position(|r| r.len() == parts.len() && r.iter().zip(parts).all(|(s, p)| is_segment(s, p))) {
                     all[..=i].rotate_right(1);
                     if let Some(r) = all.first() {
                         *segments = r.clone();
@@ -205,14 +205,14 @@ impl fmt::Display for Word {
 /// merely looks inflected is a lexicalization).
 pub(crate) struct Policy<'a> {
     derivation: &'a [String],
-    open: Vec<String>,
+    open: Vec<&'a str>,
     context: &'a [crate::spec::ContextRule],
     prefer_inflection: bool,
 }
 
 impl<'a> Policy<'a> {
     pub(crate) fn of(mt: &'a crate::morphotactics::Morphotactics) -> Self {
-        let mut open: Vec<String> = mt.classes.iter().filter_map(|c| c.open_tag.clone()).collect();
+        let mut open: Vec<&str> = mt.classes.iter().filter_map(|c| c.open_tag.as_deref()).collect();
         open.sort();
         open.dedup();
         Policy { derivation: &mt.derivation, open, context: &mt.context, prefer_inflection: mt.prefer_inflection }
@@ -233,19 +233,18 @@ impl<'a> Policy<'a> {
                 continue;
             }
             // Each word's class is read once, not once per rule.
-            let view = |n: &'_ Word| (self.class(&n.parts).to_string(), n.lemma().to_string(), n.text.clone());
-            let (left, right) = (i.checked_sub(1).and_then(|j| words.get(j)).map(view), words.get(i + 1).map(view));
-            let me = view(w);
+            let (left, right) = (i.checked_sub(1).and_then(|j| words.get(j)).map(|n| self.view(n)), words.get(i + 1).map(|n| self.view(n)));
+            let me = self.view(w);
             let mut chosen = None;
             for rule in self.context {
                 let near = if rule.before { &right } else { &left };
                 if !near.as_ref().is_some_and(|(c, l, t)| sel(&rule.near, c, l, t)) {
                     continue;
                 }
-                if sel(&rule.prefer, &me.0, &me.1, &me.2) {
+                if sel(&rule.prefer, me.0, me.1, me.2) {
                     break;
                 }
-                if !rule.over.is_empty() && !sel(&rule.over, &me.0, &me.1, &me.2) {
+                if !rule.over.is_empty() && !sel(&rule.over, me.0, me.1, me.2) {
                     continue;
                 }
                 chosen = w.others.iter().position(|r| sel(&rule.prefer, self.class(r), &whole_lemma(r, self.derivation), &w.text));
@@ -255,6 +254,11 @@ impl<'a> Policy<'a> {
                 w.promote(k, self.derivation);
             }
         }
+    }
+
+    /// A word's best reading as (class, lemma, text), for the context rules.
+    fn view<'p>(&self, n: &'p Word) -> (&'p str, &'p str, &'p str) {
+        (self.class(&n.parts), n.lemma(), &n.text)
     }
 
     /// A reading's class: the tag of its last derivation after the stem, or
@@ -271,7 +275,7 @@ impl<'a> Policy<'a> {
     /// (`OPTION prefer_inflection false`). Order is otherwise kept.
     fn rank(&self, readings: &mut [Vec<Part>]) {
         let inflected = |r: &[Part]| r.len() >= 2 && r.last().is_some_and(|p| p.known && !derivational(&p.tag, self.derivation));
-        let lexicalized = |r: &[Part]| matches!(r, [p] if p.known && self.open.contains(&p.tag));
+        let lexicalized = |r: &[Part]| matches!(r, [p] if p.known && self.open.contains(&p.tag.as_str()));
         if self.prefer_inflection && readings.iter().any(|r| inflected(r)) {
             readings.sort_by_key(|r| lexicalized(r));
         }
@@ -313,6 +317,19 @@ fn whole_lemma(parts: &[Part], listed: &[String]) -> String {
 
 fn known(m: &crate::output::Morph) -> Part {
     Part { text: m.surface.clone(), lemma: m.lemma.clone(), tag: m.tag.clone(), known: true }
+}
+
+/// Whether `p` is what [`known`] makes of `m`, without building it.
+fn is_morph(m: &crate::output::Morph, p: &Part) -> bool {
+    p.known && p.text == m.surface && p.lemma == m.lemma && p.tag == m.tag
+}
+
+/// Whether `p` is what [`segment`] makes of `s`, without building it.
+fn is_segment(s: &Segment, p: &Part) -> bool {
+    match s {
+        Segment::Morph(m) => is_morph(m, p),
+        Segment::Unknown { surface, lemma, guess, .. } => !p.known && p.text == *surface && p.lemma == *lemma && p.tag == *guess,
+    }
 }
 
 fn segment(s: &Segment) -> Part {

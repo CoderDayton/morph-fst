@@ -19,6 +19,18 @@ fn messy_english_splits_the_way_a_reader_would() {
     );
 }
 
+/// Each token looks only at its own word, so time grows with the text, not
+/// with its square: 240k tokens take milliseconds, where a scan that reread
+/// the rest of the text per token took most of a minute.
+#[test]
+fn long_text_takes_linear_time() {
+    let text = "Don't re-read the rest, e.g. x@y.com or $4.50! ".repeat(16_000);
+    let start = std::time::Instant::now();
+    let tokens = tokenize(&text);
+    assert_eq!(tokens.len(), 16_000 * texts("Don't re-read the rest, e.g. x@y.com or $4.50! ").len());
+    assert!(start.elapsed() < std::time::Duration::from_secs(3), "tokenize took {:?}", start.elapsed());
+}
+
 #[test]
 fn every_token_has_a_class() {
     let class = |s: &str| tokenize(s).first().map(|t| t.class());

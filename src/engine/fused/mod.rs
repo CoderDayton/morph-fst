@@ -220,7 +220,30 @@ impl Lexer {
                 chunks.zip(handles).flat_map(|(c, h)| h.join().unwrap_or_else(|_| lex_all(c))).collect()
             })
         };
-        words.iter().zip(slots).map(|(&w, i)| outs.get(i).cloned().unwrap_or_else(|| self.lex(w, mode))).collect()
+        // A repeated word gets a clone; the last use takes the output itself.
+        let mut uses = vec![0usize; outs.len()];
+        for &i in &slots {
+            if let Some(u) = uses.get_mut(i) {
+                *u += 1;
+            }
+        }
+        let mut outs: Vec<Option<WordOutput>> = outs.into_iter().map(Some).collect();
+        words
+            .iter()
+            .zip(slots)
+            .map(|(&w, i)| {
+                let last = uses.get_mut(i).is_some_and(|u| {
+                    *u = u.saturating_sub(1);
+                    *u == 0
+                });
+                let out = match outs.get_mut(i) {
+                    Some(slot) if last => slot.take(),
+                    Some(slot) => slot.clone(),
+                    None => None,
+                };
+                out.unwrap_or_else(|| self.lex(w, mode))
+            })
+            .collect()
     }
 
     /// A lexer drafted straight from [UniMorph](https://unimorph.github.io)

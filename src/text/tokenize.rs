@@ -193,6 +193,7 @@ fn symbol_len(rest: &str) -> usize {
 /// belong inside a word (`4.50`, `1,000`, `o'clock`). Stops before an English
 /// clitic so `Smith's` is `Smith` + `'s`.
 fn word_len(rest: &str, apostrophe_in_words: bool) -> (usize, Class) {
+    let rest = chunk(rest);
     let chars: Vec<(usize, char)> = rest.char_indices().collect();
     let at = |k: usize| chars.get(k).map(|&(_, c)| c);
     let is_word = |c: char| !c.is_whitespace() && !is_punct(c) && !is_symbol(c);
@@ -224,6 +225,12 @@ fn word_len(rest: &str, apostrophe_in_words: bool) -> (usize, Class) {
     (end, class)
 }
 
+/// `rest` up to its first whitespace. No token crosses whitespace, so a
+/// token is found by reading its own chunk, not the rest of the text.
+fn chunk(rest: &str) -> &str {
+    rest.get(..rest.find(char::is_whitespace).unwrap_or(rest.len())).unwrap_or(rest)
+}
+
 /// The alphanumeric run starting at char index `from`, lowercased.
 fn tail(chars: &[(usize, char)], from: usize) -> String {
     chars.iter().skip(from).map(|&(_, c)| c).take_while(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
@@ -240,6 +247,7 @@ fn is_clitic_tail(chars: &[(usize, char)], from: usize) -> bool {
 
 /// `'s`, `n't` and friends, only reached right after a word.
 fn clitic_len(rest: &str) -> Option<usize> {
+    let rest = chunk(rest);
     let chars: Vec<(usize, char)> = rest.char_indices().collect();
     let first = chars.first().map(|&(_, c)| c)?;
     let (apostrophe_at, want_t) = if is_apostrophe(first) {
