@@ -76,6 +76,7 @@ LEXICON Root
   0 Closed ;
   0 Irregular ;
   0 Adverbs ;
+  0 Unchanged ;
 
 LEXICON Stems
   0 NounStems ;
@@ -368,6 +369,49 @@ LEXICON Closed
   been:be      V+PTCP # ;
   being:be     V+PROG # ;
   well:good    ADV    # ;
+  sooner:soon  ADV+CMP # ;
+  soonest:soon ADV+SUP # ;
+  whoever      PRON   # ;
+  versus       PREP   # ;
+  vs:versus    PREP   # ;
+  ! months and weekdays: ESDB lists them capitalized, so the generator
+  ! skips them (may and march are already a modal and a noun)
+  january      N      # ;
+  february     N      # ;
+  april        N      # ;
+  june         N      # ;
+  july         N      # ;
+  august       N      # ;
+  september    N      # ;
+  october      N      # ;
+  november     N      # ;
+  december     N      # ;
+  monday       N      NounInfl ;
+  tuesday      N      NounInfl ;
+  wednesday    N      NounInfl ;
+  thursday     N      NounInfl ;
+  friday       N      NounInfl ;
+  saturday     N      NounInfl ;
+  sunday       N      NounInfl ;
+  ! clock words and everyday abbreviations
+  pm           N      # ;
+  o'clock      ADV    # ;
+  tv           N      NounInfl ;
+  ok           ADJ    # ;
+  ! plurals of number words and pro-forms
+  hundreds:hundred   N+PL # ;
+  thousands:thousand N+PL # ;
+  millions:million   N+PL # ;
+  billions:billion   N+PL # ;
+  ones:one     N+PL   # ;
+  others:other N+PL   # ;
+  ! interjections and fillers
+  hi           INTJ   # ;
+  hey          INTJ   # ;
+  lol          INTJ   # ;
+  haha         INTJ   # ;
+  uh           INTJ   # ;
+  um           INTJ   # ;
 
 !@GENERATED
 

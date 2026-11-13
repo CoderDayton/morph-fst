@@ -64,7 +64,7 @@ flowchart LR
 `examples/build_english.rs` fits the two together:
 
 1. Each lemma gets the class and spelling-rule flag that reproduce its ESDB inflections. The lexer itself checks every candidate: `stop` → `@double`, `panic` → `@ck`, `knife` → `@ves`.
-2. Forms no class reproduces are listed whole (*went*, *mice*, *better*): 1,521 of them.
+2. Forms no class reproduces are listed whole (*went*, *mice*, *better*): 1,627 of them, every accepted alternative included (*proved* and *proven*).
 3. A verb takes `-ment`, `-ion`, `-ation` or `-able` only when ESDB has the derived word (*movement* → `move` gets `-ment`).
 4. Words the grammar derives transparently from another stem are left to the grammar (*happiness*, *unhappy*, *quickly*): 7,673 of them.
 

@@ -72,6 +72,8 @@ struct Word {
     lemma: String,
     pos: Pos,
     forms: BTreeMap<Slot, String>,
+    /// Other accepted spellings of a slot: `(rabbit | rabbits*)`, `(proved | proven)`.
+    alts: BTreeMap<Slot, Vec<String>>,
 }
 
 /// One line of `scowl-pre.txt`: `SIZE ...: [VARIANTS: ]LEMMA <POS[/CLASS]> [{SENSE}] [(USAGE)][: FORMS]`.
@@ -157,6 +159,33 @@ fn pick_form(slot: &str) -> Option<String> {
     Some(bare.to_string())
 }
 
+/// Every American spelling of one form slot that [`pick_form`] would accept,
+/// and its unmarked-region variants (`?: gotten`, `.: proven`).
+fn pick_forms(slot: &str) -> Vec<String> {
+    let alts: Vec<&str> = match slot.strip_prefix('(').and_then(|s| s.strip_suffix(')')) {
+        Some(inner) => inner.split(" | ").collect(),
+        None => vec![slot],
+    };
+    alts.into_iter()
+        .filter_map(|a| match a.rsplit_once(": ") {
+            Some((info, w)) => (american(info) || matches!(info.trim(), "?" | ".")).then_some(w),
+            None => Some(a),
+        })
+        .filter_map(|word| {
+            let bare = word.trim().trim_end_matches(['*', '-', '†']);
+            (!bare.is_empty() && bare != "-" && !bare.ends_with(['~', '!', '@'])).then(|| bare.to_string())
+        })
+        .collect()
+}
+
+fn add_alts(alts: &mut Vec<String>, all: Vec<String>) {
+    for a in all {
+        if !a.contains('\'') && !alts.contains(&a) {
+            alts.push(a);
+        }
+    }
+}
+
 /// Parse ESDB open-class lemmas of size `max` or less (lower-case, American).
 fn parse(esdb: &str, max: u32) -> Vec<Word> {
     let mut words: Vec<Word> = Vec::new();
@@ -180,14 +209,22 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
             let Some(pos) = pos.filter(|_| ok) else { continue };
             let key = (l.lemma.to_string(), pos, l.sense.to_string());
             let id = *index.entry(key).or_insert_with(|| {
-                words.push(Word { lemma: l.lemma.to_string(), pos, forms: BTreeMap::new() });
+                words.push(Word { lemma: l.lemma.to_string(), pos, forms: BTreeMap::new(), alts: BTreeMap::new() });
                 words.len() - 1
             });
             last = Some(id);
             Some(id)
         };
         let Some(w) = id.and_then(|i| words.get_mut(i)) else { continue };
-        let forms: Vec<Option<String>> = split_forms(l.forms).into_iter().map(pick_form).collect();
+        // Each slot: its preferred form, and every accepted spelling of it.
+        let forms: Vec<(Option<String>, Vec<String>)> = split_forms(l.forms)
+            .into_iter()
+            .map(|s| {
+                let first = pick_form(s);
+                let all = if first.is_some() { pick_forms(s) } else { Vec::new() };
+                (first, all)
+            })
+            .collect();
         let slots: &[Slot] = match (w.pos, forms.len()) {
             (_, 0) => &[],
             (Pos::N, _) => &[Slot::Pl],
@@ -200,25 +237,42 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
             (Pos::Adj | Pos::Adv, _) => &[Slot::Cmp, Slot::Sup],
         };
         let forms = forms.into_iter();
-        let forms: Vec<Option<String>> = if w.pos == Pos::N {
+        let forms: Vec<(Option<String>, Vec<String>)> = if w.pos == Pos::N {
             // n0 [ns] [np] [nsp]: the plural is the first form without an apostrophe
-            forms.flatten().filter(|f| !f.contains('\'')).take(1).map(Some).collect()
+            forms.filter(|(f, _)| f.as_ref().is_some_and(|f| !f.contains('\''))).take(1).collect()
         } else {
             forms.collect()
         };
-        for (slot, form) in slots.iter().zip(forms) {
+        for (slot, (form, all)) in slots.iter().zip(forms) {
             if let Some(f) = form {
                 w.forms.entry(*slot).or_insert(f);
+                add_alts(w.alts.entry(*slot).or_default(), all);
             }
         }
     }
-    for w in &mut words {
-        if let Some(p) = w.forms.get(&Slot::Past).cloned() {
-            w.forms.entry(Slot::Ptcp).or_insert(p);
-        }
-    }
+    settle(&mut words);
     words.retain(|w| !skip_lemmas.contains(&w.lemma) || w.pos != Pos::V);
     words
+}
+
+/// A verb with no participle of its own uses its past; an alternative
+/// equal to the preferred form is dropped.
+fn settle(words: &mut [Word]) {
+    for w in words {
+        if !w.forms.contains_key(&Slot::Ptcp) {
+            if let Some(p) = w.forms.get(&Slot::Past).cloned() {
+                w.forms.insert(Slot::Ptcp, p);
+                if let Some(a) = w.alts.get(&Slot::Past).cloned() {
+                    w.alts.insert(Slot::Ptcp, a);
+                }
+            }
+        }
+        for (slot, alts) in &mut w.alts {
+            if let Some(f) = w.forms.get(slot) {
+                alts.retain(|a| a != f);
+            }
+        }
+    }
 }
 
 const NOUN_FLAGS: [&str; 4] = ["", "@ves", "@oes", "@double"];
@@ -258,10 +312,23 @@ fn full_form(form: &str, w: &Word, slot: Slot) -> String {
 #[derive(Default)]
 struct Lexicon {
     irregular: BTreeSet<String>,
+    /// Plurals spelled like the singular (`sheep`), rendered after the
+    /// stems so the singular reading comes first.
+    unchanged: BTreeSet<String>,
     stems: BTreeMap<(Pos, String), BTreeSet<String>>,
 }
 
 impl Lexicon {
+    /// List `form` whole as `w`'s `slot`.
+    fn list(&mut self, form: &str, w: &Word, slot: Slot) {
+        let line = full_form(form, w, slot);
+        if slot == Slot::Pl && form == w.lemma {
+            self.unchanged.insert(line);
+        } else {
+            self.irregular.insert(line);
+        }
+    }
+
     fn render(&self, grammar: &str) -> morph_fst::Result<String> {
         let mut out = vec!["! ---------------------------------------------------------------------".to_string()];
         out.push("!  Generated from ESDB: irregular forms, adverbs, open-class stems".into());
@@ -274,6 +341,9 @@ impl Lexicon {
             out.push(format!("LEXICON {name}"));
             out.extend(self.stems.iter().filter(|((p, _), _)| *p == pos).flat_map(|(_, lines)| lines.iter().cloned()));
         }
+        out.push(String::new());
+        out.push("LEXICON Unchanged".into());
+        out.extend(self.unchanged.iter().cloned());
         let generated = out.join("\n") + "\n";
         if !grammar.contains("!@GENERATED") {
             return Err(morph_fst::Error::Io("grammar has no !@GENERATED marker".into()));
@@ -300,7 +370,7 @@ impl Evidence {
     fn collect(lx: &morph_fst::Lexer, words: &[Word]) -> Evidence {
         let mut parses = BTreeMap::new();
         for w in words {
-            for s in std::iter::once(&w.lemma).chain(w.forms.values()) {
+            for s in std::iter::once(&w.lemma).chain(w.forms.values()).chain(w.alts.values().flatten()) {
                 if !parses.contains_key(s) {
                     parses.insert(s.clone(), analyses(lx, s));
                 }
@@ -320,7 +390,11 @@ impl Evidence {
     /// Does the probe stem `tag` inflect `w` into its attested `slot` form?
     /// `None` when ESDB lists no such form.
     fn inflects(&self, w: &Word, tag: &str, slot: Slot) -> Option<bool> {
-        let form = w.forms.get(&slot)?;
+        self.inflects_as(w, tag, slot, w.forms.get(&slot)?)
+    }
+
+    /// [`inflects`](Self::inflects) for one given spelling of the slot.
+    fn inflects_as(&self, w: &Word, tag: &str, slot: Slot, form: &str) -> Option<bool> {
         let all = self.parses.get(form)?;
         Some(all.iter().any(|a| {
             a.len() == 2
@@ -335,13 +409,21 @@ impl Evidence {
 }
 
 fn fit_noun(w: &Word, ev: &Evidence, lex: &mut Lexicon) -> (&'static str, &'static str) {
-    let Some(pl) = w.forms.get(&Slot::Pl) else { return ("NounCont", "") };
-    match NOUN_FLAGS.into_iter().find(|f| ev.inflects(w, &probe_tag(Pos::N, "NounCont", f), Slot::Pl) == Some(true)) {
-        Some(f) => ("NounCont", f),
-        None => {
-            lex.irregular.insert(full_form(pl, w, Slot::Pl));
-            ("NounNoPl", "")
+    let plurals: Vec<&String> = w.forms.get(&Slot::Pl).into_iter().chain(w.alts.get(&Slot::Pl).into_iter().flatten()).collect();
+    if plurals.is_empty() {
+        return ("NounCont", "");
+    }
+    let regular = |f: &str, pl: &str| ev.inflects_as(w, &probe_tag(Pos::N, "NounCont", f), Slot::Pl, pl) == Some(true);
+    // The class follows whichever listed plural is regular; the rest are listed whole.
+    let flag = NOUN_FLAGS.into_iter().find(|f| plurals.iter().any(|pl| regular(f, pl)));
+    for pl in plurals {
+        if !flag.is_some_and(|f| regular(f, pl)) {
+            lex.list(pl, w, Slot::Pl);
         }
+    }
+    match flag {
+        Some(f) => ("NounCont", f),
+        None => ("NounNoPl", ""),
     }
 }
 
@@ -360,7 +442,13 @@ fn fit_verb(w: &Word, ev: &Evidence, lex: &mut Lexicon) -> (&'static str, &'stat
     for s in slots {
         let listed = if matches!(s, Slot::Past | Slot::Ptcp) { irregular } else { !regular(s) };
         if let Some(f) = w.forms.get(&s).filter(|_| listed) {
-            lex.irregular.insert(full_form(f, w, s));
+            lex.list(f, w, s);
+        }
+        for a in w.alts.get(&s).into_iter().flatten() {
+            let generated = ev.inflects_as(w, &tag, s, a) == Some(true) && !(irregular && matches!(s, Slot::Past | Slot::Ptcp));
+            if !generated {
+                lex.list(a, w, s);
+            }
         }
     }
     if irregular {
@@ -384,13 +472,20 @@ fn fit_adj(w: &Word, ev: &Evidence, lex: &mut Lexicon) -> (&'static str, &'stati
     let regular = ADJ_FLAGS
         .into_iter()
         .find(|f| slots.iter().all(|&s| ev.inflects(w, &probe_tag(Pos::Adj, "AdjInfl", f), s) != Some(false)));
+    for s in slots {
+        for a in w.alts.get(&s).into_iter().flatten() {
+            if !regular.is_some_and(|f| ev.inflects_as(w, &probe_tag(Pos::Adj, "AdjInfl", f), s, a) == Some(true)) {
+                lex.list(a, w, s);
+            }
+        }
+    }
     match regular {
         Some(f) if ev.derives(w, &probe_tag(Pos::Adj, "AdjEn", f), &["VBZ"]) => ("AdjEn", f),
         Some(f) => ("AdjInfl", f),
         None => {
             for s in slots {
                 if let Some(f) = w.forms.get(&s) {
-                    lex.irregular.insert(full_form(f, w, s));
+                    lex.list(f, w, s);
                 }
             }
             ("AdjDerivInfl", "")
@@ -509,7 +604,7 @@ fn build(grammar: &str, esdb: &str, max_size: u32) -> morph_fst::Result<String> 
         count(Pos::V),
         count(Pos::Adj),
         count(Pos::Adv),
-        lex.irregular.len(),
+        lex.irregular.len() + lex.unchanged.len(),
         derived.len()
     );
     Ok(HEADER.to_string() + &lex.render(grammar)?)
@@ -589,6 +684,12 @@ mod tests {
 
 35 [12dicts]: B C D: colour <n>
 35 [12dicts]: A Cv DV: color <n>: colors
+
+35 [12dicts]: rabbit <n>: (rabbit | rabbits*)
+
+35 [12dicts]: sheep <n>: sheep
+
+35 [12dicts]: prove <v>: proved, (proved | .: proven), proving, proves
 ";
 
     fn spec() -> String {
@@ -631,6 +732,22 @@ mod tests {
         ] {
             assert!(has(&s, line), "missing `{line}` in\n{s}");
         }
+    }
+
+    #[test]
+    fn every_listed_alternative_is_kept() {
+        let s = spec();
+        for line in ["rabbit N NounCont ;", "rabbit N+PL # ;", "sheep N NounNoPl ;", "sheep N+PL # ;", "proven:prove V+PTCP # ;"] {
+            assert!(has(&s, line), "missing `{line}` in\n{s}");
+        }
+        assert!(!has(&s, "proved:prove V+PTCP # ;"), "regular form listed");
+        let lx = morph_fst::Lexer::compile(&s).unwrap_or_else(|e| panic!("{e}"));
+        let best = |w: &str| lx.analyze(w).tokens();
+        assert_eq!(best("rabbits"), ["rabbit<N>", "s<PL>"]);
+        assert_eq!(best("proven"), ["prove<V+PTCP>"]);
+        // An unchanged plural never outranks the singular.
+        assert_eq!(best("rabbit"), ["rabbit<N>"]);
+        assert_eq!(best("sheep"), ["sheep<N>"]);
     }
 
     #[test]
