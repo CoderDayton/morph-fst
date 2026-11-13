@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>morph-fst showcase</title>
+<style>
+:root {
+  --bg: #f6f4ef; --panel: #fffdf9; --ink: #1d1b18; --muted: #6a655c; --line: #e2ddd2;
+  --code-bg: #f0ece3; --accent: #0f6e63; --accent-soft: #d9efeb;
+  --stem: #dcebff; --stem-ink: #12407a;
+  --pfx: #f3e2ff; --pfx-ink: #5a2386;
+  --sfx: #dff3dd; --sfx-ink: #1f5a23;
+  --guess: #fff0cf; --guess-ink: #7a4b00;
+  --lit: #ebe7df; --lit-ink: #4d4941;
+  --bad: #ffe0dc; --bad-ink: #8a2318;
+  --kw: #8a2a6b; --str: #0f6e63; --com: #8b857a; --num: #a04a00;
+  --nav-bg: rgba(246, 244, 239, 0.72); --nav-edge: rgba(255, 255, 255, 0.6);
+  --shadow: 0 1px 2px rgba(40, 30, 10, 0.04), 0 8px 24px rgba(40, 30, 10, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e9e6df; --muted: #9c978c; --line: #2e3238;
+    --code-bg: #121417; --accent: #5fd0c0; --accent-soft: #173a36;
+    --stem: #1b3252; --stem-ink: #b5d3ff;
+    --pfx: #3a2350; --pfx-ink: #e0bdff;
+    --sfx: #1d3a20; --sfx-ink: #b4e6b6;
+    --guess: #46350f; --guess-ink: #ffd98a;
+    --lit: #2a2d32; --lit-ink: #c3beb3;
+    --bad: #4a1f1a; --bad-ink: #ffb4aa;
+    --kw: #e3a1d0; --str: #7fdccf; --com: #7d786e; --num: #f0a868;
+    --nav-bg: rgba(21, 23, 26, 0.72); --nav-edge: rgba(255, 255, 255, 0.06);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 100%/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 5.5rem 0 1.5rem; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 700; line-height: 1.02; margin: 0 0 1rem; letter-spacing: -0.035em; }
+.lede { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.4; letter-spacing: -0.01em; color: var(--muted); max-width: 40ch; margin: 0 0 2.5rem; }
+.hero {
+  display: grid; gap: 0.9rem; background: var(--panel);
+  border-radius: 1.25rem; padding: 1.5rem; box-shadow: var(--shadow);
+}
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hero-row .src { font: 600 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; min-width: 12ch; }
+.hero-row .note { color: var(--muted); font-size: 0.9rem; }
+.arrow { color: var(--muted); }
+/* Translucent chrome: content scrolls under it; a soft fade replaces a hard divider. */
+nav.toc {
+  position: sticky; top: 0; z-index: 5; margin-top: 1.75rem; background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid var(--nav-edge);
+}
+nav.toc::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1rem; pointer-events: none;
+  background: linear-gradient(var(--nav-bg), transparent);
+}
+nav.toc .wrap { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+nav.toc .wrap::-webkit-scrollbar { display: none; }
+nav.toc a {
+  white-space: nowrap; text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500;
+  padding: 0.4rem 0.8rem; border-radius: 999px;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 100ms ease-out;
+}
+nav.toc a:hover { color: var(--ink); }
+nav.toc a:active { transform: scale(0.97); }
+nav.toc a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+nav.toc a:focus-visible, footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section.case { padding: 5rem 0 0.5rem; scroll-margin-top: 3.5rem; }
+.eyebrow { font-size: 0.8125rem; font-weight: 600; color: var(--accent); letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.1; margin: 0.35rem 0 0.9rem; letter-spacing: -0.025em; max-width: 22ch; text-wrap: balance; }
+.case > p { max-width: 64ch; margin: 0 0 1.75rem; font-size: 1.0625rem; color: var(--muted); }
+.case > p strong, .case > p em { color: var(--ink); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--panel); border-radius: 1.25rem; overflow: hidden; box-shadow: var(--shadow); }
+.card h3 { margin: 0; padding: 1rem 1.25rem 0.6rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
+.card .body { padding: 0.25rem 1.25rem 1.25rem; }
+.card > pre:last-child { border-radius: 0 0 1.25rem 1.25rem; }
+pre {
+  margin: 0; padding: 1rem 1.25rem; background: var(--code-bg); overflow-x: auto;
+  font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4;
+}
+pre .kw { color: var(--kw); } pre .str { color: var(--str); } pre .com { color: var(--com); font-style: italic; } pre .num { color: var(--num); }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
+p code, li code, td code { background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.chip {
+  font: 0.8125rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 0.2rem 0.55rem; border-radius: 0.5rem;
+  background: var(--lit); color: var(--lit-ink); white-space: nowrap;
+}
+.hero .chip { font-size: 0.95rem; padding: 0.3rem 0.7rem; border-radius: 0.6rem; }
+.chip small { opacity: 0.7; font-size: 0.78em; margin-left: 4px; }
+.chip.stem { background: var(--stem); color: var(--stem-ink); }
+.chip.pfx { background: var(--pfx); color: var(--pfx-ink); }
+.chip.sfx { background: var(--sfx); color: var(--sfx-ink); }
+.chip.guess { background: var(--guess); color: var(--guess-ink); outline: 1px dashed currentColor; outline-offset: -1px; }
+.chip.bad { background: var(--bad); color: var(--bad-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2.5rem 0 0; font-size: 0.85rem; color: var(--muted); align-items: center; }
+.rows { display: grid; gap: 12px; }
+.row .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.row .label b { color: var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.01em; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.mono, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+.miss { color: var(--bad-ink); background: var(--bad); padding: 1px 7px; border-radius: 6px; font-size: 0.82rem; white-space: nowrap; }
+.hit { color: var(--sfx-ink); background: var(--sfx); padding: 1px 7px; border-radius: 6px; font-size: 0.82rem; white-space: nowrap; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 18px; }
+.flow .step { flex: 1 1 200px; background: var(--panel); border-radius: 1rem; padding: 0.85rem 1.1rem; box-shadow: var(--shadow); }
+.flow .step b { display: block; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.01em; margin-bottom: 0.15rem; }
+.flow .step span { font: 0.86rem ui-monospace, Menlo, Consolas, monospace; }
+.flow .sep { align-self: center; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.stat { background: var(--code-bg); border-radius: 10px; padding: 10px 12px; }
+.stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+.note { font-size: 0.88rem; color: var(--muted); margin: 12px 0 0; }
+.gloss { display: grid; gap: 14px; }
+.gloss .w { font: 600 1.15rem ui-monospace, Menlo, Consolas, monospace; }
+.gloss .m { color: var(--muted); font: 400 0.875rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin-left: 0.35rem; }
+.gloss .w { margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+.keys { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 0.15rem; }
+footer { margin: 5rem 0 3rem; color: var(--muted); font-size: 0.875rem; }
+footer p { max-width: 70ch; }
+@media (max-width: 860px) { header.top { padding-top: 3.5rem; } section.case { padding-top: 3.5rem; } }
+@media (prefers-reduced-motion: reduce) { nav.toc a { transition: none; } nav.toc a:active { transform: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  nav.toc { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  nav.toc { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--ink); }
+  .card, .hero, .flow .step { box-shadow: none; border: 1px solid var(--ink); }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>morph-fst showcase</h1>
+    <p class="lede">morph-fst tells you what a word is made of. Six things you can build on that, each with the code and the output it printed.</p>
+    <div class="hero">
+      <div class="hero-row"><span class="src">unhappiest</span><span class="arrow">→</span>
+        <span class="chips"><span class="chip pfx">un<small>PFX:NEG</small></span><span class="chip stem">happy<small>ADJ</small></span><span class="chip sfx">est<small>SUP</small></span></span>
+        <span class="note">in the grammar</span></div>
+      <div class="hero-row"><span class="src">evlerimizden</span><span class="arrow">→</span>
+        <span class="chips"><span class="chip stem">ev<small>N</small></span><span class="chip sfx">ler<small>PL</small></span><span class="chip sfx">imiz<small>P1PL</small></span><span class="chip sfx">den<small>ABL</small></span></span>
+        <span class="note">Turkish: from our houses</span></div>
+      <div class="hero-row"><span class="src">doomscrolling</span><span class="arrow">→</span>
+        <span class="chips"><span class="chip guess">doomscroll<small>?V</small></span><span class="chip sfx">ing<small>PROG</small></span></span>
+        <span class="note">never seen; the stem is guessed from known verbs</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#tokenizer">1 · LLM tokenizer</a>
+  <a href="#itn">2 · Voice notes with CLM-ITN</a>
+  <a href="#search">3 · Ticket search</a>
+  <a href="#newwords">4 · New words</a>
+  <a href="#learn">5 · Word explainer</a>
+  <a href="#conlang">6 · Game language</a>
+</div></nav>
+
+<main class="wrap">
+
+<div class="legend">
+  Colours used below:
+  <span class="chip pfx">prefix</span><span class="chip stem">stem</span><span class="chip sfx">ending</span>
+  <span class="chip guess">guessed stem</span><span class="chip">literal or subword piece</span>
+</div>
+
+<!-- 1 -->
+<section class="case" id="tokenizer">
+  <div class="eyebrow">Use case 1</div>
+  <h2>A morpheme tokenizer for training and fine-tuning LLMs</h2>
+  <p>BPE cuts words where byte statistics say to, so <code>running</code>, <code>ran</code> and <code>runners</code> can share nothing. morph-fst cuts at morpheme boundaries, and it gives you two token streams to choose from. <strong>Pieces</strong> are WordPiece-shaped and join back into the word, so they drop into an existing pipeline. <strong>Morpheme tokens</strong> are the dictionary form plus a tag, so every form of a stem shares one id and the grammar is in the token.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Implementation</h3>
+<pre><code class="rs">use morph_fst::{Lexer, Split};
+use std::collections::HashMap;
+
+struct MorphTokenizer {
+    lx: Lexer,
+    ids: HashMap&lt;String, u32&gt;,
+    pieces: Vec&lt;String&gt;,
+}
+
+impl MorphTokenizer {
+    fn new(lx: Lexer) -&gt; Self {
+        Self { lx, ids: HashMap::new(), pieces: Vec::new() }
+    }
+
+    /// Text → ids. A piece gets the next free id the first time it is seen.
+    fn encode(&amp;mut self, text: &amp;str) -&gt; Vec&lt;u32&gt; {
+        let mut out = Vec::new();
+        for piece in self.lx.split(text, Split::Pieces) {
+            let next = self.pieces.len() as u32;
+            let id = *self.ids.entry(piece.clone()).or_insert(next);
+            if id == next {
+                self.pieces.push(piece);
+            }
+            out.push(id);
+        }
+        out
+    }
+
+    /// Ids → text. `##` glues a piece to the one before it.
+    fn decode(&amp;self, ids: &amp;[u32]) -&gt; String {
+        let mut text = String::new();
+        for piece in ids.iter().filter_map(|&amp;id| self.pieces.get(id as usize)) {
+            match piece.strip_prefix("##") {
+                Some(rest) =&gt; text.push_str(rest),
+                None =&gt; {
+                    if !text.is_empty() {
+                        text.push(' ');
+                    }
+                    text.push_str(piece);
+                }
+            }
+        }
+        text
+    }
+}
+
+/// One token per morpheme, spelled as its dictionary form and tag.
+fn morpheme_stream(lx: &amp;Lexer, text: &amp;str) -&gt; Vec&lt;String&gt; {
+    lx.analyze_text(text).iter().flat_map(|word| word.tokens()).collect()
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Output</h3>
+      <div class="body rows">
+        <div class="row">
+          <div class="label"><b>encode</b> "The unhappiest runners ran homeward, doomscrolling."</div>
+          <div class="chips">
+            <span class="chip">the<small>0</small></span><span class="chip pfx">un<small>1</small></span><span class="chip stem">##happi<small>2</small></span><span class="chip sfx">##est<small>3</small></span><span class="chip stem">runner<small>4</small></span><span class="chip sfx">##s<small>5</small></span><span class="chip stem">ran<small>6</small></span><span class="chip stem">homeward<small>7</small></span><span class="chip">,<small>8</small></span><span class="chip guess">doom<small>9</small></span><span class="chip guess">##scroll<small>10</small></span><span class="chip sfx">##ing<small>11</small></span><span class="chip">.<small>12</small></span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="label"><b>encode</b> "Unhappy runners doomscrolled." reuses 6 of its 8 ids</div>
+          <div class="mono">[1, 13, 4, 5, 9, 10, 14, 12]</div>
+        </div>
+        <div class="row">
+          <div class="label"><b>decode</b> of the first line</div>
+          <div class="mono">the unhappiest runners ran homeward , doomscrolling .</div>
+        </div>
+        <div class="row">
+          <div class="label"><b>morpheme_stream</b> "Mice were running; a better mouse runs."</div>
+          <div class="chips">
+            <span class="chip stem">mouse<small>N+PL</small></span><span class="chip stem">be<small>V+PAST</small></span><span class="chip stem">run<small>V</small></span><span class="chip sfx">ing<small>PROG</small></span><span class="chip">;</span><span class="chip stem">a<small>DET</small></span><span class="chip stem">good<small>ADJ+CMP</small></span><span class="chip stem">mouse<small>N</small></span><span class="chip stem">run<small>N</small></span><span class="chip sfx">s<small>PL</small></span><span class="chip">.</span>
+          </div>
+        </div>
+        <div class="tablewrap">
+        <table>
+          <tr><th>Word</th><th>Pieces</th><th>Morpheme tokens</th></tr>
+          <tr><td class="mono">running</td><td class="mono">runn ##ing</td><td class="mono">run&lt;V&gt; ing&lt;PROG&gt;</td></tr>
+          <tr><td class="mono">ran</td><td class="mono">ran</td><td class="mono">run&lt;V+PAST&gt;</td></tr>
+          <tr><td class="mono">happiness</td><td class="mono">happi ##ness</td><td class="mono">happy&lt;ADJ&gt; ness&lt;NMLZ&gt;</td></tr>
+          <tr><td class="mono">unhappiest</td><td class="mono">un ##happi ##est</td><td class="mono">un&lt;PFX:NEG&gt; happy&lt;ADJ&gt; est&lt;SUP&gt;</td></tr>
+          <tr><td class="mono">mice</td><td class="mono">mice</td><td class="mono">mouse&lt;N+PL&gt;</td></tr>
+          <tr><td class="mono">better</td><td class="mono">better</td><td class="mono">good&lt;ADJ+CMP&gt;</td></tr>
+        </table>
+        </div>
+        <p class="note">Pieces are lowercased, so decoding gives back the words, not their capitals. An unknown stem falls back to the grammar's subword pieces and then to bytes; there is no <code>[UNK]</code>. A real tokenizer would freeze the vocabulary after the training pass instead of growing it in <code>encode</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="case" id="itn">
+  <div class="eyebrow">Use case 2 · with CLM-ITN</div>
+  <h2>Voice notes you can search by number and by word</h2>
+  <p>A speech recogniser gives you <code>five thirty pm</code> and <code>fifteen hundred dollars</code>. Nobody types a search that way. CLM-ITN writes the numbers the way people type them, and morph-fst folds the words to their dictionary form, so <code>pay $1,500</code> finds a note that said "paying fifteen hundred dollars". Both are table lookups with no model, and the two steps together took about 55 µs per note on this machine.</p>
+
+  <div class="flow">
+    <div class="step"><b>Speech text</b><span>she is paying fifteen hundred dollars a month</span></div>
+    <div class="sep">→</div>
+    <div class="step"><b>CLM-ITN</b><span>she is paying $1,500 a month</span></div>
+    <div class="sep">→</div>
+    <div class="step"><b>morph-fst terms</b><span>she be pay 1,500 a month</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Implementation</h3>
+<pre><code class="rs">use clm_itn::Normalizer;
+use morph_fst::Lexer;
+
+fn voice_notes() -&gt; morph_fst::Result&lt;()&gt; {
+    let itn = Normalizer::english();
+    let lx = Lexer::bundled("english")?;
+
+    let spoken = [
+        "remind me the dentist moved my appointment to five thirty pm on july fourth",
+        "we paid twenty five dollars for parking and the meters were broken",
+        "meeting with the designers at five thirty pm in room four oh two",
+        "the runners finished in under three hours twenty five percent faster than last year",
+        "she is paying fifteen hundred dollars a month for the apartments downtown",
+        "call the plumber back at oh seven thirty tomorrow",
+    ];
+
+    // CLM-ITN writes the numbers; morph-fst indexes the words.
+    let written: Vec&lt;String&gt; = spoken.iter().map(|note| itn.normalize(note)).collect();
+    let index = lx.index(written.iter().map(String::as_str));
+
+    for query in ["$25", "07:30", "room 402", "pay $1,500", "designer meetings 5:30"] {
+        if let Some((note, score)) = index.search(query).first() {
+            println!("{query:24} {score:.2}  {}", written[*note]);
+        }
+    }
+
+    // A spoken query goes through the same two steps.
+    let q = itn.normalize("meetings at five thirty pm");
+    println!("{q} -&gt; {:?}", index.search(&amp;q).first());
+    Ok(())
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Output</h3>
+      <div class="body">
+        <div class="tablewrap">
+        <table>
+          <tr><th>Query</th><th>Top note, after CLM-ITN</th><th>Score</th><th>Without CLM-ITN</th></tr>
+          <tr><td class="mono">$25</td><td>we paid $25 for parking and the meters were broken</td><td class="mono">1.06</td><td><span class="miss">no hit</span></td></tr>
+          <tr><td class="mono">07:30</td><td>call the plumber back at 07:30 tomorrow</td><td class="mono">2.50</td><td><span class="miss">no hit</span></td></tr>
+          <tr><td class="mono">room 402</td><td>meeting with the designers at 5:30 pm in room 402</td><td class="mono">3.06</td><td><span class="hit">1.51</span> on "room" only</td></tr>
+          <tr><td class="mono">pay $1,500</td><td>she is paying $1,500 a month for the apartments downtown</td><td class="mono">2.65</td><td>tied at 1.04 with the parking note</td></tr>
+          <tr><td class="mono">designer meetings 5:30</td><td>meeting with the designers at 5:30 pm in room 402</td><td class="mono">3.24</td><td><span class="hit">1.51</span> on the words only</td></tr>
+        </table>
+        </div>
+        <p class="note">A spoken query takes the same path: "meetings at five thirty pm" becomes <code>meetings at 5:30 pm</code> and finds the room 402 note at 3.76.</p>
+        <p class="note">All six notes after CLM-ITN:</p>
+        <div class="mono" style="font-size:0.82rem; line-height:1.7">
+          remind me the dentist moved my appointment to 5:30 pm on July 4th<br>
+          we paid $25 for parking and the meters were broken<br>
+          meeting with the designers at 5:30 pm in room 402<br>
+          the runners finished in under three hours 25% faster than last year<br>
+          she is paying $1,500 a month for the apartments downtown<br>
+          call the plumber back at 07:30 tomorrow
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="case" id="search">
+  <div class="eyebrow">Use case 3</div>
+  <h2>Support-ticket search that knows "paid" is "pay"</h2>
+  <p><code>lx.index(docs)</code> ranks documents with BM25 over dictionary forms. Queries and documents meet at the lemma, including irregular ones a stemmer cannot reach: <code>mice</code> and <code>mouse</code>, <code>paid</code> and <code>pay</code>. Three of the five queries below share no exact word with the ticket they find.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Implementation</h3>
+<pre><code class="rs">use morph_fst::Lexer;
+
+let lx = Lexer::bundled("english")?;
+let tickets = [
+    "My payment was declined twice at checkout.",
+    "How do I cancel my subscription?",
+    "The app crashes when uploading large photos.",
+    "Refunds were issued but the money never arrived.",
+    "Cancelling took three emails and a phone call.",
+    "Upload fails: photo is too big.",
+    "I paid yesterday and still see the old plan.",
+    "Mice chewed through the charging cables.",
+];
+let index = lx.index(tickets);
+
+for query in ["refund arrive", "pay", "mouse cable", "crashed upload photo", "cancel subscriptions"] {
+    println!("{query}: {:?} {:?}", lx.terms(query), index.search(query));
+}</code></pre>
+    </div>
+    <div class="card">
+      <h3>Output</h3>
+      <div class="body">
+        <div class="tablewrap">
+        <table>
+          <tr><th>Query, then its search keys</th><th>Best ticket</th><th>Exact-word match</th></tr>
+          <tr><td class="mono">refund arrive<span class="keys">refund arrive</span></td><td>Refunds were issued but the money never arrived. <span class="mono">3.41</span></td><td><span class="miss">none</span></td></tr>
+          <tr><td class="mono">pay<span class="keys">pay</span></td><td>I paid yesterday and still see the old plan. <span class="mono">1.62</span></td><td><span class="miss">none</span></td></tr>
+          <tr><td class="mono">mouse cable<span class="keys">mouse cable</span></td><td>Mice chewed through the charging cables. <span class="mono">3.83</span></td><td><span class="miss">none</span></td></tr>
+          <tr><td class="mono">crashed upload photo<span class="keys">crash upload photo</span></td><td>The app crashes when uploading large photos. <span class="mono">4.39</span><br>then: Upload fails: photo is too big. <span class="mono">2.74</span></td><td>finds only the second</td></tr>
+          <tr><td class="mono">cancel subscriptions<span class="keys">cancel subscription</span></td><td>How do I cancel my subscription? <span class="mono">3.83</span></td><td><span class="hit">same</span></td></tr>
+        </table>
+        </div>
+        <p class="note"><code>pay</code> does not return the "payment" ticket. A lemma keeps derivation, so <code>payment</code> is its own key, the same way <code>runner</code> is not <code>run</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="case" id="newwords">
+  <div class="eyebrow">Use case 4</div>
+  <h2>Counting words that are not in any dictionary yet</h2>
+  <p>Trend tracking, moderation and analytics all meet words coined last month. morph-fst reads an unknown stem against the stems it knows, so <code>rizzed</code>, <code>rizzing</code> and <code>rizz</code> count as one word, with a part of speech, and with no retraining. The stem class and spelling changes are borrowed from known words: <code>blorties</code> gets the lemma <code>blorty</code> because of <em>city</em> and <em>party</em>.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Implementation</h3>
+<pre><code class="rs">use morph_fst::{Kind, Lexer};
+
+fn new_words(lx: &amp;Lexer) {
+    for text in ["doomscrolling", "rizzed", "vibecoders", "unfriendable", "blorties"] {
+        let word = lx.analyze(text);
+        if word.kind() == Kind::Guessed {
+            let parts: Vec&lt;String&gt; = word
+                .parts()
+                .iter()
+                .map(|p| format!("{}&lt;{}&gt;", p.lemma(), p.tag()))
+                .collect();
+            println!("{text:14} lemma {:12} {}", word.lemma(), parts.join(" + "));
+        }
+    }
+}</code></pre>
+    </div>
+    <div class="card">
+      <h3>Output</h3>
+      <div class="body rows">
+        <div class="tablewrap">
+        <table>
+          <tr><th>Word</th><th>Lemma</th><th>Reading</th></tr>
+          <tr><td class="mono">doomscrolling</td><td class="mono">doomscroll</td><td><span class="chips"><span class="chip guess">doomscroll<small>?V</small></span><span class="chip sfx">ing<small>PROG</small></span></span></td></tr>
+          <tr><td class="mono">rizzed</td><td class="mono">rizz</td><td><span class="chips"><span class="chip guess">rizz<small>?V</small></span><span class="chip sfx">ed<small>PAST</small></span></span></td></tr>
+          <tr><td class="mono">vibecoders</td><td class="mono">vibecoder</td><td><span class="chips"><span class="chip guess">vibecoder<small>?N</small></span><span class="chip sfx">s<small>PL</small></span></span></td></tr>
+          <tr><td class="mono">unfriendable</td><td class="mono">unfriendable</td><td><span class="chips"><span class="chip pfx">un<small>PFX:REV</small></span><span class="chip guess">friend<small>?V</small></span><span class="chip sfx">able<small>ABLE</small></span></span></td></tr>
+          <tr><td class="mono">blorties</td><td class="mono">blorty</td><td><span class="chips"><span class="chip guess">blorty<small>?N</small></span><span class="chip sfx">s<small>PL</small></span></span></td></tr>
+        </table>
+        </div>
+        <div class="row">
+          <div class="label"><b>analyze_text</b> "They visited Blorfing yesterday and yeeted 3 glorpy widgets."</div>
+          <div class="chips">
+            <span class="chip stem">they<small>Known</small></span><span class="chip stem">visit<small>Known</small></span><span class="chip">blorfing<small>Name</small></span><span class="chip stem">yesterday<small>Known</small></span><span class="chip stem">and<small>Known</small></span><span class="chip guess">yeet<small>Guessed</small></span><span class="chip">3<small>Literal</small></span><span class="chip guess">glorpy<small>Guessed</small></span><span class="chip stem">widget<small>Known</small></span><span class="chip">.<small>Literal</small></span>
+          </div>
+        </div>
+        <p class="note">Every other reading is kept in <code>word.alternatives()</code>, best first. For <code>blorties</code> the next ones are <code>blorty&lt;V&gt; s&lt;3SG&gt;</code> and <code>blortie&lt;N&gt; s&lt;PL&gt;</code>. A capitalised unknown word in mid-sentence is a name and is kept whole. <code>Mode::Strict</code> turns guessing off and returns plain pieces: <code>doom ##scroll ##ing</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="case" id="learn">
+  <div class="eyebrow">Use case 5</div>
+  <h2>A word explainer for language learners</h2>
+  <p>Tap a word in a reader app and see what it is built from. The bundled Turkish, Korean, Spanish and French grammars carry full lexicons, so one function covers all of them. Each part comes with its written form, its dictionary form and a grammatical tag the app can turn into a plain-language gloss.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Implementation</h3>
+<pre><code class="rs">use morph_fst::Lexer;
+
+fn explain(lang: &amp;str, text: &amp;str) -&gt; morph_fst::Result&lt;()&gt; {
+    let lx = Lexer::bundled(lang)?;
+    let word = lx.analyze(text);
+    println!("{text} ({lang}), dictionary form: {}", word.lemma());
+    for part in word.parts() {
+        println!("  {:8} {}", part.text(), part.tag());
+    }
+    Ok(())
+}
+
+explain("turkish", "evlerimizden")?;
+explain("korean", "갔어요")?;</code></pre>
+<pre style="border-top:1px solid var(--line)">evlerimizden (turkish), dictionary form: ev
+  ev       N
+  ler      PL
+  imiz     P1PL
+  den      ABL
+갔어요 (korean), dictionary form: 가
+  가       V
+  ᆻ        PST
+  어요     POL</pre>
+    </div>
+    <div class="card">
+      <h3>More words, same call</h3>
+      <div class="body gloss">
+        <div>
+          <div class="w">gelmiyorum <span class="m">Turkish · I am not coming</span></div>
+          <div class="chips"><span class="chip stem">gel<small>V</small></span><span class="chip sfx">m<small>NEG</small></span><span class="chip sfx">iyor<small>PROG</small></span><span class="chip sfx">um<small>1SG</small></span></div>
+        </div>
+        <div>
+          <div class="w">arkadaşlarımla <span class="m">Turkish · with my friends</span></div>
+          <div class="chips"><span class="chip stem">arkadaş<small>N</small></span><span class="chip sfx">lar<small>PL</small></span><span class="chip sfx">ım<small>P1SG</small></span><span class="chip sfx">la<small>INS</small></span></div>
+        </div>
+        <div>
+          <div class="w">추워요 <span class="m">Korean · it is cold; the stem 춥 changes shape</span></div>
+          <div class="chips"><span class="chip stem">추워 → 춥<small>ADJ</small></span><span class="chip sfx">요<small>POL</small></span></div>
+        </div>
+        <div>
+          <div class="w">chevaux <span class="m">French · horses</span></div>
+          <div class="chips"><span class="chip stem">cheva → cheval<small>N</small></span><span class="chip sfx">ux<small>MASC;PL</small></span></div>
+        </div>
+        <div>
+          <div class="w">l'homme <span class="m">French · the man</span></div>
+          <div class="chips"><span class="chip stem">l' → le<small>DET</small></span><span class="chip stem">homme<small>N;MASC;SG</small></span></div>
+        </div>
+        <div>
+          <div class="w">hablábamos <span class="m">Spanish · we used to speak</span></div>
+          <div class="chips"><span class="chip stem">habl → hablar<small>V</small></span><span class="chip sfx">ábamos<small>IND;PST;IPFV;1;PL</small></span></div>
+        </div>
+        <div>
+          <div class="w">canciones <span class="m">Spanish · songs; the accent of canción drops</span></div>
+          <div class="chips"><span class="chip stem">cancion → canción<small>N</small></span><span class="chip sfx">es<small>PL</small></span></div>
+        </div>
+        <div>
+          <div class="w">ịga / iri <span class="m">Igbo · to go / to eat; the prefix agrees with the root after it</span></div>
+          <div class="chips"><span class="chip pfx">ị<small>INF</small></span><span class="chip stem">ga<small>V:go</small></span><span class="arrow">·</span><span class="chip pfx">i<small>INF</small></span><span class="chip stem">ri<small>V:eat</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="case" id="conlang">
+  <div class="eyebrow">Use case 6</div>
+  <h2>A made-up language for a game, checked by its own grammar</h2>
+  <p>A fantasy setting wants names and item text that follow consistent rules. Write the rules once in a short <code>.morph</code> file and the lexer becomes a checker for writers and for generated content. This one has six nouns and vowel harmony: the plural is <code>-ar</code> after a back vowel and <code>-er</code> after a front one, and the "of the" ending follows the same rule. The compiled lexer saves to a 4,280-byte file.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>vael.morph</h3>
+<pre><code class="morph">! Vael: plural -ar after a back vowel (a o u),
+!       -er after a front one (e i); "of the" -um / -im.
+OPTION case lower
+
+FEATURE vow
+  a o u -> back
+  e i -> front
+
+ARCHI A
+  vow=back -> a
+  * -> e
+
+ARCHI U
+  vow=back -> u
+  * -> i
+
+LEXICON Root
+  0 Nouns ;
+
+LEXICON Nouns @open=N
+  drakon   N:dragon   Plural ;
+  morgul   N:tower    Plural ;
+  zharok   N:ember    Plural ;
+  velith   N:river    Plural ;
+  elwin    N:star     Plural ;
+  sindre   N:oath     Plural ;
+
+LEXICON Plural
+  {A}r   PL   Case ;
+  0      SG   Case ;
+
+LEXICON Case
+  {U}m   GEN  # ;
+  0 # ;</code></pre>
+    </div>
+    <div class="card">
+      <h3>Checker and output</h3>
+<pre><code class="rs">use morph_fst::{Kind, Lexer};
+
+fn check_names(spec: &amp;str) -&gt; morph_fst::Result&lt;()&gt; {
+    let lx = Lexer::builder().spec(spec).build()?;
+    for name in ["drakonarum", "velitherim", "drakoner", "thalorarum"] {
+        let word = lx.analyze(name);
+        let verdict = match word.kind() {
+            Kind::Known =&gt; "ok",
+            Kind::Guessed =&gt; "new stem, endings ok",
+            _ =&gt; "breaks the grammar",
+        };
+        let parts: Vec&lt;&amp;str&gt; = word.parts().iter().map(|p| p.text()).collect();
+        println!("{name:12} {verdict:22} {}", parts.join("·"));
+    }
+    Ok(())
+}</code></pre>
+      <div class="body">
+        <div class="tablewrap">
+        <table>
+          <tr><th>Name</th><th>Verdict</th><th>Parts</th></tr>
+          <tr><td class="mono">drakonarum</td><td><span class="hit">ok</span></td><td><span class="chips"><span class="chip stem">drakon<small>N:dragon</small></span><span class="chip sfx">ar<small>PL</small></span><span class="chip sfx">um<small>GEN</small></span></span></td></tr>
+          <tr><td class="mono">velitherim</td><td><span class="hit">ok</span></td><td><span class="chips"><span class="chip stem">velith<small>N:river</small></span><span class="chip sfx">er<small>PL</small></span><span class="chip sfx">im<small>GEN</small></span></span></td></tr>
+          <tr><td class="mono">drakoner</td><td><span class="miss">breaks the grammar</span></td><td><span class="chips"><span class="chip">drakon</span><span class="chip bad">er</span></span> wrong harmony: should be <code>drakonar</code></td></tr>
+          <tr><td class="mono">thalorarum</td><td><span class="hit">new stem, endings ok</span></td><td><span class="chips"><span class="chip guess">thalor<small>?N</small></span><span class="chip sfx">ar<small>PL</small></span><span class="chip sfx">um<small>GEN</small></span></span></td></tr>
+        </table>
+        </div>
+        <p class="note"><code>@open=N</code> is what lets a writer invent a stem like <code>thalor</code>: the endings still have to obey harmony.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Every output on this page was printed by the code shown, built against morph-fst 0.1.0 (commit <code>5b8b422</code>) and clm-itn 0.1.0 on 2026-11-11. Scores are BM25 at the library defaults. The 55 µs figure is one thread over the six notes above, normalise plus search keys, repeated 1,000 times.</p>
+  <p>Start with <code>Lexer::bundled("english")</code>; the API is in <a href="guide.md" style="color:var(--accent)">docs/guide.md</a> and the grammar language in <a href="grammar.md" style="color:var(--accent)">docs/grammar.md</a>.</p>
+</footer>
+
+</main>
+
+<script>
+// Wayfinding: mark the section being read in the nav.
+(function () {
+  var links = {};
+  document.querySelectorAll("nav.toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if (!("IntersectionObserver" in window)) return;
+  var seen = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    var current = Object.keys(links).filter(function (id) { return seen[id]; })[0];
+    Object.keys(links).forEach(function (id) {
+      if (id === current) {
+        links[id].setAttribute("aria-current", "true");
+        links[id].scrollIntoView({ block: "nearest", inline: "nearest" });
+      } else {
+        links[id].removeAttribute("aria-current");
+      }
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll("section.case").forEach(function (s) { io.observe(s); });
+})();
+
+// Minimal highlighter for the Rust and .morph blocks.
+(function () {
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var rust = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(use|fn|let|mut|for|in|if|else|match|struct|impl|as|Self|self|Some|None|Ok)\b|\b(\d+)\b/g;
+  var morph = /(![^\n]*)|\b(OPTION|FEATURE|RFEATURE|ARCHI|LEXICON|CLASS|RULES)\b|(\{[A-Z]\}|@[a-z]+=?[A-Z]*)/g;
+  document.querySelectorAll("pre code").forEach(function (el) {
+    var src = el.textContent, out = "", last = 0, m;
+    var isRust = el.classList.contains("rs"), re = isRust ? rust : morph;
+    re.lastIndex = 0;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var cls = isRust ? (m[1] ? "com" : m[2] ? "str" : m[3] ? "kw" : "num") : (m[1] ? "com" : m[2] ? "kw" : "str");
+      out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    el.innerHTML = out + esc(src.slice(last));
+  });
+})();
+</script>
+</body>
+</html>
