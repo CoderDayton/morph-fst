@@ -9,12 +9,12 @@ Scored on the 25k tokens of the [UD English EWT](https://github.com/UniversalDep
 | Check | Result |
 |---|---|
 | Token boundaries (exact span, F1) | 97.1% |
-| Lemma of the best reading (20.1k alphabetic words) | 96.7% |
-| Part of speech of the best reading in `analyze_text` (N/V/ADJ/ADV/DET and closed classes, 20.1k words) | 87.7% |
+| Lemma of the best reading (20.1k alphabetic words) | 96.8% |
+| Part of speech of the best reading in `analyze_text` (N/V/ADJ/ADV/DET and closed classes, 20.1k words) | 87.8% |
 
 ### Part of speech in context
 
-Part of speech is still the weakest check. Spelling alone gets 81.2%. The grammar's `PREFER` rules ([the grammar language](grammar.md#context-prefer)) then pick a reading from the neighbouring words, which brings it to 87.7%. Six rules are hand-written (a verb after `to` or a pronoun, a noun after a determiner). 32 more were learned from the EWT training set and stopped on dev, and the score is on test. `analyze` sees one word, so it keeps the context-free order. Reproduce with `cargo run --release --example treebank -- score en_ewt-ud-test.conllu`.
+Part of speech is still the weakest check. Spelling alone gets 81.4%. The grammar's `PREFER` rules ([the grammar language](grammar.md#context-prefer)) then pick a reading from the neighbouring words, which brings it to 87.8%. Six rules are hand-written (a verb after `to` or a pronoun, a noun after a determiner). 32 more were learned from the EWT training set and stopped on dev, and the score is on test. `analyze` sees one word, so it keeps the context-free order. Reproduce with `cargo run --release --example treebank -- score en_ewt-ud-test.conllu`.
 
 On German (UniMorph `deu`, UD German-GSD test), a grammar built from the tables alone has no function words:
 
@@ -42,7 +42,7 @@ Each bundled grammar is built from a permissively licensed lexicon (see its `exa
 
 | Language | Lexicon (licence) | UD test set | Words | Part of speech | Lemma |
 |---|---|---|---|---|---|
-| Spanish | RLA-ES Hunspell (MPL-1.1) | AnCora | 36,280 | 57.3% → **88.4%** | 56.9% → **94.9%** |
+| Spanish | RLA-ES Hunspell (MPL-1.1) | AnCora | 36,280 | 57.3% → **88.9%** | 56.9% → **95.2%** |
 | French | Grammalecte (MPL-2.0) | GSD | 5,948 | 56.1% → **87.2%** | 61.2% → **89.2%** |
 | Turkish | Zemberek-NLP (Apache-2.0) | BOUN | 9,239 | 55.5% → **80.3%** | 56.5% → **85.7%** |
 

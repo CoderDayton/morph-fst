@@ -12,8 +12,9 @@
 //! Hunspell spells every form but names no features. The affix flags say
 //! the word class (conjugation flags: verb; gender: adjective; plural
 //! alone: noun), and the regular endings of the three conjugations give a
-//! verb form its features. Derivation and prefix classes are left out:
-//! Hunspell would give `acción` the lemma `accionar`.
+//! verb form its features. Derivation classes are left out: Hunspell would
+//! give `acción` the lemma `accionar`. A prefixed word is its own lemma
+//! (`imposibles` → `imposible`, not `posible`).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::process::ExitCode;
@@ -185,23 +186,45 @@ fn nominal_features(pos: &str, lemma: &str, form: &str) -> String {
 /// UniMorph rows with word classes and features, from the dictionary's
 /// expanded rows (`lemma<TAB>form<TAB>STEM;SFX_x`).
 fn label(expanded: &str, closed: &BTreeSet<&str>, irregular: &BTreeSet<&str>, listed: &BTreeSet<String>) -> String {
+    let rows: Vec<(&str, &str, Vec<&str>)> = expanded
+        .lines()
+        .filter_map(|line| {
+            let mut c = line.split('\t');
+            let (lemma, form, feats) = (c.next()?, c.next()?, c.next()?);
+            Some((lemma, form, feats.split(';').skip(1).collect()))
+        })
+        .collect();
+    // A prefixed word is its own lemma (`imposible`, not `posible`): the
+    // form the prefix alone gives.
+    let prefixed: BTreeMap<(&str, &str), &str> = rows
+        .iter()
+        .filter_map(|(lemma, form, classes)| match classes.as_slice() {
+            [p] if p.starts_with("PFX_") => Some(((*lemma, *p), *form)),
+            _ => None,
+        })
+        .collect();
     // the classes each lemma's forms use
     let mut flags: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
-    let mut forms: Vec<(&str, &str, Option<&str>)> = Vec::new();
-    for line in expanded.lines() {
-        let mut c = line.split('\t');
-        let (Some(lemma), Some(form), Some(feats)) = (c.next(), c.next(), c.next()) else { continue };
-        let class = feats.split(';').nth(1);
+    let mut forms: Vec<(&str, &str)> = Vec::new();
+    for (base, form, classes) in &rows {
+        let (lemma, suffixes) = match classes.split_first() {
+            Some((p, rest)) if p.starts_with("PFX_") => match prefixed.get(&(*base, *p)) {
+                Some(l) => (*l, rest),
+                None => continue,
+            },
+            _ => (*base, classes.as_slice()),
+        };
+        let class = suffixes.first().copied();
         // bare entries of irregular forms (es, ha, fue) are the hand table's
-        let bare_irregular = class.is_none() && listed.contains(form);
-        if class.is_some_and(|k| !inflectional(k)) || lemma.starts_with(char::is_uppercase) || closed.contains(form) || irregular.contains(lemma) || bare_irregular {
+        let bare_irregular = class.is_none() && listed.contains(*form);
+        if class.is_some_and(|k| !inflectional(k)) || lemma.starts_with(char::is_uppercase) || closed.contains(form) || irregular.contains(base) || bare_irregular {
             continue;
         }
         flags.entry(lemma).or_default().extend(class);
-        forms.push((lemma, form, class));
+        forms.push((lemma, form));
     }
     let mut rows = BTreeSet::new();
-    for (lemma, form, _) in forms {
+    for (lemma, form) in forms {
         let f = flags.get(lemma).cloned().unwrap_or_default();
         let has = |k: &str| f.contains(k);
         let verb = ["SFX_R", "SFX_E", "SFX_I", "SFX_X"].iter().any(|k| has(k)) && ["ar", "er", "ir"].iter().any(|e| lemma.ends_with(e));
@@ -261,5 +284,22 @@ fn main() -> ExitCode {
             eprintln!("build_spanish: {e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const AFF: &str = "SET UTF-8\nPFX k Y 1\nPFX k 0 im [pb]\nSFX S Y 1\nSFX S 0 s [aeiou]\n";
+
+    #[test]
+    fn a_prefixed_word_is_its_own_lemma() {
+        let expanded = morph_fst::hunspell::to_unimorph(AFF, "1\nposible/kS\n").unwrap_or_else(|e| panic!("{e}"));
+        let rows = label(&expanded, &BTreeSet::new(), &BTreeSet::new(), &BTreeSet::new());
+        for row in ["posible\tposibles\tN;PL\n", "imposible\timposible\tN;SG\n", "imposible\timposibles\tN;PL\n"] {
+            assert!(rows.contains(row), "missing {row:?} in\n{rows}");
+        }
+        assert!(!rows.lines().any(|r| r.starts_with("posible\timposible")), "prefixed form under the base lemma:\n{rows}");
     }
 }
