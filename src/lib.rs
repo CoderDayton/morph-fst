@@ -87,6 +87,8 @@ pub use makers::induce;
 #[doc(hidden)]
 pub use text::{normalize, output, pretok};
 #[doc(hidden)]
+pub mod encoder;
+#[doc(hidden)]
 pub mod error;
 #[doc(hidden)]
 pub mod languages;
