@@ -9,12 +9,12 @@ Scored on the 25k tokens of the [UD English EWT](https://github.com/UniversalDep
 | Check | Result |
 |---|---|
 | Token boundaries (exact span, F1) | 97.1% |
-| Lemma of the best reading (20.1k alphabetic words) | 96.8% |
-| Part of speech of the best reading in `analyze_text` (N/V/ADJ/ADV/DET and closed classes, 20.1k words) | 87.8% |
+| Lemma of the best reading (20.1k alphabetic words) | 96.9% |
+| Part of speech of the best reading in `analyze_text` (N/V/ADJ/ADV/DET and closed classes, 20.1k words) | 87.9% |
 
 ### Part of speech in context
 
-Part of speech is still the weakest check. Spelling alone gets 81.4%. The grammar's `PREFER` rules ([the grammar language](grammar.md#context-prefer)) then pick a reading from the neighbouring words, which brings it to 87.8%. Six rules are hand-written (a verb after `to` or a pronoun, a noun after a determiner). 32 more were learned from the EWT training set and stopped on dev, and the score is on test. `analyze` sees one word, so it keeps the context-free order. Reproduce with `cargo run --release --example treebank -- score en_ewt-ud-test.conllu`.
+Part of speech is still the weakest check. Spelling alone gets 81.4%. The grammar's `PREFER` rules ([the grammar language](grammar.md#context-prefer)) then pick a reading from the neighbouring words, which brings it to 87.9%. Eight rules are hand-written (a verb after `to` or a pronoun, a noun after a determiner, possessive `her` before a noun). 32 more were learned from the EWT training set and stopped on dev, and the score is on test. `analyze` sees one word, so it keeps the context-free order. Reproduce with `cargo run --release --example treebank -- score en_ewt-ud-test.conllu`.
 
 On German (UniMorph `deu`, UD German-GSD test), a grammar built from the tables alone has no function words:
 

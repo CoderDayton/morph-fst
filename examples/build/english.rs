@@ -201,7 +201,14 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
     let mut index: BTreeMap<(String, Pos, String), usize> = BTreeMap::new();
     let mut last: Option<usize> = None;
     let mut skip_lemmas: BTreeSet<String> = BTreeSet::new();
-    let lemmas: BTreeSet<&str> = esdb.lines().filter_map(parse_line).map(|l| l.lemma).filter(|l| *l != "-").collect();
+    // lemmas the lexicon can hold, which a variant spelling must not shadow
+    let lemmas: BTreeSet<&str> = esdb
+        .lines()
+        .filter_map(parse_line)
+        .filter(|l| l.keep && l.size <= max)
+        .map(|l| l.lemma.trim_start_matches('-'))
+        .filter(|l| !l.is_empty())
+        .collect();
     for raw in esdb.lines() {
         if raw.trim().is_empty() {
             last = None;
@@ -483,6 +490,14 @@ fn fit_verb(w: &Word, ev: &Evidence, lex: &mut Lexicon) -> (&'static str, &'stat
 
 fn fit_adj(w: &Word, ev: &Evidence, lex: &mut Lexicon) -> (&'static str, &'static str) {
     let slots = [Slot::Cmp, Slot::Sup];
+    if RARE_COMPARATIVES.iter().any(|(l, _)| *l == w.lemma) {
+        for s in slots {
+            if let Some(f) = w.forms.get(&s).filter(|f| !RARE_COMPARATIVES.contains(&(w.lemma.as_str(), f.as_str()))) {
+                lex.list(f, w, s);
+            }
+        }
+        return ("AdjDerivInfl", "");
+    }
     if slots.iter().all(|s| !w.forms.contains_key(s)) {
         return ("AdjDerivInfl", "");
     }
@@ -581,6 +596,10 @@ const HEADER: &str = "\
 /// ESDB adverbs that are archaic and spelled like a common inflection, so
 /// listing them would outrank it ("must needs" over need + 3SG).
 const ARCHAIC_ADVERBS: [&str; 1] = ["needs"];
+
+/// ESDB comparatives that are rare beside a common word spelled the same:
+/// generating them would outrank it (more numb over the noun `number`).
+const RARE_COMPARATIVES: [(&str, &str); 2] = [("numb", "number"), ("live", "liver")];
 
 /// The full spec: `grammar` with the lexicon fitted from ESDB text.
 fn build(grammar: &str, esdb: &str, max_size: u32) -> morph_fst::Result<String> {
@@ -735,6 +754,10 @@ mod tests {
 
 35 [12dicts]: dryer <n>
 
+35 [12dicts]: numb <aj>: number, -
+
+35 [12dicts]: number <n>: numbers
+
 35 [ukfreq]: -metric <n>
 50 [ukfreq]: - <n>: metrics
 
@@ -844,6 +867,29 @@ mod tests {
         assert!(lx.analyze("metric").kind() != morph_fst::Kind::Known, "bare uncommon lemma listed");
         assert_eq!(lx.analyze("droves").tokens(), ["drove<N>", "s<PL>"]);
         assert!(lx.analyze("droves").alternatives().is_empty(), "uncommon verb form shadows the noun");
+    }
+
+    #[test]
+    fn her_is_possessive_before_a_noun() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        let lemmas = |s: &str| lx.analyze_text(s).iter().map(|w| w.lemma().to_string()).collect::<Vec<_>>();
+        assert_eq!(lemmas("her rabbit"), ["her", "rabbit"]);
+        assert_eq!(lemmas("stop her"), ["stop", "she"]);
+    }
+
+    #[test]
+    fn many_before_a_noun_is_an_adjective_not_man_y() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        let words = lx.analyze_text("so many rabbits");
+        assert_eq!(words.get(1).map(|w| w.tokens()), Some(vec!["many<ADJ>".to_string()]));
+    }
+
+    #[test]
+    fn a_rare_comparative_does_not_shadow_a_common_word() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("number").tokens(), ["number<N>"]);
+        assert_eq!(lx.analyze("numbly").tokens(), ["numb<ADJ>", "ly<ADV>"]);
+        assert_eq!(lx.analyze("lest").tokens(), ["lest<CONJ>"]);
     }
 
     #[test]

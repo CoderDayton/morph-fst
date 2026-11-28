@@ -281,7 +281,7 @@ after it. Every tokenizer decodes the held-out text back exactly.
 
 | Tokenizer | Vocabulary | Tokens per byte | Encode speed |
 |---|---:|---:|---:|
-| **Factored encoder** | 4,557 lemmas, 8,256 pieces | **0.222** | 36.0 MB/s |
+| **Factored encoder** | 4,556 lemmas, 8,256 pieces | **0.222** | 36.0 MB/s |
 | tiktoken o200k_base | 200k | 0.243 | 37.6 MB/s |
 | tiktoken cl100k_base | 100k | 0.244 | 24.7 MB/s |
 | Byte-level BPE, same 10 MB | 38.8k | 0.253 | |
