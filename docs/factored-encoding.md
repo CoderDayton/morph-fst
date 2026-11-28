@@ -89,9 +89,10 @@ them (re-, -ment) is tested separately, since derivation often changes meaning
 **Why one slot per word matters.** Suffixes, case and the leading space ride
 inside the slot instead of taking extra positions. GPT-2's BPE averages about
 1.3 tokens per English word, so this encoding can match or beat BPE on
-sequence length. Measured on a held-out 30 MB of English session text (prose,
-code and logs), it uses 0.276 tokens per byte, against 0.309 for OpenAI's
-o200k BPE and 0.319–0.343 for BPEs trained on the same text. Only fallback words cost several positions. Splitting words
+sequence length. On held-out session text it uses 0.222 tokens per byte,
+against 0.243 for OpenAI's o200k BPE and 0.253–0.277 for BPEs trained on the
+same text (see [Measured so far](#measured-so-far)). Only fallback words cost
+several positions. Splitting words
 into morpheme tokens instead would make sequences longer than BPE's, which is
 why this design factors words rather than splitting them.
 
@@ -157,15 +158,15 @@ Each surface word is paired with exactly one factor tuple.
   pieces.
 - **Lossless by construction.** The table is one-to-one, and anything outside
   it is spelled by fallback, so decode(encode(x)) = x for every input. It
-  round-trips all 40 MB of the session corpus exactly. `decode` returns
+  round-trips the held-out session corpus exactly. `decode` returns
   `None` for a token that names no table entry, digit group or piece.
 - **Generalization (planned).** Once the table is generated from the grammar,
   the model can write inflected forms it never saw in training. The
   corpus-built table holds only forms the corpus contains.
 - **Speed.** Runtime is hash and array lookups, plus a per-call memo of
-  fallback runs. On the session corpus, encoding runs at about 31 MB/s, and
-  building the table and pieces from 10 MB takes about 0.6 s. A side-by-side
-  run against tiktoken on the same text is still to do.
+  fallback runs. Encoding runs at 36 MB/s, against 37.6 MB/s for tiktoken's
+  o200k on the same text, and building the table and pieces from 10 MB takes
+  0.7 s (see [Measured so far](#measured-so-far)).
 
 morph-fst's role is to **compile the vocabulary**. It is not a runtime
 dependency of the model. Generating the table from the grammar instead of a
@@ -269,6 +270,36 @@ Measure BPB on held-out words whose lemma appeared in training but whose
 inflected form did not. This is where a shared lemma should help most, and
 where a loss would most clearly falsify the idea.
 
+## Measured so far
+
+A 40 MB corpus of Claude Code session text (prose, code and logs). Everything
+is built from the first 10 MB, cut at a newline, and measured on the 30 MB
+after it. Every tokenizer decodes the held-out text back exactly.
+
+| Tokenizer | Vocabulary | Tokens per byte | Encode speed |
+|---|---:|---:|---:|
+| **Factored encoder** | 4,556 lemmas, 8,256 pieces | **0.222** | 36.0 MB/s |
+| tiktoken o200k_base | 200k | 0.243 | 37.6 MB/s |
+| tiktoken cl100k_base | 100k | 0.244 | 24.7 MB/s |
+| Byte-level BPE, same 10 MB | 38.8k | 0.253 | |
+| Byte-level BPE, same 10 MB | 32k | 0.254 | |
+| Byte-level BPE, same 10 MB | 8k | 0.277 | |
+| tiktoken gpt2 | 50k | 0.282 | 26.2 MB/s |
+
+- The same-text BPEs were trained with HuggingFace `tokenizers` 0.23.3 and the
+  GPT-2 byte-level pre-tokenizer. A 50k target stopped at 38.8k, because 10 MB
+  has no more pairs frequent enough to merge.
+- Speeds are single-threaded, from one run each; tiktoken is 0.14.0 with
+  `encode_ordinary`. The same-text BPE speeds are left out: encoding 30 MB as
+  one string is not representative of that library.
+- The encoder's tokens are 56.8% words, 39.8% fallback pieces, 2.5% digit
+  groups and 0.7% clitics.
+- Tokens per byte measures sequence length only. Each encoder token carries
+  several factors to predict, so it says nothing yet about bits per byte.
+
+The encoder side is reproducible with
+`cargo run --release --example encoder -- corpus.txt`, which uses the same split.
+
 ## Plan
 
 Each step has a gate. Failing a gate stops the project or changes the design.
@@ -282,9 +313,10 @@ Each step has a gate. Failing a gate stops the project or changes the design.
    **Gate:** slots per byte is at or below BPE's, and table coverage is high
    enough that fallback does not dominate.
 
-   **Partly done.** Slots per byte: 0.276, against 0.309 for o200k, on a
-   held-out 30 MB of session text. Table coverage and the ambiguity rate are
-   still to be measured.
+   **Partly done** ([Measured so far](#measured-so-far)). Slots per byte is
+   0.222, below every BPE measured (0.243 for o200k, 0.254 for a same-text
+   BPE-32k). Fallback pieces are 39.8% of tokens: under half, but large. The
+   ambiguity rate is still to be measured.
 
 2. **Generation mode in morph-fst.** Build-time listing of the surface forms
    for each lemma and tag set (needs API approval). Then compile the table for
@@ -293,15 +325,15 @@ Each step has a gate. Failing a gate stops the project or changes the design.
    **Gate:** decode(encode(x)) = x on every line of the corpus.
 
    **Not built.** The encoder builds its table from the corpus instead. That
-   table already passes the round-trip gate on all 40 MB.
+   table already passes the round-trip gate on the held-out corpus.
 
 3. **Encoder and decoder speed.** Implement the hash and array lookups, plus
    the fallback piece trainer.
 
    **Gate:** throughput within 3× of tiktoken on the same text.
 
-   **Built** (`src/encoder/`), encoding at about 31 MB/s. The tiktoken
-   comparison is still to run.
+   **Passed.** Built in `src/encoder/`, encoding at 36 MB/s against 37.6 MB/s
+   for tiktoken o200k on the same text.
 
 4. **Small model comparison.** Train a GPT of about 20M parameters on about
    500 MB of English text: BPE-32k against the factored encoding, 3 seeds
