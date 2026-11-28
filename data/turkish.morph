@@ -259,7 +259,7 @@ LEXICON Nouns @open=N
   acuze  N  NounCont ;
   acyo  N  NounCont ;
   acz  N  NounCont @set:vow=fu ;
-  acziyet  N  NounCont @soft ;
+  acziyet  N  NounCont ;
   acı  N  NounCont ;
   acıkara  N  NounCont ;
   acımık  N  NounCont @soft ;
@@ -296,6 +296,7 @@ LEXICON Nouns @open=N
   adenit  N  NounCont ;
   adenokarsinom  N  NounCont ;
   adenom  N  NounCont ;
+  adenovirüs  N  NounCont ;
   adenozin  N  NounCont ;
   adese  N  NounCont ;
   adet  N  NounCont @soft ;
@@ -315,7 +316,7 @@ LEXICON Nouns @open=N
   aerobik  N  NounCont @soft ;
   aerodinamik  N  NounCont @soft ;
   aeroloji  N  NounCont ;
-  aerosol  N  NounCont ;
+  aerosol  N  NounCont @set:vow=fr ;
   af  N  NounCont @dbl ;
   afak  N  NounCont ;
   afakan  N  NounCont ;
@@ -327,9 +328,11 @@ LEXICON Nouns @open=N
   afetzede  N  NounCont ;
   affeyleme  N  NounCont ;
   afi  N  NounCont ;
+  afinite  N  NounCont ;
   afis  N  NounCont ;
   afiyet  N  NounCont ;
   afiş  N  NounCont ;
+  aflatoksin  N  NounCont ;
   afoni  N  NounCont ;
   aforizm  N  NounCont ;
   aforizma  N  NounCont ;
@@ -353,6 +356,7 @@ LEXICON Nouns @open=N
   agnostisizm  N  NounCont ;
   agnostizm  N  NounCont ;
   agnozi  N  NounCont ;
+  agonist  N  NounCont ;
   agora  N  NounCont ;
   agorafobi  N  NounCont ;
   agorafobik  N  NounCont @soft ;
@@ -362,6 +366,7 @@ LEXICON Nouns @open=N
   agrandisör  N  NounCont ;
   agrega  N  NounCont ;
   agreman  N  NounCont ;
+  agresyon  N  NounCont ;
   agronomi  N  NounCont ;
   agu  N  NounCont ;
   aguş  N  NounCont ;
@@ -537,7 +542,7 @@ LEXICON Nouns @open=N
   aktinyum  N  NounCont ;
   aktivasyon  N  NounCont ;
   aktive  N  NounCont ;
-  aktivist  N  NounCont @soft ;
+  aktivist  N  NounCont ;
   aktivite  N  NounCont ;
   aktivizm  N  NounCont ;
   aktris  N  NounCont ;
@@ -547,6 +552,7 @@ LEXICON Nouns @open=N
   aktöre  N  NounCont ;
   aktüalite  N  NounCont ;
   aktüalizm  N  NounCont ;
+  aktüatör  N  NounCont ;
   aktüer  N  NounCont ;
   aktüerya  N  NounCont ;
   akupunktur  N  NounCont ;
@@ -680,6 +686,7 @@ LEXICON Nouns @open=N
   alize  N  NounCont ;
   alkali  N  NounCont ;
   alkalimetre  N  NounCont ;
+  alkaloid  N  NounCont ;
   alkaloit  N  NounCont ;
   alkalölçer  N  NounCont ;
   alkan  N  NounCont ;
@@ -702,6 +709,7 @@ LEXICON Nouns @open=N
   aloe  N  NounCont ;
   alofon  N  NounCont ;
   alogami  N  NounCont ;
+  alopesi  N  NounCont ;
   alotropi  N  NounCont ;
   alpaka  N  NounCont ;
   alpaks  N  NounCont ;
@@ -741,6 +749,7 @@ LEXICON Nouns @open=N
   altprogram  N  NounCont ;
   altsimge  N  NounCont ;
   altsistem  N  NounCont ;
+  altsoy  N  NounCont ;
   altsınıf  N  NounCont ;
   alttakım  N  NounCont ;
   alttür  N  NounCont ;
@@ -840,6 +849,7 @@ LEXICON Nouns @open=N
   amfizem  N  NounCont ;
   amfor  N  NounCont ;
   amfora  N  NounCont ;
+  amigdala  N  NounCont ;
   amigo  N  NounCont ;
   amil  N  NounCont ;
   amilaz  N  NounCont ;
@@ -1046,6 +1056,7 @@ LEXICON Nouns @open=N
   antialerjik  N  NounCont @soft ;
   antibalistik  N  NounCont @soft ;
   antibiyotik  N  NounCont @soft ;
+  antidamping  N  NounCont ;
   antidepresan  N  NounCont ;
   antidot  N  NounCont ;
   antiemperyalizm  N  NounCont ;
@@ -1053,6 +1064,7 @@ LEXICON Nouns @open=N
   antigen  N  NounCont ;
   antihipertansif  N  NounCont ;
   antihistamin  N  NounCont ;
+  antihistaminik  N  NounCont @soft ;
   antijen  N  NounCont ;
   antijenik  N  NounCont @soft ;
   antika  N  NounCont ;
@@ -1074,6 +1086,7 @@ LEXICON Nouns @open=N
   antipati  N  NounCont ;
   antiplak  N  NounCont @soft ;
   antipropaganda  N  NounCont ;
+  antipsikotik  N  NounCont @soft ;
   antisemitizm  N  NounCont ;
   antisepsi  N  NounCont ;
   antiserum  N  NounCont ;
@@ -1084,6 +1097,7 @@ LEXICON Nouns @open=N
   antitoksin  N  NounCont ;
   antlaşma  N  NounCont ;
   antoloji  N  NounCont ;
+  antosiyanin  N  NounCont ;
   antraks  N  NounCont ;
   antrakt  N  NounCont ;
   antrasit  N  NounCont @soft ;
@@ -1140,6 +1154,7 @@ LEXICON Nouns @open=N
   aplikasyon  N  NounCont ;
   aplikatör  N  NounCont ;
   aplike  N  NounCont ;
+  apne  N  NounCont ;
   apokrif  N  NounCont ;
   apolet  N  NounCont ;
   apostrof  N  NounCont ;
@@ -1246,6 +1261,7 @@ LEXICON Nouns @open=N
   arkalık  N  NounCont @soft ;
   arkalıç  N  NounCont @soft ;
   arkaplan  N  NounCont ;
+  arkayüz  N  NounCont ;
   arkaç  N  NounCont @soft ;
   arkebüz  N  NounCont ;
   arkeen  N  NounCont ;
@@ -1281,6 +1297,7 @@ LEXICON Nouns @open=N
   aroma  N  NounCont ;
   aromaterapi  N  NounCont ;
   aromaterapist  N  NounCont ;
+  aronya  N  NounCont ;
   arozöz  N  NounCont ;
   arp  N  NounCont ;
   arpa  N  NounCont ;
@@ -1368,6 +1385,7 @@ LEXICON Nouns @open=N
   aside  N  NounCont ;
   asidik  N  NounCont @soft ;
   asidimetre  N  NounCont ;
+  asidite  N  NounCont ;
   asidoz  N  NounCont ;
   asimetri  N  NounCont ;
   asimilasyon  N  NounCont ;
@@ -1399,6 +1417,7 @@ LEXICON Nouns @open=N
   asparagas  N  NounCont ;
   aspartam  N  NounCont ;
   aspidistra  N  NounCont ;
+  aspirasyon  N  NounCont ;
   aspiratör  N  NounCont ;
   aspirin  N  NounCont ;
   aspur  N  NounCont ;
@@ -1458,6 +1477,7 @@ LEXICON Nouns @open=N
   ateh  N  NounCont ;
   ateism  N  NounCont ;
   ateizm  N  NounCont ;
+  atel  N  NounCont ;
   atelye  N  NounCont ;
   aterina  N  NounCont ;
   aterom  N  NounCont ;
@@ -1468,6 +1488,7 @@ LEXICON Nouns @open=N
   ateşböceği  N  NounCont ;
   ateşkes  N  NounCont ;
   ateşçiçeği  N  NounCont ;
+  ateşölçer  N  NounCont ;
   atgiller  N  NounCont ;
   ati  N  NounCont ;
   atipik  N  NounCont @soft ;
@@ -1520,6 +1541,7 @@ LEXICON Nouns @open=N
   avara  N  NounCont ;
   avarya  N  NounCont ;
   avarız  N  NounCont ;
+  avatar  N  NounCont ;
   avaz  N  NounCont ;
   avcı  N  NounCont ;
   avdet  N  NounCont ;
@@ -1528,6 +1550,7 @@ LEXICON Nouns @open=N
   avgın  N  NounCont ;
   avionik  N  NounCont @soft ;
   avisto  N  NounCont ;
+  aviyonik  N  NounCont @soft ;
   avize  N  NounCont ;
   avlak  N  NounCont @soft ;
   avlu  N  NounCont ;
@@ -1759,6 +1782,7 @@ LEXICON Nouns @open=N
   aşırmasyon  N  NounCont ;
   aşırtma  N  NounCont ;
   aşırtı  N  NounCont ;
+  aşırılıkçı  N  NounCont ;
   aşırıntı  N  NounCont ;
   aşıt  N  NounCont @soft ;
   baba  N  NounCont ;
@@ -2006,6 +2030,7 @@ LEXICON Nouns @open=N
   barhana  N  NounCont ;
   barikat  N  NounCont ;
   barisfer  N  NounCont ;
+  barista  N  NounCont ;
   barit  N  NounCont @soft ;
   baritin  N  NounCont ;
   bariton  N  NounCont ;
@@ -2315,6 +2340,7 @@ LEXICON Nouns @open=N
   bebecik  N  NounCont @soft ;
   bebek  N  NounCont @soft ;
   beberuhi  N  NounCont ;
+  bebiş  N  NounCont ;
   becayiş  N  NounCont ;
   becelleşme  N  NounCont ;
   beceri  N  NounCont ;
@@ -2410,6 +2436,7 @@ LEXICON Nouns @open=N
   benlik  N  NounCont @soft ;
   benmari  N  NounCont ;
   bent  N  NounCont @soft ;
+  bentonit  N  NounCont ;
   benzemez  N  NounCont ;
   benzen  N  NounCont ;
   benzer  N  NounCont ;
@@ -2419,6 +2446,7 @@ LEXICON Nouns @open=N
   benzetim  N  NounCont ;
   benzeşim  N  NounCont ;
   benzin  N  NounCont ;
+  benzodiazepin  N  NounCont ;
   benzol  N  NounCont @set:vow=fr ;
   beraat  N  NounCont @set:vow=fu ;
   beraat  N  NounCont @soft ;
@@ -2500,6 +2528,7 @@ LEXICON Nouns @open=N
   beyiye  N  NounCont ;
   beylerbeyi  N  NounCont ;
   beylik  N  NounCont @soft ;
+  beyran  N  NounCont ;
   beysbol  N  NounCont ;
   beytülmal  N  NounCont @set:vow=fu ;
   beyyine  N  NounCont ;
@@ -2580,6 +2609,7 @@ LEXICON Nouns @open=N
   bilek  N  NounCont @soft ;
   bileklik  N  NounCont @soft ;
   bilet  N  NounCont ;
+  biletleme  N  NounCont ;
   bilezik  N  NounCont @soft ;
   bileği  N  NounCont ;
   bileşen  N  NounCont ;
@@ -2602,6 +2632,7 @@ LEXICON Nouns @open=N
   bilinçaltı  N  NounCont ;
   bilinçdışı  N  NounCont ;
   bilirkişi  N  NounCont ;
+  bilirubin  N  NounCont ;
   bilisiz  N  NounCont ;
   biliş  N  NounCont ;
   bilişim  N  NounCont ;
@@ -2628,6 +2659,7 @@ LEXICON Nouns @open=N
   binyaprak  N  NounCont @soft ;
   binyıl  N  NounCont ;
   biodizel  N  NounCont ;
+  biotin  N  NounCont ;
   bira  N  NounCont ;
   birader  N  NounCont ;
   birahane  N  NounCont ;
@@ -2679,6 +2711,7 @@ LEXICON Nouns @open=N
   biyaprak  N  NounCont @soft ;
   biye  N  NounCont ;
   biyel  N  NounCont ;
+  biyobelirteç  N  NounCont @soft ;
   biyodinamik  N  NounCont @soft ;
   biyodizel  N  NounCont ;
   biyoelektrik  N  NounCont @soft ;
@@ -2696,16 +2729,18 @@ LEXICON Nouns @open=N
   biyokütle  N  NounCont ;
   biyolog  N  NounCont ;
   biyoloji  N  NounCont ;
-  biyomedikal  N  NounCont ;
+  biyomedikal  N  NounCont @set:vow=fu ;
   biyomekanik  N  NounCont @soft ;
   biyometeoroloji  N  NounCont ;
   biyometrik  N  NounCont @soft ;
   biyopsi  N  NounCont ;
+  biyosensör  N  NounCont ;
   biyosentez  N  NounCont ;
   biyosfer  N  NounCont ;
   biyoteknoloji  N  NounCont ;
   biyotit  N  NounCont ;
   biyotop  N  NounCont ;
+  biyoyakıt  N  NounCont ;
   biyoyararlanım  N  NounCont ;
   biyoçeşitlilik  N  NounCont @soft ;
   biyoşimi  N  NounCont ;
@@ -2726,11 +2761,13 @@ LEXICON Nouns @open=N
   bişek  N  NounCont @soft ;
   bişi  N  NounCont ;
   blastula  N  NounCont ;
-  blender  N  NounCont ;
   blog  N  NounCont ;
   blok  N  NounCont ;
   blokaj  N  NounCont ;
+  bloker  N  NounCont ;
   bloknot  N  NounCont ;
+  blokzincir  N  NounCont ;
+  blokzinciri  N  NounCont ;
   blucin  N  NounCont ;
   blum  N  NounCont ;
   bluz  N  NounCont ;
@@ -2871,6 +2908,7 @@ LEXICON Nouns @open=N
   braket  N  NounCont ;
   branda  N  NounCont ;
   branş  N  NounCont ;
+  brendi  N  NounCont ;
   brezil  N  NounCont ;
   breş  N  NounCont ;
   brifing  N  NounCont ;
@@ -2927,6 +2965,7 @@ LEXICON Nouns @open=N
   bulak  N  NounCont @soft ;
   bulamaç  N  NounCont @soft ;
   bulantı  N  NounCont ;
+  bulaş  N  NounCont ;
   bulaşık  N  NounCont @soft ;
   bulaşıkhane  N  NounCont ;
   bulaşım  N  NounCont ;
@@ -2967,6 +3006,7 @@ LEXICON Nouns @open=N
   burkuntu  N  NounCont ;
   burlesk  N  NounCont ;
   burma  N  NounCont ;
+  burrito  N  NounCont ;
   burs  N  NounCont ;
   bursiyer  N  NounCont ;
   burtlak  N  NounCont @soft ;
@@ -3299,7 +3339,6 @@ LEXICON Nouns @open=N
   cezp  N  NounCont @soft ;
   cezve  N  NounCont ;
   change  N  NounCont ;
-  charter  N  NounCont ;
   chat  N  NounCont ;
   cibilliyet  N  NounCont ;
   cibin  N  NounCont ;
@@ -3639,6 +3678,7 @@ LEXICON Nouns @open=N
   def  N  NounCont ;
   defa  N  NounCont ;
   defans  N  NounCont ;
+  defekt  N  NounCont ;
   defibratör  N  NounCont ;
   defibrilatör  N  NounCont ;
   defile  N  NounCont ;
@@ -3651,6 +3691,7 @@ LEXICON Nouns @open=N
   defneyaprağı  N  NounCont ;
   defo  N  NounCont ;
   deformasyon  N  NounCont ;
+  deformite  N  NounCont ;
   defroster  N  NounCont ;
   defter  N  NounCont ;
   defterdar  N  NounCont ;
@@ -3663,6 +3704,8 @@ LEXICON Nouns @open=N
   deha  N  NounCont ;
   dehalet  N  NounCont ;
   dehdeh  N  NounCont ;
+  dehidrasyon  N  NounCont ;
+  dehidratasyon  N  NounCont ;
   dehliz  N  NounCont ;
   dehşet  N  NounCont ;
   deizm  N  NounCont ;
@@ -3716,6 +3759,7 @@ LEXICON Nouns @open=N
   demagog  N  NounCont ;
   demagogluk  N  NounCont @soft ;
   demagoji  N  NounCont ;
+  demans  N  NounCont ;
   deme  N  NounCont ;
   demet  N  NounCont ;
   demeç  N  NounCont @soft ;
@@ -3906,6 +3950,7 @@ LEXICON Nouns @open=N
   determinizm  N  NounCont ;
   deteryum  N  NounCont ;
   detoks  N  NounCont ;
+  detoksifikasyon  N  NounCont ;
   dev  N  NounCont ;
   deva  N  NounCont ;
   devaimisk  N  NounCont ;
@@ -4089,6 +4134,7 @@ LEXICON Nouns @open=N
   diplomasi  N  NounCont ;
   diplomat  N  NounCont ;
   dipnot  N  NounCont ;
+  dipol  N  NounCont @set:vow=fr ;
   dipyazı  N  NounCont ;
   dipçik  N  NounCont @soft ;
   dirayet  N  NounCont ;
@@ -4109,6 +4155,8 @@ LEXICON Nouns @open=N
   diriğ  N  NounCont ;
   dirlik  N  NounCont @soft ;
   dirsek  N  NounCont @soft ;
+  diseksiyon  N  NounCont ;
+  disfonksiyon  N  NounCont ;
   disimilasyon  N  NounCont ;
   disiplin  N  NounCont ;
   disk  N  NounCont ;
@@ -4124,10 +4172,13 @@ LEXICON Nouns @open=N
   dispanser  N  NounCont ;
   dispepsi  N  NounCont ;
   dispeç  N  NounCont @soft ;
+  displazi  N  NounCont ;
   disponibilite  N  NounCont ;
   disprosyum  N  NounCont ;
+  distilasyon  N  NounCont ;
   distile  N  NounCont ;
   distiribütör  N  NounCont ;
+  distopya  N  NounCont ;
   distribütör  N  NounCont ;
   distrofi  N  NounCont ;
   disülfür  N  NounCont ;
@@ -4209,6 +4260,7 @@ LEXICON Nouns @open=N
   dizmen  N  NounCont ;
   dizyem  N  NounCont ;
   dizüstü  N  NounCont ;
+  diüretik  N  NounCont @soft ;
   diş  N  NounCont ;
   dişbudak  N  NounCont @soft ;
   dişeti  N  NounCont ;
@@ -4303,6 +4355,7 @@ LEXICON Nouns @open=N
   donukluk  N  NounCont @soft ;
   donyağı  N  NounCont ;
   donör  N  NounCont ;
+  dopamin  N  NounCont ;
   doping  N  NounCont ;
   dore  N  NounCont ;
   dorse  N  NounCont ;
@@ -4344,6 +4397,7 @@ LEXICON Nouns @open=N
   doğumhane  N  NounCont ;
   doğuranlar  N  NounCont ;
   doğurgu  N  NounCont ;
+  draft  N  NounCont ;
   dragoman  N  NounCont ;
   dragon  N  NounCont ;
   drahmi  N  NounCont ;
@@ -4362,6 +4416,7 @@ LEXICON Nouns @open=N
   drezin  N  NounCont ;
   dripling  N  NounCont ;
   drog  N  NounCont ;
+  dron  N  NounCont ;
   drosera  N  NounCont ;
   droseragiller  N  NounCont ;
   dua  N  NounCont ;
@@ -4726,6 +4781,7 @@ LEXICON Nouns @open=N
   ekeylem  N  NounCont ;
   ekfiil  N  NounCont ;
   ekim  N  NounCont ;
+  ekimoz  N  NounCont ;
   ekin  N  NounCont ;
   ekinkargası  N  NounCont ;
   ekinokok  N  NounCont ;
@@ -4748,6 +4804,7 @@ LEXICON Nouns @open=N
   ekmek  N  NounCont @soft ;
   ekmekkadayıfı  N  NounCont ;
   eko  N  NounCont ;
+  ekokardiyografi  N  NounCont ;
   ekol  N  NounCont @set:vow=fr ;
   ekolali  N  NounCont ;
   ekolog  N  NounCont ;
@@ -4781,8 +4838,11 @@ LEXICON Nouns @open=N
   ekspres  N  NounCont ;
   ekspresyonizm  N  NounCont ;
   ekstrafor  N  NounCont ;
+  ekstraksiyon  N  NounCont ;
+  ekstrakt  N  NounCont ;
   ekstrasistol  N  NounCont ;
   ekstre  N  NounCont ;
+  ekstremite  N  NounCont ;
   eksüre  N  NounCont ;
   ektoderm  N  NounCont ;
   ekvator  N  NounCont ;
@@ -4799,6 +4859,7 @@ LEXICON Nouns @open=N
   elalem  N  NounCont ;
   elaltı  N  NounCont ;
   elastikiyet  N  NounCont ;
+  elastin  N  NounCont ;
   elbezi  N  NounCont ;
   elbirliği  N  NounCont ;
   elbise  N  NounCont ;
@@ -4878,6 +4939,7 @@ LEXICON Nouns @open=N
   elkitabı  N  NounCont ;
   elkitapı  N  NounCont ;
   elkızı  N  NounCont ;
+  elleçleme  N  NounCont ;
   ellik  N  NounCont @soft ;
   ellilik  N  NounCont @soft ;
   elma  N  NounCont ;
@@ -4907,6 +4969,7 @@ LEXICON Nouns @open=N
   elöpen  N  NounCont ;
   em  N  NounCont ;
   emanet  N  NounCont ;
+  emar  N  NounCont ;
   emare  N  NounCont ;
   emarecik  N  NounCont @soft ;
   emaret  N  NounCont ;
@@ -4945,6 +5008,7 @@ LEXICON Nouns @open=N
   emmeç  N  NounCont @soft ;
   emmi  N  NounCont ;
   emniyet  N  NounCont ;
+  emoji  N  NounCont ;
   empati  N  NounCont ;
   empedans  N  NounCont ;
   empermeabl  N  NounCont ;
@@ -4971,7 +5035,9 @@ LEXICON Nouns @open=N
   endam  N  NounCont ;
   endaze  N  NounCont ;
   endeks  N  NounCont ;
+  endemi  N  NounCont ;
   enderun  N  NounCont ;
+  endikasyon  N  NounCont ;
   endişe  N  NounCont ;
   endoderm  N  NounCont ;
   endogami  N  NounCont ;
@@ -4979,9 +5045,11 @@ LEXICON Nouns @open=N
   endokrinolog  N  NounCont ;
   endokrinoloji  N  NounCont ;
   endoktrinasyon  N  NounCont ;
+  endometriozis  N  NounCont ;
   endorfin  N  NounCont ;
   endoskop  N  NounCont ;
   endoskopi  N  NounCont ;
+  endotel  N  NounCont ;
   endotoksin  N  NounCont ;
   endüksiyon  N  NounCont ;
   endüktans  N  NounCont ;
@@ -5023,9 +5091,11 @@ LEXICON Nouns @open=N
   enlem  N  NounCont ;
   ensar  N  NounCont ;
   ense  N  NounCont ;
+  ensefalit  N  NounCont ;
   ensefalopati  N  NounCont ;
   enser  N  NounCont ;
   ensest  N  NounCont ;
+  enstalasyon  N  NounCont ;
   enstantane  N  NounCont ;
   enstitü  N  NounCont ;
   enstrüman  N  NounCont ;
@@ -5035,6 +5105,7 @@ LEXICON Nouns @open=N
   entari  N  NounCont ;
   entegral  N  NounCont ;
   entegrasyon  N  NounCont ;
+  entegratör  N  NounCont ;
   entel  N  NounCont ;
   entelekt  N  NounCont ;
   entelektüalizm  N  NounCont ;
@@ -5046,11 +5117,13 @@ LEXICON Nouns @open=N
   enternasyonalizm  N  NounCont ;
   entertip  N  NounCont ;
   entimem  N  NounCont ;
+  entite  N  NounCont ;
   entomolog  N  NounCont ;
   entomoloji  N  NounCont ;
   entomolojist  N  NounCont ;
   entrika  N  NounCont ;
   entropi  N  NounCont ;
+  entübasyon  N  NounCont ;
   enva  N  NounCont ;
   envai  N  NounCont ;
   envanter  N  NounCont ;
@@ -5069,10 +5142,12 @@ LEXICON Nouns @open=N
   epidermis  N  NounCont ;
   epifit  N  NounCont ;
   epigastrik  N  NounCont @soft ;
+  epigenetik  N  NounCont @soft ;
   epigenez  N  NounCont ;
   epigrafi  N  NounCont ;
   epigram  N  NounCont ;
   epikerem  N  NounCont ;
+  epikriz  N  NounCont ;
   epilasyon  N  NounCont ;
   epilepsi  N  NounCont ;
   epilog  N  NounCont ;
@@ -5199,6 +5274,7 @@ LEXICON Nouns @open=N
   espadril  N  NounCont ;
   espas  N  NounCont ;
   esperi  N  NounCont ;
+  espor  N  NounCont ;
   espresso  N  NounCont ;
   espri  N  NounCont ;
   esrar  N  NounCont ;
@@ -5257,6 +5333,7 @@ LEXICON Nouns @open=N
   etol  N  NounCont @set:vow=fr ;
   etoloji  N  NounCont ;
   etraf  N  NounCont ;
+  etriye  N  NounCont ;
   etsineği  N  NounCont ;
   ettoprak  N  NounCont @soft ;
   etyaran  N  NounCont ;
@@ -5431,6 +5508,7 @@ LEXICON Nouns @open=N
   fakülte  N  NounCont ;
   fakır  N  NounCont @drop ;
   fal  N  NounCont ;
+  falafel  N  NounCont @set:vow=fu ;
   falaka  N  NounCont ;
   falan  N  NounCont ;
   falanj  N  NounCont ;
@@ -5460,12 +5538,13 @@ LEXICON Nouns @open=N
   fantaziye  N  NounCont ;
   fantazya  N  NounCont ;
   fantezi  N  NounCont ;
-  fantezist  N  NounCont @soft ;
+  fantezist  N  NounCont ;
   fanti  N  NounCont ;
   fantom  N  NounCont ;
   fanus  N  NounCont ;
   fanya  N  NounCont ;
   fanyol  N  NounCont ;
+  fanzin  N  NounCont ;
   far  N  NounCont ;
   faraziyat  N  NounCont ;
   faraziye  N  NounCont ;
@@ -5500,11 +5579,11 @@ LEXICON Nouns @open=N
   faseta  N  NounCont ;
   fasikül  N  NounCont ;
   fasile  N  NounCont ;
+  fasilitatör  N  NounCont ;
   faska  N  NounCont ;
   fason  N  NounCont ;
   fasone  N  NounCont ;
   fast  N  NounCont ;
-  fastfood  N  NounCont ;
   fasulye  N  NounCont ;
   fasulyegiller  N  NounCont ;
   fasülye  N  NounCont ;
@@ -5572,6 +5651,7 @@ LEXICON Nouns @open=N
   felç  N  NounCont @soft ;
   feminist  N  NounCont ;
   feminizm  N  NounCont ;
+  femur  N  NounCont ;
   fen  N  NounCont @dbl ;
   fena  N  NounCont ;
   fenafillâh  N  NounCont ;
@@ -5579,6 +5659,7 @@ LEXICON Nouns @open=N
   fenerbalığı  N  NounCont ;
   fenik  N  NounCont @soft ;
   fenilalanin  N  NounCont ;
+  fenilketonüri  N  NounCont ;
   fenol  N  NounCont @set:vow=fr ;
   fenoloji  N  NounCont ;
   fenomen  N  NounCont ;
@@ -5587,6 +5668,7 @@ LEXICON Nouns @open=N
   fenomenoloji  N  NounCont ;
   fenotip  N  NounCont @soft ;
   fent  N  NounCont @soft ;
+  fentanil  N  NounCont ;
   feodal  N  NounCont @set:vow=fu ;
   feodalite  N  NounCont ;
   feodalizm  N  NounCont ;
@@ -5615,9 +5697,12 @@ LEXICON Nouns @open=N
   fermejüp  N  NounCont ;
   fermene  N  NounCont ;
   ferment  N  NounCont ;
+  fermentasyon  N  NounCont ;
+  fermiyon  N  NounCont ;
   fermiyum  N  NounCont ;
   fermuar  N  NounCont ;
   fernez  N  NounCont ;
+  feromon  N  NounCont ;
   fersah  N  NounCont ;
   fert  N  NounCont @soft ;
   feryat  N  NounCont @soft ;
@@ -5659,10 +5744,13 @@ LEXICON Nouns @open=N
   fiber  N  NounCont ;
   fiberglas  N  NounCont ;
   fiberoptik  N  NounCont @soft ;
+  fibrilasyon  N  NounCont ;
   fibrin  N  NounCont ;
   fibrinojen  N  NounCont ;
   fibromiyalji  N  NounCont ;
   fibroz  N  NounCont ;
+  fibrozis  N  NounCont ;
+  fibula  N  NounCont ;
   fidan  N  NounCont ;
   fide  N  NounCont ;
   fideizm  N  NounCont ;
@@ -5673,6 +5761,7 @@ LEXICON Nouns @open=N
   figür  N  NounCont ;
   figüran  N  NounCont ;
   figürasyon  N  NounCont ;
+  figürin  N  NounCont ;
   fihrist  N  NounCont ;
   fiil  N  NounCont ;
   fiiliyat  N  NounCont ;
@@ -5706,7 +5795,9 @@ LEXICON Nouns @open=N
   filizî  N  NounCont ;
   filkulağı  N  NounCont ;
   film  N  NounCont ;
+  filmografi  N  NounCont ;
   filo  N  NounCont ;
+  filogenetik  N  NounCont @soft ;
   filojenez  N  NounCont ;
   filojeni  N  NounCont ;
   filoksera  N  NounCont ;
@@ -5719,6 +5810,7 @@ LEXICON Nouns @open=N
   filtrasyon  N  NounCont ;
   filtre  N  NounCont ;
   filum  N  NounCont ;
+  filyasyon  N  NounCont ;
   filâman  N  NounCont ;
   filân  N  NounCont ;
   filânca  N  NounCont ;
@@ -5735,6 +5827,7 @@ LEXICON Nouns @open=N
   finiş  N  NounCont ;
   fink  N  NounCont ;
   fino  N  NounCont ;
+  fintek  N  NounCont ;
   firak  N  NounCont ;
   firar  N  NounCont ;
   firarî  N  NounCont ;
@@ -5762,7 +5855,10 @@ LEXICON Nouns @open=N
   fitin  N  NounCont ;
   fitne  N  NounCont ;
   fitness  N  NounCont ;
+  fitokimyasal  N  NounCont ;
   fitopatoloji  N  NounCont ;
+  fitoplankton  N  NounCont ;
+  fitoterapi  N  NounCont ;
   fitre  N  NounCont ;
   fiyaka  N  NounCont ;
   fiyasko  N  NounCont ;
@@ -5791,11 +5887,12 @@ LEXICON Nouns @open=N
   fişekhane  N  NounCont ;
   fişka  N  NounCont ;
   fişne  N  NounCont ;
+  flakon  N  NounCont ;
   flamanlar  N  NounCont ;
   flamenko  N  NounCont ;
   flarmoni  N  NounCont ;
-  flashback  N  NounCont @soft ;
   flaster  N  NounCont ;
+  flavonoid  N  NounCont ;
   flebit  N  NounCont ;
   flegmon  N  NounCont ;
   fleol  N  NounCont @set:vow=fr ;
@@ -5847,6 +5944,7 @@ LEXICON Nouns @open=N
   fokurtu  N  NounCont ;
   fokus  N  NounCont ;
   fol  N  NounCont ;
+  folat  N  NounCont ;
   folik  N  NounCont @soft ;
   folikül  N  NounCont ;
   folk  N  NounCont ;
@@ -5858,6 +5956,7 @@ LEXICON Nouns @open=N
   fonda  N  NounCont ;
   fondan  N  NounCont ;
   fondöten  N  NounCont ;
+  fondü  N  NounCont ;
   fonem  N  NounCont ;
   fonemik  N  NounCont @soft ;
   fonetik  N  NounCont @soft ;
@@ -5871,7 +5970,6 @@ LEXICON Nouns @open=N
   fonoloji  N  NounCont ;
   fonotelgraf  N  NounCont ;
   font  N  NounCont ;
-  food  N  NounCont ;
   fora  N  NounCont ;
   forint  N  NounCont ;
   forklift  N  NounCont ;
@@ -5904,6 +6002,8 @@ LEXICON Nouns @open=N
   forza  N  NounCont ;
   foseptik  N  NounCont @soft ;
   fosfat  N  NounCont ;
+  fosfin  N  NounCont ;
+  fosfit  N  NounCont ;
   fosfor  N  NounCont ;
   fosforik  N  NounCont @soft ;
   fosforışı  N  NounCont ;
@@ -5918,6 +6018,7 @@ LEXICON Nouns @open=N
   fotoelektron  N  NounCont ;
   fotofiniş  N  NounCont ;
   fotoiletken  N  NounCont ;
+  fotokapan  N  NounCont ;
   fotokimya  N  NounCont ;
   fotokinezi  N  NounCont ;
   fotokopi  N  NounCont ;
@@ -5928,6 +6029,8 @@ LEXICON Nouns @open=N
   fotomontaj  N  NounCont ;
   fotomorfoz  N  NounCont ;
   fotomuhabiri  N  NounCont ;
+  foton  N  NounCont ;
+  fotonik  N  NounCont @soft ;
   fotoroman  N  NounCont ;
   fotosel  N  NounCont ;
   fotosentez  N  NounCont ;
@@ -5942,6 +6045,7 @@ LEXICON Nouns @open=N
   fotoğraf  N  NounCont ;
   fotoğrafhane  N  NounCont ;
   fotoşimi  N  NounCont ;
+  fotoşop  N  NounCont ;
   foya  N  NounCont ;
   foşa  N  NounCont ;
   fragman  N  NounCont ;
@@ -5980,6 +6084,7 @@ LEXICON Nouns @open=N
   frişka  N  NounCont ;
   fruktoz  N  NounCont ;
   früktoz  N  NounCont ;
+  ftalat  N  NounCont ;
   fuar  N  NounCont ;
   fuaye  N  NounCont ;
   fuel  N  NounCont ;
@@ -6133,6 +6238,7 @@ LEXICON Nouns @open=N
   gamsele  N  NounCont ;
   gamze  N  NounCont ;
   gang  N  NounCont ;
+  ganglion  N  NounCont ;
   gangliyon  N  NounCont ;
   gangster  N  NounCont ;
   ganimet  N  NounCont ;
@@ -6174,6 +6280,7 @@ LEXICON Nouns @open=N
   gasp  N  NounCont @soft ;
   gassal  N  NounCont @set:vow=fu ;
   gastrit  N  NounCont ;
+  gastroenterit  N  NounCont ;
   gastroenterolog  N  NounCont ;
   gastroenteroloji  N  NounCont ;
   gastroentrolog  N  NounCont ;
@@ -6390,6 +6497,7 @@ LEXICON Nouns @open=N
   geçirim  N  NounCont ;
   geçit  N  NounCont @soft ;
   geçişim  N  NounCont ;
+  geçişkenlik  N  NounCont @soft ;
   geçmiş  N  NounCont ;
   geğirti  N  NounCont ;
   geğrek  N  NounCont @soft ;
@@ -6400,7 +6508,9 @@ LEXICON Nouns @open=N
   gidişat  N  NounCont ;
   gidişgeliş  N  NounCont ;
   gidon  N  NounCont ;
+  gigabayt  N  NounCont ;
   gigahertz  N  NounCont ;
+  gigavat  N  NounCont ;
   gilâburu  N  NounCont ;
   ginseng  N  NounCont ;
   giray  N  NounCont ;
@@ -6428,6 +6538,7 @@ LEXICON Nouns @open=N
   gişe  N  NounCont ;
   glasnost  N  NounCont @soft ;
   gliding  N  NounCont ;
+  glifosat  N  NounCont ;
   glikojen  N  NounCont ;
   glikol  N  NounCont @set:vow=fr ;
   glikoprotein  N  NounCont ;
@@ -6436,12 +6547,15 @@ LEXICON Nouns @open=N
   glikozüri  N  NounCont ;
   glisemik  N  NounCont @soft ;
   gliserin  N  NounCont ;
+  gliserol  N  NounCont @set:vow=fr ;
   global  N  NounCont @set:vow=fu ;
   globulin  N  NounCont ;
   globülin  N  NounCont ;
   glokom  N  NounCont ;
   glokoni  N  NounCont ;
+  glukoz  N  NounCont ;
   glutamat  N  NounCont @soft ;
+  glutatyon  N  NounCont ;
   gluten  N  NounCont ;
   glâdyatör  N  NounCont ;
   glâse  N  NounCont ;
@@ -6489,6 +6603,7 @@ LEXICON Nouns @open=N
   grandük  N  NounCont ;
   grandüşes  N  NounCont ;
   granit  N  NounCont ;
+  granola  N  NounCont ;
   granül  N  NounCont ;
   granülasyon  N  NounCont ;
   granülin  N  NounCont ;
@@ -6497,6 +6612,7 @@ LEXICON Nouns @open=N
   gravyer  N  NounCont ;
   gravür  N  NounCont ;
   grayder  N  NounCont ;
+  greft  N  NounCont ;
   grekoromen  N  NounCont ;
   gren  N  NounCont ;
   grena  N  NounCont ;
@@ -6856,7 +6972,6 @@ LEXICON Nouns @open=N
   hacim  N  NounCont @drop ;
   hacir  N  NounCont @drop ;
   haciz  N  NounCont @drop ;
-  hacker  N  NounCont ;
   hacmen  N  NounCont ;
   hacı  N  NounCont ;
   hacıağa  N  NounCont ;
@@ -7122,7 +7237,7 @@ LEXICON Nouns @open=N
   hastalık  N  NounCont @soft ;
   hastane  N  NounCont ;
   hastel  N  NounCont ;
-  hasut  N  NounCont @soft @drop ;
+  hasut  N  NounCont @soft ;
   hasım  N  NounCont @drop ;
   hasır  N  NounCont ;
   hasıraltı  N  NounCont ;
@@ -7244,6 +7359,7 @@ LEXICON Nouns @open=N
   haşhaş  N  NounCont ;
   haşhaşhane  N  NounCont ;
   haşhaşyağı  N  NounCont ;
+  haşimato  N  NounCont ;
   haşir  N  NounCont @drop ;
   haşiv  N  NounCont @drop ;
   haşiye  N  NounCont ;
@@ -7265,6 +7381,7 @@ LEXICON Nouns @open=N
   hedik  N  NounCont @soft ;
   hediye  N  NounCont ;
   hedonizm  N  NounCont ;
+  hegemon  N  NounCont ;
   hegemonya  N  NounCont ;
   hekim  N  NounCont ;
   hekimbaşı  N  NounCont ;
@@ -7321,6 +7438,8 @@ LEXICON Nouns @open=N
   hepatit  N  NounCont ;
   hepatoloji  N  NounCont ;
   hepyek  N  NounCont ;
+  herbaryum  N  NounCont ;
+  herbisit  N  NounCont ;
   hercaimenekşe  N  NounCont ;
   hercaî  N  NounCont ;
   herek  N  NounCont @soft ;
@@ -7363,6 +7482,7 @@ LEXICON Nouns @open=N
   hezimet  N  NounCont ;
   hezliyat  N  NounCont ;
   hibe  N  NounCont ;
+  hibiskus  N  NounCont ;
   hibrit  N  NounCont @soft ;
   hicap  N  NounCont @soft ;
   hicaz  N  NounCont ;
@@ -7378,6 +7498,7 @@ LEXICON Nouns @open=N
   hidra  N  NounCont ;
   hidralar  N  NounCont ;
   hidrasit  N  NounCont @soft ;
+  hidrasyon  N  NounCont ;
   hidrat  N  NounCont ;
   hidrobiyolog  N  NounCont ;
   hidrobiyoloji  N  NounCont ;
@@ -7401,6 +7522,7 @@ LEXICON Nouns @open=N
   hidroklorik  N  NounCont @soft ;
   hidroklorikasit  N  NounCont @soft ;
   hidroklorür  N  NounCont ;
+  hidroksiklorokin  N  NounCont ;
   hidroksil  N  NounCont ;
   hidroksit  N  NounCont @soft ;
   hidrolik  N  NounCont @soft ;
@@ -7462,6 +7584,7 @@ LEXICON Nouns @open=N
   hiperlink  N  NounCont @soft ;
   hipermarket  N  NounCont ;
   hipertansiyon  N  NounCont ;
+  hipertiroidi  N  NounCont ;
   hipertrofi  N  NounCont ;
   hiperuzay  N  NounCont ;
   hipnoterapi  N  NounCont ;
@@ -7477,6 +7600,8 @@ LEXICON Nouns @open=N
   hipoklorit  N  NounCont @soft ;
   hipokondriyak  N  NounCont @soft ;
   hipokratik  N  NounCont @soft ;
+  hipoksi  N  NounCont ;
+  hipoplazi  N  NounCont ;
   hipopotam  N  NounCont ;
   hipopotamgiller  N  NounCont ;
   hiposantır  N  NounCont ;
@@ -7543,6 +7668,7 @@ LEXICON Nouns @open=N
   holosen  N  NounCont ;
   holotüritler  N  NounCont ;
   homeopati  N  NounCont ;
+  hominin  N  NounCont ;
   homo  N  NounCont ;
   homofobi  N  NounCont ;
   homofobik  N  NounCont @soft ;
@@ -7580,7 +7706,7 @@ LEXICON Nouns @open=N
   hotoz  N  NounCont ;
   hovarda  N  NounCont ;
   hoverkraft  N  NounCont @soft ;
-  hoyrat  N  NounCont @soft ;
+  hoyrat  N  NounCont ;
   hoyuk  N  NounCont @soft ;
   hozan  N  NounCont ;
   hoşaf  N  NounCont ;
@@ -7985,6 +8111,7 @@ LEXICON Nouns @open=N
   illet  N  NounCont ;
   illiyet  N  NounCont ;
   illüstrasyon  N  NounCont ;
+  illüstratör  N  NounCont ;
   illüzyon  N  NounCont ;
   illüzyonist  N  NounCont ;
   illüzyonizm  N  NounCont ;
@@ -8058,9 +8185,11 @@ LEXICON Nouns @open=N
   immoralizm  N  NounCont ;
   immünolog  N  NounCont ;
   immünoloji  N  NounCont ;
+  immünoterapi  N  NounCont ;
   imparator  N  NounCont ;
   imparatoriçe  N  NounCont ;
-  implant  N  NounCont @soft ;
+  implant  N  NounCont ;
+  implantasyon  N  NounCont ;
   imrahor  N  NounCont ;
   imren  N  NounCont ;
   imrenti  N  NounCont ;
@@ -8114,7 +8243,10 @@ LEXICON Nouns @open=N
   infirak  N  NounCont ;
   infirat  N  NounCont @soft ;
   infisah  N  NounCont ;
+  inflamasyon  N  NounCont ;
+  infografik  N  NounCont @soft ;
   informatik  N  NounCont @soft ;
+  infüzyon  N  NounCont ;
   ingilizanahtarı  N  NounCont ;
   ingin  N  NounCont ;
   inha  N  NounCont ;
@@ -8161,6 +8293,7 @@ LEXICON Nouns @open=N
   insanımsılar  N  NounCont ;
   insektaryum  N  NounCont ;
   insicam  N  NounCont ;
+  insidans  N  NounCont ;
   insiraf  N  NounCont ;
   insirafî  N  NounCont ;
   insiyak  N  NounCont ;
@@ -8202,8 +8335,10 @@ LEXICON Nouns @open=N
   intizam  N  NounCont ;
   intizar  N  NounCont ;
   intişar  N  NounCont ;
+  intolerans  N  NounCont ;
   intranet  N  NounCont @soft ;
   intravenöz  N  NounCont ;
+  intörn  N  NounCont ;
   inzal  N  NounCont @set:vow=fu ;
   inzibat  N  NounCont ;
   inzibatî  N  NounCont ;
@@ -8232,6 +8367,7 @@ LEXICON Nouns @open=N
   ipotek  N  NounCont @soft ;
   ipotetik  N  NounCont @soft ;
   ipotez  N  NounCont ;
+  ippon  N  NounCont ;
   ipsiler  N  NounCont ;
   iptal  N  NounCont @set:vow=fu ;
   iptida  N  NounCont ;
@@ -8531,6 +8667,7 @@ LEXICON Nouns @open=N
   izmihlâl  N  NounCont @set:vow=fu ;
   izobar  N  NounCont ;
   izohips  N  NounCont ;
+  izolasyon  N  NounCont ;
   izolâsyon  N  NounCont ;
   izolâtör  N  NounCont ;
   izomeri  N  NounCont ;
@@ -8734,6 +8871,7 @@ LEXICON Nouns @open=N
   jonglörlük  N  NounCont @soft ;
   jorjet  N  NounCont ;
   judo  N  NounCont ;
+  judoka  N  NounCont ;
   jul  N  NounCont @set:vow=fr ;
   jumping  N  NounCont ;
   jurnal  N  NounCont @set:vow=fu ;
@@ -8889,6 +9027,7 @@ LEXICON Nouns @open=N
   kalbur  N  NounCont ;
   kalburabastı  N  NounCont ;
   kalburüstü  N  NounCont ;
+  kaldera  N  NounCont ;
   kaldıraç  N  NounCont @soft ;
   kaldırım  N  NounCont ;
   kale  N  NounCont ;
@@ -9042,7 +9181,9 @@ LEXICON Nouns @open=N
   kaniş  N  NounCont ;
   kanka  N  NounCont ;
   kankan  N  NounCont ;
+  kanki  N  NounCont ;
   kankurutan  N  NounCont ;
+  kannabinoid  N  NounCont ;
   kano  N  NounCont ;
   kanola  N  NounCont ;
   kanon  N  NounCont ;
@@ -9120,6 +9261,7 @@ LEXICON Nouns @open=N
   kaporta  N  NounCont ;
   kapris  N  NounCont ;
   kapriçyo  N  NounCont ;
+  kapsaisin  N  NounCont ;
   kapsam  N  NounCont ;
   kapsol  N  NounCont ;
   kapsül  N  NounCont ;
@@ -9299,6 +9441,7 @@ LEXICON Nouns @open=N
   kardiyoskop  N  NounCont @soft ;
   kardiyoskopi  N  NounCont ;
   kare  N  NounCont ;
+  karekod  N  NounCont ;
   karekök  N  NounCont ;
   karfiçe  N  NounCont ;
   karga  N  NounCont ;
@@ -9344,7 +9487,9 @@ LEXICON Nouns @open=N
   karnıyarık  N  NounCont @soft ;
   karo  N  NounCont ;
   karoser  N  NounCont ;
+  karot  N  NounCont ;
   karoten  N  NounCont ;
+  karotenoid  N  NounCont ;
   karpit  N  NounCont ;
   karpuz  N  NounCont ;
   karsak  N  NounCont @soft ;
@@ -9543,6 +9688,7 @@ LEXICON Nouns @open=N
   kayakartalı  N  NounCont ;
   kayaking  N  NounCont ;
   kayakkabı  N  NounCont ;
+  kayaksever  N  NounCont ;
   kayan  N  NounCont ;
   kayar  N  NounCont ;
   kayarto  N  NounCont ;
@@ -9758,6 +9904,7 @@ LEXICON Nouns @open=N
   kenarortay  N  NounCont ;
   kenarsuyu  N  NounCont ;
   kendibeslek  N  NounCont @soft ;
+  kendilik  N  NounCont @soft ;
   kendiliğindelik  N  NounCont @soft ;
   kendir  N  NounCont ;
   kendirgiller  N  NounCont ;
@@ -9867,6 +10014,7 @@ LEXICON Nouns @open=N
   kesyap  N  NounCont @soft ;
   ket  N  NounCont ;
   ketal  N  NounCont @set:vow=fu ;
+  ketamin  N  NounCont ;
   kete  N  NounCont ;
   keten  N  NounCont ;
   ketengiller  N  NounCont ;
@@ -9949,7 +10097,7 @@ LEXICON Nouns @open=N
   kilosikl  N  NounCont ;
   kiloton  N  NounCont ;
   kilovat  N  NounCont ;
-  kilovatsaat  N  NounCont @soft @set:vow=fu ;
+  kilovatsaat  N  NounCont @set:vow=fu ;
   kilovolt  N  NounCont ;
   kils  N  NounCont ;
   kilüs  N  NounCont ;
@@ -9965,6 +10113,7 @@ LEXICON Nouns @open=N
   kimüs  N  NounCont ;
   kin  N  NounCont ;
   kinaye  N  NounCont ;
+  kinaz  N  NounCont ;
   kinematik  N  NounCont @soft ;
   kineskop  N  NounCont @soft ;
   kinestezi  N  NounCont ;
@@ -9972,6 +10121,7 @@ LEXICON Nouns @open=N
   kinin  N  NounCont ;
   kinizm  N  NounCont ;
   kiniş  N  NounCont ;
+  kinoa  N  NounCont ;
   kip  N  NounCont ;
   kipe  N  NounCont ;
   kiplenim  N  NounCont ;
@@ -10026,6 +10176,7 @@ LEXICON Nouns @open=N
   kişioğlu  N  NounCont ;
   kişmiş  N  NounCont ;
   kişniş  N  NounCont ;
+  klad  N  NounCont ;
   klarinet  N  NounCont @soft ;
   klarinetçi  N  NounCont ;
   klarnet  N  NounCont ;
@@ -10038,6 +10189,7 @@ LEXICON Nouns @open=N
   klimatolog  N  NounCont ;
   klimatoloji  N  NounCont ;
   klinik  N  NounCont @soft ;
+  klinisyen  N  NounCont ;
   klinker  N  NounCont ;
   klinometre  N  NounCont ;
   klip  N  NounCont @soft ;
@@ -10053,6 +10205,7 @@ LEXICON Nouns @open=N
   klorik  N  NounCont @soft ;
   klorofil  N  NounCont ;
   kloroform  N  NounCont ;
+  klorokin  N  NounCont ;
   klorometri  N  NounCont ;
   kloroplâst  N  NounCont ;
   kloroz  N  NounCont ;
@@ -10098,6 +10251,7 @@ LEXICON Nouns @open=N
   kodeks  N  NounCont ;
   kodes  N  NounCont ;
   kodifikasyon  N  NounCont ;
+  kodon  N  NounCont ;
   kodoş  N  NounCont ;
   kofa  N  NounCont ;
   kofana  N  NounCont ;
@@ -10113,10 +10267,11 @@ LEXICON Nouns @open=N
   kokainman  N  NounCont ;
   kokainomani  N  NounCont ;
   kokarca  N  NounCont ;
-  kokart  N  NounCont @soft ;
+  kokart  N  NounCont ;
   koket  N  NounCont ;
   koketri  N  NounCont ;
   kokimbit  N  NounCont ;
+  kokina  N  NounCont ;
   kokkömürü  N  NounCont ;
   koklam  N  NounCont ;
   kokona  N  NounCont ;
@@ -10163,6 +10318,7 @@ LEXICON Nouns @open=N
   kolik  N  NounCont @soft ;
   kolit  N  NounCont ;
   kolkola  N  NounCont ;
+  kollajen  N  NounCont ;
   kolleksiyon  N  NounCont ;
   kollektif  N  NounCont ;
   kollektivist  N  NounCont ;
@@ -10180,6 +10336,7 @@ LEXICON Nouns @open=N
   kolonoskopi  N  NounCont ;
   kolonya  N  NounCont ;
   kolonyalist  N  NounCont ;
+  kolonyalizm  N  NounCont ;
   kolordu  N  NounCont ;
   koloridye  N  NounCont ;
   kolorimetre  N  NounCont ;
@@ -10202,6 +10359,7 @@ LEXICON Nouns @open=N
   komando  N  NounCont ;
   komar  N  NounCont ;
   kombi  N  NounCont ;
+  kombin  N  NounCont ;
   kombina  N  NounCont ;
   kombinasyon  N  NounCont ;
   kombinatoryal  N  NounCont ;
@@ -10229,6 +10387,7 @@ LEXICON Nouns @open=N
   komplikasyon  N  NounCont ;
   kompliman  N  NounCont ;
   komplo  N  NounCont ;
+  komponent  N  NounCont ;
   kompost  N  NounCont @soft ;
   komposto  N  NounCont ;
   kompozisyon  N  NounCont ;
@@ -10286,6 +10445,7 @@ LEXICON Nouns @open=N
   konkret  N  NounCont ;
   konkur  N  NounCont ;
   konkurhipik  N  NounCont @soft ;
+  konnektör  N  NounCont ;
   konsa  N  NounCont ;
   konsantrasyon  N  NounCont ;
   konsensus  N  NounCont ;
@@ -10301,6 +10461,7 @@ LEXICON Nouns @open=N
   konserve  N  NounCont ;
   konservele  N  NounCont ;
   konsey  N  NounCont ;
+  konsil  N  NounCont ;
   konsol  N  NounCont ;
   konsolidasyon  N  NounCont ;
   konsolit  N  NounCont @soft ;
@@ -10319,6 +10480,7 @@ LEXICON Nouns @open=N
   kont  N  NounCont ;
   kontak  N  NounCont @soft ;
   kontaklens  N  NounCont ;
+  kontaminasyon  N  NounCont ;
   konteks  N  NounCont ;
   kontekst  N  NounCont ;
   kontenjan  N  NounCont ;
@@ -10402,6 +10564,7 @@ LEXICON Nouns @open=N
   korida  N  NounCont ;
   koridor  N  NounCont ;
   korindon  N  NounCont ;
+  korist  N  NounCont ;
   korku  N  NounCont ;
   korna  N  NounCont ;
   kornea  N  NounCont ;
@@ -10411,6 +10574,7 @@ LEXICON Nouns @open=N
   kornişon  N  NounCont ;
   korno  N  NounCont ;
   koro  N  NounCont ;
+  koronavirüs  N  NounCont ;
   korozyon  N  NounCont ;
   korporasyon  N  NounCont ;
   korpus  N  NounCont ;
@@ -10420,6 +10584,8 @@ LEXICON Nouns @open=N
   korte  N  NounCont ;
   kortej  N  NounCont ;
   korteks  N  NounCont ;
+  kortikosteroid  N  NounCont ;
+  kortizol  N  NounCont @set:vow=fr ;
   kortizon  N  NounCont ;
   koru  N  NounCont ;
   korucu  N  NounCont ;
@@ -10543,6 +10709,7 @@ LEXICON Nouns @open=N
   kriptolog  N  NounCont ;
   kriptoloji  N  NounCont ;
   kripton  N  NounCont ;
+  kriptopara  N  NounCont ;
   kristal  N  NounCont @set:vow=fu ;
   kristalize  N  NounCont ;
   kristalografi  N  NounCont ;
@@ -10585,9 +10752,11 @@ LEXICON Nouns @open=N
   ksiloloji  N  NounCont ;
   kuaför  N  NounCont ;
   kuantum  N  NounCont ;
+  kuark  N  NounCont ;
   kuars  N  NounCont ;
   kuart  N  NounCont @soft ;
   kuartet  N  NounCont ;
+  kuasar  N  NounCont ;
   kubbe  N  NounCont ;
   kubur  N  NounCont ;
   kucak  N  NounCont @soft ;
@@ -10688,6 +10857,7 @@ LEXICON Nouns @open=N
   kurgu  N  NounCont ;
   kurgubilim  N  NounCont ;
   kurk  N  NounCont ;
+  kurkumin  N  NounCont ;
   kurlağan  N  NounCont ;
   kurmay  N  NounCont ;
   kurna  N  NounCont ;
@@ -10908,6 +11078,7 @@ LEXICON Nouns @open=N
   köşker  N  NounCont ;
   kûfî  N  NounCont ;
   kübist  N  NounCont ;
+  kübit  N  NounCont ;
   kübizm  N  NounCont ;
   küf  N  NounCont ;
   küfe  N  NounCont ;
@@ -11315,6 +11486,7 @@ LEXICON Nouns @open=N
   latife  N  NounCont ;
   latifundia  N  NounCont ;
   latilokum  N  NounCont ;
+  latte  N  NounCont ;
   laubai  N  NounCont ;
   laubalî  N  NounCont ;
   lav  N  NounCont ;
@@ -11346,7 +11518,6 @@ LEXICON Nouns @open=N
   lağıv  N  NounCont @drop ;
   laşe  N  NounCont ;
   le  N  NounCont ;
-  leasing  N  NounCont ;
   leb  N  NounCont ;
   lebaleb  N  NounCont ;
   lebiderya  N  NounCont ;
@@ -11372,6 +11543,7 @@ LEXICON Nouns @open=N
   leksikoloji  N  NounCont ;
   lektör  N  NounCont ;
   lemis  N  NounCont @drop ;
+  lemur  N  NounCont ;
   lenf  N  NounCont ;
   lenfa  N  NounCont ;
   lenfatizm  N  NounCont ;
@@ -11424,6 +11596,7 @@ LEXICON Nouns @open=N
   liberalizm  N  NounCont ;
   liberasyon  N  NounCont ;
   libero  N  NounCont ;
+  liberteryen  N  NounCont ;
   libido  N  NounCont ;
   libor  N  NounCont ;
   liboş  N  NounCont ;
@@ -11465,8 +11638,10 @@ LEXICON Nouns @open=N
   linç  N  NounCont @soft ;
   lipari  N  NounCont ;
   liparit  N  NounCont ;
+  lipaz  N  NounCont ;
   lipit  N  NounCont @soft ;
   lipom  N  NounCont ;
+  lipoprotein  N  NounCont ;
   liposuction  N  NounCont ;
   lipsos  N  NounCont ;
   lipsoz  N  NounCont ;
@@ -11499,11 +11674,14 @@ LEXICON Nouns @open=N
   liyezon  N  NounCont ;
   lizol  N  NounCont ;
   lizöz  N  NounCont ;
+  liç  N  NounCont ;
+  lob  N  NounCont ;
   lobelya  N  NounCont ;
   lobi  N  NounCont ;
   lobut  N  NounCont ;
   loca  N  NounCont ;
   loda  N  NounCont ;
+  loder  N  NounCont ;
   lodos  N  NounCont ;
   logaritma  N  NounCont ;
   logistik  N  NounCont @soft ;
@@ -11602,14 +11780,13 @@ LEXICON Nouns @open=N
   macenta  N  NounCont ;
   macera  N  NounCont ;
   maceraperest  N  NounCont ;
-  macintosh  N  NounCont ;
   macun  N  NounCont ;
   madalya  N  NounCont ;
   madalyon  N  NounCont ;
   madam  N  NounCont ;
   madde  N  NounCont ;
   maddiyat  N  NounCont ;
-  maddiyet  N  NounCont @soft ;
+  maddiyet  N  NounCont ;
   maden  N  NounCont ;
   madenkırmız  N  NounCont ;
   madensuyu  N  NounCont ;
@@ -11651,11 +11828,11 @@ LEXICON Nouns @open=N
   mahkeme  N  NounCont ;
   mahkukat  N  NounCont @soft ;
   mahkum  N  NounCont ;
-  mahkumiyet  N  NounCont @soft ;
+  mahkumiyet  N  NounCont ;
   mahkûk  N  NounCont ;
   mahkûkât  N  NounCont ;
   mahkûmiyet  N  NounCont ;
-  mahkümiyet  N  NounCont @soft ;
+  mahkümiyet  N  NounCont ;
   mahlep  N  NounCont @soft ;
   mahluk  N  NounCont ;
   mahlukat  N  NounCont @soft ;
@@ -11711,6 +11888,7 @@ LEXICON Nouns @open=N
   makara  N  NounCont ;
   makarena  N  NounCont ;
   makarna  N  NounCont ;
+  makaron  N  NounCont ;
   makas  N  NounCont ;
   makaskâr  N  NounCont ;
   makastar  N  NounCont ;
@@ -11728,7 +11906,9 @@ LEXICON Nouns @open=N
   makosen  N  NounCont ;
   makrame  N  NounCont ;
   makroekonomi  N  NounCont ;
+  makrofaj  N  NounCont ;
   makroiktisat  N  NounCont @soft ;
+  makrome  N  NounCont ;
   makrosefal  N  NounCont @set:vow=fu ;
   maksat  N  NounCont @soft ;
   maksi  N  NounCont ;
@@ -11749,6 +11929,7 @@ LEXICON Nouns @open=N
   malakit  N  NounCont ;
   malarya  N  NounCont ;
   malaz  N  NounCont ;
+  malformasyon  N  NounCont ;
   malgama  N  NounCont ;
   malihulya  N  NounCont ;
   malihülya  N  NounCont ;
@@ -11760,6 +11941,7 @@ LEXICON Nouns @open=N
   malkoç  N  NounCont ;
   malkıran  N  NounCont ;
   malmüdürü  N  NounCont ;
+  malpraktis  N  NounCont ;
   malt  N  NounCont ;
   maltaeriği  N  NounCont ;
   maltahumması  N  NounCont ;
@@ -11814,6 +11996,7 @@ LEXICON Nouns @open=N
   manganin  N  NounCont ;
   mangiz  N  NounCont ;
   mango  N  NounCont ;
+  mangrov  N  NounCont ;
   mangır  N  NounCont ;
   mani  N  NounCont ;
   manifatura  N  NounCont ;
@@ -11822,6 +12005,7 @@ LEXICON Nouns @open=N
   manika  N  NounCont ;
   manikür  N  NounCont ;
   maniple  N  NounCont ;
+  manipülasyon  N  NounCont ;
   manipüle  N  NounCont ;
   manipülâsyon  N  NounCont ;
   manipülâtör  N  NounCont ;
@@ -11845,6 +12029,7 @@ LEXICON Nouns @open=N
   mantinota  N  NounCont ;
   mantis  N  NounCont ;
   manto  N  NounCont ;
+  mantra  N  NounCont ;
   mantı  N  NounCont ;
   mantık  N  NounCont @soft ;
   mantıkdışı  N  NounCont ;
@@ -11920,6 +12105,7 @@ LEXICON Nouns @open=N
   marufiyet  N  NounCont ;
   marul  N  NounCont ;
   maruzat  N  NounCont ;
+  maruziyet  N  NounCont ;
   marya  N  NounCont ;
   marş  N  NounCont ;
   marşandiz  N  NounCont ;
@@ -11952,6 +12138,7 @@ LEXICON Nouns @open=N
   mastara  N  NounCont ;
   mastektomi  N  NounCont ;
   master  N  NounCont ;
+  mastering  N  NounCont ;
   mastika  N  NounCont ;
   mastodon  N  NounCont ;
   masturbasyon  N  NounCont ;
@@ -12013,6 +12200,7 @@ LEXICON Nouns @open=N
   mayna  N  NounCont ;
   mayo  N  NounCont ;
   mayonez  N  NounCont ;
+  mayoz  N  NounCont ;
   maytap  N  NounCont @soft ;
   mayın  N  NounCont ;
   mayıs  N  NounCont ;
@@ -12106,7 +12294,7 @@ LEXICON Nouns @open=N
   meftuniyet  N  NounCont ;
   meful  N  NounCont @set:vow=fr ;
   mega  N  NounCont ;
-  megabayt  N  NounCont @soft ;
+  megabayt  N  NounCont ;
   megabit  N  NounCont ;
   megafon  N  NounCont ;
   megahertz  N  NounCont ;
@@ -12119,6 +12307,7 @@ LEXICON Nouns @open=N
   megastar  N  NounCont ;
   megaton  N  NounCont ;
   megavat  N  NounCont ;
+  megavatsaat  N  NounCont @set:vow=fu ;
   mehabet  N  NounCont ;
   mehaz  N  NounCont ;
   mehdî  N  NounCont ;
@@ -12235,6 +12424,8 @@ LEXICON Nouns @open=N
   mensur  N  NounCont ;
   menteşe  N  NounCont ;
   mentol  N  NounCont @set:vow=fr ;
+  mentor  N  NounCont ;
+  mentör  N  NounCont ;
   menzil  N  NounCont ;
   menzile  N  NounCont ;
   menü  N  NounCont ;
@@ -12330,6 +12521,7 @@ LEXICON Nouns @open=N
   met  N  NounCont @soft @dbl ;
   meta  N  NounCont ;
   metabolik  N  NounCont @soft ;
+  metabolit  N  NounCont ;
   metabolize  N  NounCont ;
   metabolizma  N  NounCont ;
   metafizik  N  NounCont @soft ;
@@ -12345,6 +12537,8 @@ LEXICON Nouns @open=N
   metamorfoz  N  NounCont ;
   metan  N  NounCont ;
   metanet  N  NounCont ;
+  metanfetamin  N  NounCont ;
+  metanol  N  NounCont @set:vow=fr ;
   metastatik  N  NounCont @soft ;
   metastaz  N  NounCont ;
   metatez  N  NounCont ;
@@ -12359,6 +12553,7 @@ LEXICON Nouns @open=N
   methüsena  N  NounCont ;
   metih  N  NounCont ;
   metil  N  NounCont ;
+  metilasyon  N  NounCont ;
   metilen  N  NounCont ;
   metin  N  NounCont @drop ;
   metneryum  N  NounCont ;
@@ -12424,7 +12619,7 @@ LEXICON Nouns @open=N
   meydani  N  NounCont ;
   meyhane  N  NounCont ;
   meyil  N  NounCont @drop ;
-  meymenet  N  NounCont @soft ;
+  meymenet  N  NounCont ;
   meyusiyet  N  NounCont ;
   meyva  N  NounCont ;
   meyve  N  NounCont ;
@@ -12441,6 +12636,7 @@ LEXICON Nouns @open=N
   mezbele  N  NounCont ;
   meze  N  NounCont ;
   mezellet  N  NounCont ;
+  mezenformasyon  N  NounCont ;
   mezgeldek  N  NounCont @soft ;
   mezgit  N  NounCont ;
   mezgitgiller  N  NounCont ;
@@ -12452,6 +12648,7 @@ LEXICON Nouns @open=N
   mezolitik  N  NounCont @soft ;
   mezon  N  NounCont ;
   mezosfer  N  NounCont ;
+  mezoterapi  N  NounCont ;
   mezozoik  N  NounCont @soft ;
   mezozom  N  NounCont ;
   mezra  N  NounCont ;
@@ -12461,7 +12658,7 @@ LEXICON Nouns @open=N
   mezzosoprano  N  NounCont ;
   mezür  N  NounCont ;
   meç  N  NounCont ;
-  meçhul  N  NounCont ;
+  meçhul  N  NounCont @set:vow=fr ;
   meçhulât  N  NounCont ;
   meşakkat  N  NounCont @soft @set:vow=fu ;
   meşale  N  NounCont ;
@@ -12510,10 +12707,14 @@ LEXICON Nouns @open=N
   mikaşist  N  NounCont ;
   mikoloji  N  NounCont ;
   mikoz  N  NounCont ;
+  mikroalg  N  NounCont @set:vow=fu ;
   mikroamper  N  NounCont ;
   mikrobilgisayar  N  NounCont ;
+  mikrobiyalit  N  NounCont ;
   mikrobiyolog  N  NounCont ;
   mikrobiyoloji  N  NounCont ;
+  mikrobiyom  N  NounCont ;
+  mikrobiyota  N  NounCont ;
   mikrocerrahi  N  NounCont ;
   mikrodalga  N  NounCont ;
   mikrodevre  N  NounCont ;
@@ -12537,9 +12738,11 @@ LEXICON Nouns @open=N
   mikrolit  N  NounCont ;
   mikrometre  N  NounCont ;
   mikromimari  N  NounCont ;
+  mikromobilite  N  NounCont ;
   mikron  N  NounCont ;
   mikroorganizma  N  NounCont ;
   mikrop  N  NounCont @soft ;
+  mikroplastik  N  NounCont @soft ;
   mikroprogram  N  NounCont ;
   mikrosaniye  N  NounCont ;
   mikrosefal  N  NounCont @set:vow=fu ;
@@ -12603,7 +12806,7 @@ LEXICON Nouns @open=N
   minibilgisayar  N  NounCont ;
   minibüs  N  NounCont ;
   minimal  N  NounCont @set:vow=fu ;
-  minimalist  N  NounCont @soft ;
+  minimalist  N  NounCont ;
   minimalizm  N  NounCont ;
   minimetre  N  NounCont ;
   minimini  N  NounCont ;
@@ -12667,9 +12870,12 @@ LEXICON Nouns @open=N
   miyasma  N  NounCont ;
   miyav  N  NounCont ;
   miyaz  N  NounCont ;
+  miyelin  N  NounCont ;
   miyokard  N  NounCont ;
+  miyokardit  N  NounCont ;
   miyokart  N  NounCont @soft ;
   miyom  N  NounCont ;
+  miyopi  N  NounCont ;
   miyosen  N  NounCont ;
   miza  N  NounCont ;
   mizacen  N  NounCont ;
@@ -12689,7 +12895,9 @@ LEXICON Nouns @open=N
   mobil  N  NounCont ;
   mobilet  N  NounCont ;
   mobilite  N  NounCont ;
+  mobilizasyon  N  NounCont ;
   mobilya  N  NounCont ;
+  mobing  N  NounCont ;
   mod  N  NounCont ;
   moda  N  NounCont ;
   modaevi  N  NounCont ;
@@ -12699,15 +12907,18 @@ LEXICON Nouns @open=N
   modelist  N  NounCont ;
   modelâj  N  NounCont ;
   modem  N  NounCont ;
+  moderasyon  N  NounCont ;
   moderato  N  NounCont ;
   moderatör  N  NounCont ;
   modernist  N  NounCont ;
+  modernite  N  NounCont ;
   modernizasyon  N  NounCont ;
   modernizm  N  NounCont ;
   modifikasyon  N  NounCont ;
   modifiye  N  NounCont ;
   modistra  N  NounCont ;
   modül  N  NounCont ;
+  modülasyon  N  NounCont ;
   modülatör  N  NounCont ;
   modülâsyon  N  NounCont ;
   moher  N  NounCont ;
@@ -12745,8 +12956,10 @@ LEXICON Nouns @open=N
   monokrom  N  NounCont ;
   monoksit  N  NounCont @soft ;
   monokültür  N  NounCont ;
+  monolit  N  NounCont ;
   monolitik  N  NounCont @soft ;
   monolog  N  NounCont ;
+  monomer  N  NounCont ;
   monopol  N  NounCont @set:vow=fr ;
   monoray  N  NounCont ;
   monosodyum  N  NounCont ;
@@ -12781,6 +12994,7 @@ LEXICON Nouns @open=N
   morsalkım  N  NounCont ;
   morsgiller  N  NounCont ;
   mortadella  N  NounCont ;
+  mortalite  N  NounCont ;
   mortgage  N  NounCont ;
   morto  N  NounCont ;
   moruk  N  NounCont @soft ;
@@ -12792,15 +13006,18 @@ LEXICON Nouns @open=N
   motivasyon  N  NounCont ;
   motive  N  NounCont ;
   motokros  N  NounCont ;
+  motokurye  N  NounCont ;
   motopomp  N  NounCont ;
   motor  N  NounCont ;
   motorbot  N  NounCont ;
   motorin  N  NounCont ;
   motorsiklet  N  NounCont ;
+  motoryat  N  NounCont ;
   motoryağı  N  NounCont ;
   motosiklet  N  NounCont ;
   mototren  N  NounCont ;
   motris  N  NounCont ;
+  motto  N  NounCont ;
   mouse  N  NounCont ;
   mozaik  N  NounCont @soft ;
   mozak  N  NounCont @soft ;
@@ -12930,6 +13147,7 @@ LEXICON Nouns @open=N
   mukus  N  NounCont ;
   multimedya  N  NounCont ;
   multimilyoner  N  NounCont ;
+  multivitamin  N  NounCont ;
   multivizyon  N  NounCont ;
   mulâj  N  NounCont ;
   mum  N  NounCont ;
@@ -13193,7 +13411,9 @@ LEXICON Nouns @open=N
   müsemmen  N  NounCont ;
   müsevvit  N  NounCont @soft ;
   müshil  N  NounCont ;
+  müsilaj  N  NounCont ;
   müskirat  N  NounCont ;
+  müsli  N  NounCont ;
   müslüman  N  NounCont ;
   müstaceliyet  N  NounCont ;
   müstahak  N  NounCont ;
@@ -13356,6 +13576,9 @@ LEXICON Nouns @open=N
   nanay  N  NounCont ;
   nane  N  NounCont ;
   nanik  N  NounCont @soft ;
+  nanometre  N  NounCont ;
+  nanopartikül  N  NounCont ;
+  nanoparçacık  N  NounCont @soft ;
   nanosaniye  N  NounCont ;
   nanoteknoloji  N  NounCont ;
   nansuk  N  NounCont @soft ;
@@ -13455,6 +13678,7 @@ LEXICON Nouns @open=N
   nekais  N  NounCont ;
   nekbet  N  NounCont ;
   nekroloji  N  NounCont ;
+  nekropol  N  NounCont @set:vow=fr ;
   nekroz  N  NounCont ;
   nektar  N  NounCont ;
   nektarin  N  NounCont ;
@@ -13471,6 +13695,7 @@ LEXICON Nouns @open=N
   neofaşizm  N  NounCont ;
   neojen  N  NounCont ;
   neoklasisizm  N  NounCont ;
+  neoliberalizm  N  NounCont ;
   neolojizm  N  NounCont ;
   neomisin  N  NounCont ;
   neon  N  NounCont ;
@@ -13618,7 +13843,6 @@ LEXICON Nouns @open=N
   nota  N  NounCont ;
   notam  N  NounCont ;
   notasyon  N  NounCont ;
-  notebook  N  NounCont @soft ;
   noter  N  NounCont ;
   nova  N  NounCont ;
   nuhuset  N  NounCont ;
@@ -13635,6 +13859,7 @@ LEXICON Nouns @open=N
   nâr  N  NounCont ;
   nâzım  N  NounCont ;
   nöbet  N  NounCont ;
+  nörobilim  N  NounCont ;
   nörofizyoloji  N  NounCont ;
   nörolog  N  NounCont ;
   nöroloji  N  NounCont ;
@@ -13643,15 +13868,17 @@ LEXICON Nouns @open=N
   nöropeptit  N  NounCont @soft ;
   nöropsikolog  N  NounCont ;
   nörotik  N  NounCont @soft ;
+  nörotransmitter  N  NounCont ;
   nöroşirürji  N  NounCont ;
   nöroşirürjiyen  N  NounCont ;
   nötralizasyon  N  NounCont ;
   nötrino  N  NounCont ;
+  nötrofil  N  NounCont ;
   nötron  N  NounCont ;
   nü  N  NounCont ;
   nüans  N  NounCont ;
   nübüvvet  N  NounCont ;
-  nüdist  N  NounCont @soft ;
+  nüdist  N  NounCont ;
   nüdizm  N  NounCont ;
   nüfus  N  NounCont ;
   nüfusbilim  N  NounCont ;
@@ -13659,6 +13886,7 @@ LEXICON Nouns @open=N
   nühüft  N  NounCont ;
   nükleon  N  NounCont ;
   nükleoprotein  N  NounCont ;
+  nükleotit  N  NounCont @soft ;
   nüks  N  NounCont ;
   nükte  N  NounCont ;
   nükul  N  NounCont @set:vow=fr ;
@@ -13684,11 +13912,13 @@ LEXICON Nouns @open=N
   objektif  N  NounCont ;
   objektivite  N  NounCont ;
   objektivizm  N  NounCont ;
+  oblast  N  NounCont ;
   obligasyon  N  NounCont ;
   obruk  N  NounCont @soft ;
   observatuar  N  NounCont ;
   observatuvar  N  NounCont ;
   obsesyon  N  NounCont ;
+  obsidiyen  N  NounCont ;
   obsidyen  N  NounCont ;
   obskürantizm  N  NounCont ;
   obstrüksiyon  N  NounCont ;
@@ -13736,6 +13966,7 @@ LEXICON Nouns @open=N
   oksidatif  N  NounCont ;
   oksijen  N  NounCont ;
   oksilit  N  NounCont @soft ;
+  oksimetre  N  NounCont ;
   oksipital  N  NounCont ;
   oksit  N  NounCont @soft ;
   oksitosin  N  NounCont ;
@@ -13766,6 +13997,7 @@ LEXICON Nouns @open=N
   olein  N  NounCont ;
   oleometre  N  NounCont ;
   olgu  N  NounCont ;
+  oligark  N  NounCont ;
   oligarşi  N  NounCont ;
   oligoklâz  N  NounCont ;
   oligopol  N  NounCont ;
@@ -13775,6 +14007,7 @@ LEXICON Nouns @open=N
   olivin  N  NounCont ;
   olmaz  N  NounCont ;
   olta  N  NounCont ;
+  oltalama  N  NounCont ;
   oluk  N  NounCont @soft ;
   olumsal  N  NounCont ;
   olupbitti  N  NounCont ;
@@ -13796,14 +14029,17 @@ LEXICON Nouns @open=N
   omurgalılar  N  NounCont ;
   omurgasızlar  N  NounCont ;
   omurilik  N  NounCont @soft ;
+  omuz  N  NounCont ;
   omuz  N  NounCont @drop ;
   omuzdaş  N  NounCont ;
   omça  N  NounCont ;
+  onam  N  NounCont ;
   onanizm  N  NounCont ;
   onarım  N  NounCont ;
   onay  N  NounCont ;
   onbaşı  N  NounCont ;
   onbiraylık  N  NounCont @soft ;
+  ondalık  N  NounCont @soft ;
   onejit  N  NounCont @soft ;
   ongen  N  NounCont ;
   ongun  N  NounCont ;
@@ -13834,6 +14070,7 @@ LEXICON Nouns @open=N
   operatris  N  NounCont ;
   operatör  N  NounCont ;
   operet  N  NounCont ;
+  opioid  N  NounCont ;
   oportünist  N  NounCont ;
   oportünizm  N  NounCont ;
   opsiyon  N  NounCont ;
@@ -13843,6 +14080,7 @@ LEXICON Nouns @open=N
   optimizasyon  N  NounCont ;
   optimize  N  NounCont ;
   optimizm  N  NounCont ;
+  optisyen  N  NounCont ;
   optoelektronik  N  NounCont @soft ;
   optometrist  N  NounCont ;
   opus  N  NounCont ;
@@ -13970,7 +14208,9 @@ LEXICON Nouns @open=N
   otobüs  N  NounCont ;
   otodidakt  N  NounCont ;
   otoerotizm  N  NounCont ;
+  otofaji  N  NounCont ;
   otogar  N  NounCont ;
+  otogaz  N  NounCont ;
   otografi  N  NounCont ;
   otojestiyon  N  NounCont ;
   otokar  N  NounCont ;
@@ -13991,6 +14231,7 @@ LEXICON Nouns @open=N
   otopilot  N  NounCont @soft ;
   otoplâsti  N  NounCont ;
   otopomp  N  NounCont ;
+  otoportre  N  NounCont ;
   otoprodüktör  N  NounCont ;
   otopsi  N  NounCont ;
   otoradyografi  N  NounCont ;
@@ -14011,7 +14252,6 @@ LEXICON Nouns @open=N
   otuzbir  N  NounCont ;
   otuzbirci  N  NounCont ;
   otyiyenler  N  NounCont ;
-  outlook  N  NounCont @soft ;
   ova  N  NounCont ;
   oval  N  NounCont @set:vow=fu ;
   overlok  N  NounCont @soft ;
@@ -14035,6 +14275,7 @@ LEXICON Nouns @open=N
   oyum  N  NounCont ;
   oyun  N  NounCont ;
   oyuncak  N  NounCont @soft ;
+  oyunsever  N  NounCont ;
   oyuntu  N  NounCont ;
   ozalit  N  NounCont ;
   ozan  N  NounCont ;
@@ -14126,12 +14367,16 @@ LEXICON Nouns @open=N
   pandıras  N  NounCont ;
   panel  N  NounCont ;
   panelist  N  NounCont ;
+  panelvan  N  NounCont ;
+  pangolin  N  NounCont ;
   panik  N  NounCont @soft ;
   panikatak  N  NounCont @soft ;
   panjur  N  NounCont ;
   pankart  N  NounCont ;
+  pankek  N  NounCont ;
   pankras  N  NounCont ;
   pankreas  N  NounCont ;
+  pankreatit  N  NounCont ;
   pano  N  NounCont ;
   panorama  N  NounCont ;
   pansiyon  N  NounCont ;
@@ -14195,10 +14440,12 @@ LEXICON Nouns @open=N
   paralizi  N  NounCont ;
   paralojizm  N  NounCont ;
   paralâks  N  NounCont ;
+  paramedik  N  NounCont @soft ;
   paramedikal  N  NounCont ;
   parametre  N  NounCont ;
   paramiliter  N  NounCont ;
   paramin  N  NounCont ;
+  paramotor  N  NounCont ;
   parankima  N  NounCont ;
   paranoid  N  NounCont ;
   paranoya  N  NounCont ;
@@ -14206,6 +14453,7 @@ LEXICON Nouns @open=N
   parantez  N  NounCont ;
   parapet  N  NounCont ;
   parapsikoloji  N  NounCont ;
+  parasetamol  N  NounCont @set:vow=fr ;
   paratifo  N  NounCont ;
   paratoner  N  NounCont ;
   paratüberküloz  N  NounCont ;
@@ -14272,6 +14520,7 @@ LEXICON Nouns @open=N
   pasiyans  N  NounCont ;
   paskalya  N  NounCont ;
   paso  N  NounCont ;
+  pasolig  N  NounCont ;
   paspal  N  NounCont ;
   paspartu  N  NounCont ;
   paspas  N  NounCont ;
@@ -14361,6 +14610,7 @@ LEXICON Nouns @open=N
   paşazade  N  NounCont ;
   paşaçadırı  N  NounCont ;
   pe  N  NounCont ;
+  ped  N  NounCont ;
   pedagog  N  NounCont ;
   pedagoji  N  NounCont ;
   pedagok  N  NounCont @soft ;
@@ -14375,7 +14625,6 @@ LEXICON Nouns @open=N
   pedolog  N  NounCont ;
   pedoloji  N  NounCont ;
   pedometre  N  NounCont ;
-  peeling  N  NounCont ;
   peganit  N  NounCont @soft ;
   pegmatit  N  NounCont @soft ;
   pehlivan  N  NounCont ;
@@ -14393,12 +14642,14 @@ LEXICON Nouns @open=N
   pelenk  N  NounCont @soft ;
   pelerin  N  NounCont ;
   pelesenk  N  NounCont @soft ;
+  pelet  N  NounCont ;
   pelikan  N  NounCont ;
   pelikangiller  N  NounCont ;
   pelikansılar  N  NounCont ;
   pelikül  N  NounCont ;
   pelin  N  NounCont ;
   pelit  N  NounCont @soft ;
+  peloton  N  NounCont ;
   pelte  N  NounCont ;
   pelvis  N  NounCont ;
   pelür  N  NounCont ;
@@ -14436,6 +14687,7 @@ LEXICON Nouns @open=N
   pençgâh  N  NounCont ;
   pepsin  N  NounCont ;
   peptik  N  NounCont @soft ;
+  peptit  N  NounCont @soft ;
   pepton  N  NounCont ;
   per  N  NounCont ;
   perdah  N  NounCont ;
@@ -14475,6 +14727,7 @@ LEXICON Nouns @open=N
   perlon  N  NounCont ;
   perm  N  NounCont ;
   perma  N  NounCont ;
+  permafrost  N  NounCont ;
   permanant  N  NounCont ;
   permanganat  N  NounCont ;
   permeçe  N  NounCont ;
@@ -14507,6 +14760,7 @@ LEXICON Nouns @open=N
   peso  N  NounCont ;
   pestil  N  NounCont ;
   pestisit  N  NounCont ;
+  pesto  N  NounCont ;
   pesüs  N  NounCont ;
   pet  N  NounCont ;
   petek  N  NounCont @soft ;
@@ -14685,12 +14939,12 @@ LEXICON Nouns @open=N
   platin  N  NounCont ;
   plato  N  NounCont ;
   platonculuk  N  NounCont @soft ;
-  playback  N  NounCont @soft ;
   plaza  N  NounCont ;
   plazma  N  NounCont ;
   plaçka  N  NounCont ;
   plebisit  N  NounCont @soft ;
   pleistosen  N  NounCont ;
+  plent  N  NounCont ;
   plevra  N  NounCont ;
   pleybek  N  NounCont @soft ;
   pli  N  NounCont ;
@@ -14705,9 +14959,11 @@ LEXICON Nouns @open=N
   plütonyum  N  NounCont ;
   plüviyometre  N  NounCont ;
   pnömokok  N  NounCont @soft ;
+  pnömoni  N  NounCont ;
   podyum  N  NounCont ;
   podösüet  N  NounCont ;
   pof  N  NounCont ;
+  pofuduk  N  NounCont @soft ;
   pogrom  N  NounCont ;
   pohpoh  N  NounCont ;
   poker  N  NounCont ;
@@ -14727,16 +14983,21 @@ LEXICON Nouns @open=N
   poliandri  N  NounCont ;
   poliasit  N  NounCont @soft ;
   polietilen  N  NounCont ;
+  polifenol  N  NounCont @set:vow=fr ;
   polifoni  N  NounCont ;
   poligami  N  NounCont ;
   poligon  N  NounCont ;
   polijini  N  NounCont ;
   poliklinik  N  NounCont @soft ;
   polim  N  NounCont ;
+  polimeraz  N  NounCont ;
   polimeri  N  NounCont ;
+  polimerizasyon  N  NounCont ;
   polip  N  NounCont @soft ;
+  polipropilen  N  NounCont ;
   polis  N  NounCont ;
   polisaj  N  NounCont ;
+  polisakkarit  N  NounCont ;
   polisevi  N  NounCont ;
   politeizm  N  NounCont ;
   politeknik  N  NounCont @soft ;
@@ -14756,6 +15017,7 @@ LEXICON Nouns @open=N
   ponpon  N  NounCont ;
   ponton  N  NounCont ;
   ponza  N  NounCont ;
+  ponçik  N  NounCont @soft ;
   poplin  N  NounCont ;
   popo  N  NounCont ;
   popülarite  N  NounCont ;
@@ -14777,6 +15039,7 @@ LEXICON Nouns @open=N
   portbagaj  N  NounCont ;
   portbebe  N  NounCont ;
   porte  N  NounCont ;
+  portfolyo  N  NounCont ;
   portföy  N  NounCont ;
   portmanto  N  NounCont ;
   portmone  N  NounCont ;
@@ -14828,9 +15091,11 @@ LEXICON Nouns @open=N
   praseodim  N  NounCont ;
   pratik  N  NounCont @soft ;
   pratika  N  NounCont ;
+  prebiyotik  N  NounCont @soft ;
   prediksiyon  N  NounCont ;
   prefabrikasyon  N  NounCont ;
   prefabrike  N  NounCont ;
+  prefektörlük  N  NounCont @soft ;
   prehistorya  N  NounCont ;
   prekambriyen  N  NounCont ;
   prelüd  N  NounCont ;
@@ -14843,6 +15108,7 @@ LEXICON Nouns @open=N
   presesyon  N  NounCont ;
   prestij  N  NounCont ;
   presto  N  NounCont ;
+  prevalans  N  NounCont ;
   prevantif  N  NounCont ;
   prevantoryum  N  NounCont ;
   prezantasyon  N  NounCont ;
@@ -14858,7 +15124,9 @@ LEXICON Nouns @open=N
   priz  N  NounCont ;
   prizma  N  NounCont ;
   prizmatik  N  NounCont @soft ;
+  prob  N  NounCont ;
   probabilizm  N  NounCont ;
+  probiyotik  N  NounCont @soft ;
   problem  N  NounCont ;
   prodüksiyon  N  NounCont ;
   prodüktivite  N  NounCont ;
@@ -14868,10 +15136,12 @@ LEXICON Nouns @open=N
   profiterol  N  NounCont @set:vow=fr ;
   proforma  N  NounCont ;
   progesteron  N  NounCont ;
+  prognoz  N  NounCont ;
   program  N  NounCont ;
   proje  N  NounCont ;
   projeksiyon  N  NounCont ;
   projektör  N  NounCont ;
+  prokaryot  N  NounCont ;
   proletarya  N  NounCont ;
   proleter  N  NounCont ;
   proleterya  N  NounCont ;
@@ -14882,6 +15152,7 @@ LEXICON Nouns @open=N
   promönat  N  NounCont @soft ;
   propaganda  N  NounCont ;
   propagandist  N  NounCont ;
+  propolis  N  NounCont ;
   prosedür  N  NounCont ;
   proses  N  NounCont ;
   prosodi  N  NounCont ;
@@ -14970,7 +15241,6 @@ LEXICON Nouns @open=N
   put  N  NounCont ;
   putperest  N  NounCont ;
   putrel  N  NounCont ;
-  puzzle  N  NounCont ;
   puşt  N  NounCont ;
   puşu  N  NounCont ;
   pöhrenk  N  NounCont @soft ;
@@ -15073,13 +15343,14 @@ LEXICON Nouns @open=N
   radyum  N  NounCont ;
   raf  N  NounCont ;
   rafinaj  N  NounCont ;
+  rafinasyon  N  NounCont ;
   rafinatör  N  NounCont ;
   rafineri  N  NounCont ;
   rafit  N  NounCont @soft ;
   rafting  N  NounCont ;
   rafya  N  NounCont ;
   ragbi  N  NounCont ;
-  rahat  N  NounCont @soft ;
+  rahat  N  NounCont ;
   rahibe  N  NounCont ;
   rahim  N  NounCont @drop ;
   rahimiçi  N  NounCont ;
@@ -15107,6 +15378,7 @@ LEXICON Nouns @open=N
   ramak  N  NounCont ;
   ramazan  N  NounCont ;
   rambursman  N  NounCont ;
+  ramen  N  NounCont ;
   rami  N  NounCont ;
   ramp  N  NounCont ;
   rampa  N  NounCont ;
@@ -15189,13 +15461,14 @@ LEXICON Nouns @open=N
   referans  N  NounCont ;
   refik  N  NounCont ;
   refika  N  NounCont ;
+  refinansman  N  NounCont ;
   refleks  N  NounCont ;
   refleksoloji  N  NounCont ;
   reflektör  N  NounCont ;
   reflü  N  NounCont ;
   reform  N  NounCont ;
   reformasyon  N  NounCont ;
-  reformist  N  NounCont @soft ;
+  reformist  N  NounCont ;
   reformizm  N  NounCont ;
   reftiye  N  NounCont ;
   refüj  N  NounCont ;
@@ -15234,11 +15507,14 @@ LEXICON Nouns @open=N
   rektör  N  NounCont ;
   rekâket  N  NounCont ;
   rekât  N  NounCont ;
+  relansman  N  NounCont ;
   rembetiko  N  NounCont ;
+  remdesivir  N  NounCont ;
   remel  N  NounCont ;
   remi  N  NounCont ;
   remiks  N  NounCont ;
   remil  N  NounCont @drop ;
+  remisyon  N  NounCont ;
   remiz  N  NounCont @drop ;
   rende  N  NounCont ;
   rengeyiği  N  NounCont ;
@@ -15260,7 +15536,10 @@ LEXICON Nouns @open=N
   reosta  N  NounCont ;
   repertuar  N  NounCont ;
   repertuvar  N  NounCont ;
+  repesaj  N  NounCont ;
   replik  N  NounCont @soft ;
+  replika  N  NounCont ;
+  replikasyon  N  NounCont ;
   repo  N  NounCont ;
   reprodüksiyon  N  NounCont ;
   resepsiyon  N  NounCont ;
@@ -15279,11 +15558,14 @@ LEXICON Nouns @open=N
   restitüsyon  N  NounCont ;
   restoran  N  NounCont ;
   restorasyon  N  NounCont ;
+  restoratör  N  NounCont ;
   resul  N  NounCont @set:vow=fr ;
   resül  N  NounCont ;
   resülmal  N  NounCont @set:vow=fu ;
   ret  N  NounCont @soft @dbl ;
   retina  N  NounCont ;
+  retinol  N  NounCont @set:vow=fr ;
+  retinopati  N  NounCont ;
   retorik  N  NounCont @soft ;
   retroviral  N  NounCont ;
   revak  N  NounCont @soft ;
@@ -15334,6 +15616,9 @@ LEXICON Nouns @open=N
   rina  N  NounCont ;
   ring  N  NounCont ;
   ringa  N  NounCont ;
+  rinit  N  NounCont ;
+  rinoplasti  N  NounCont ;
+  rinovirüs  N  NounCont ;
   rint  N  NounCont @soft ;
   risale  N  NounCont ;
   risk  N  NounCont ;
@@ -15355,6 +15640,7 @@ LEXICON Nouns @open=N
   roba  N  NounCont ;
   robdöşambr  N  NounCont ;
   robot  N  NounCont ;
+  robotaksi  N  NounCont ;
   robotbilim  N  NounCont ;
   robotik  N  NounCont @soft ;
   roda  N  NounCont ;
@@ -15384,6 +15670,7 @@ LEXICON Nouns @open=N
   rota  N  NounCont ;
   rotasyon  N  NounCont ;
   rotatif  N  NounCont ;
+  rotavirüs  N  NounCont ;
   rotil  N  NounCont ;
   rotor  N  NounCont ;
   roza  N  NounCont ;
@@ -15596,7 +15883,7 @@ LEXICON Nouns @open=N
   sakınım  N  NounCont ;
   sakırga  N  NounCont ;
   sakırtı  N  NounCont ;
-  sakıt  N  NounCont @soft ;
+  sakıt  N  NounCont ;
   sakız  N  NounCont ;
   sakızağacı  N  NounCont ;
   sakızkabağı  N  NounCont ;
@@ -15816,6 +16103,7 @@ LEXICON Nouns @open=N
   satrap  N  NounCont @soft ;
   satsuma  N  NounCont ;
   satvet  N  NounCont ;
+  satürasyon  N  NounCont ;
   satı  N  NounCont ;
   satıcı  N  NounCont ;
   satıh  N  NounCont @drop ;
@@ -15824,6 +16112,7 @@ LEXICON Nouns @open=N
   satırbaşı  N  NounCont ;
   satış  N  NounCont ;
   sauna  N  NounCont ;
+  sauropod  N  NounCont ;
   sav  N  NounCont ;
   sava  N  NounCont ;
   savak  N  NounCont @soft ;
@@ -15902,6 +16191,7 @@ LEXICON Nouns @open=N
   sebil  N  NounCont ;
   sebilhane  N  NounCont ;
   sebkihindî  N  NounCont ;
+  sebum  N  NounCont ;
   sebze  N  NounCont ;
   sebzevat  N  NounCont ;
   seccade  N  NounCont ;
@@ -15909,6 +16199,7 @@ LEXICON Nouns @open=N
   seci  N  NounCont ;
   seciye  N  NounCont ;
   seda  N  NounCont ;
+  sedasyon  N  NounCont ;
   sedatif  N  NounCont ;
   sedef  N  NounCont ;
   sedefkâr  N  NounCont ;
@@ -15916,6 +16207,7 @@ LEXICON Nouns @open=N
   sediman  N  NounCont ;
   sedimantasyon  N  NounCont ;
   sedimantoloji  N  NounCont ;
+  sediment  N  NounCont ;
   sedir  N  NounCont ;
   sedye  N  NounCont ;
   sefa  N  NounCont ;
@@ -15953,6 +16245,7 @@ LEXICON Nouns @open=N
   seklem  N  NounCont ;
   sekmen  N  NounCont ;
   sekoya  N  NounCont ;
+  sekresyon  N  NounCont ;
   sekretarya  N  NounCont ;
   sekreter  N  NounCont ;
   sekreterya  N  NounCont ;
@@ -15969,6 +16262,7 @@ LEXICON Nouns @open=N
   sektör  N  NounCont ;
   sekülarist  N  NounCont @soft ;
   sekülarizm  N  NounCont ;
+  sekülerizm  N  NounCont ;
   sel  N  NounCont ;
   sela  N  NounCont ;
   selahiyet  N  NounCont ;
@@ -16072,6 +16366,7 @@ LEXICON Nouns @open=N
   sepettopu  N  NounCont ;
   sepi  N  NounCont ;
   sepken  N  NounCont ;
+  sepsis  N  NounCont ;
   septisemi  N  NounCont ;
   septisizm  N  NounCont ;
   septum  N  NounCont ;
@@ -16113,6 +16408,7 @@ LEXICON Nouns @open=N
   sermestî  N  NounCont ;
   sermuharrir  N  NounCont ;
   sermürettip  N  NounCont @soft ;
+  serotip  N  NounCont ;
   serotonin  N  NounCont ;
   serpantin  N  NounCont ;
   serpici  N  NounCont ;
@@ -16124,7 +16420,6 @@ LEXICON Nouns @open=N
   sertlik  N  NounCont @soft ;
   serum  N  NounCont ;
   servant  N  NounCont ;
-  server  N  NounCont ;
   servet  N  NounCont ;
   servi  N  NounCont ;
   servigiller  N  NounCont ;
@@ -16257,6 +16552,7 @@ LEXICON Nouns @open=N
   silgeç  N  NounCont @soft ;
   silgi  N  NounCont ;
   silgiç  N  NounCont @soft ;
+  silika  N  NounCont ;
   silikat  N  NounCont ;
   silikon  N  NounCont ;
   silikoz  N  NounCont ;
@@ -16332,7 +16628,6 @@ LEXICON Nouns @open=N
   sineroman  N  NounCont ;
   sinestezi  N  NounCont ;
   sinevizyon  N  NounCont ;
-  single  N  NounCont ;
   sini  N  NounCont ;
   sinir  N  NounCont ;
   sinirbilim  N  NounCont ;
@@ -16385,9 +16680,11 @@ LEXICON Nouns @open=N
   site  N  NounCont ;
   sitem  N  NounCont ;
   sitil  N  NounCont ;
+  sitokin  N  NounCont ;
   sitolog  N  NounCont ;
   sitoloji  N  NounCont ;
   sitoplâzma  N  NounCont ;
+  sitrat  N  NounCont ;
   sitrik  N  NounCont @soft ;
   sitteisevir  N  NounCont @drop ;
   sivil  N  NounCont ;
@@ -16404,6 +16701,7 @@ LEXICON Nouns @open=N
   siyak  N  NounCont @soft ;
   siyakat  N  NounCont @soft @set:vow=fu ;
   siyakusibak  N  NounCont @soft ;
+  siyanobakteri  N  NounCont ;
   siyanojen  N  NounCont ;
   siyanür  N  NounCont ;
   siyanürik  N  NounCont @soft ;
@@ -16416,6 +16714,7 @@ LEXICON Nouns @open=N
   siyek  N  NounCont @soft ;
   siyenit  N  NounCont @soft ;
   siyer  N  NounCont ;
+  siyez  N  NounCont ;
   siyga  N  NounCont ;
   siyonizm  N  NounCont ;
   siğil  N  NounCont ;
@@ -16581,6 +16880,7 @@ LEXICON Nouns @open=N
   spektroskop  N  NounCont @soft ;
   spektroskopi  N  NounCont ;
   spektrum  N  NounCont ;
+  spekülasyon  N  NounCont ;
   spekülâsyon  N  NounCont ;
   spekülâtif  N  NounCont ;
   spekülâtör  N  NounCont ;
@@ -16605,15 +16905,18 @@ LEXICON Nouns @open=N
   sportmen  N  NounCont ;
   sportoto  N  NounCont ;
   spot  N  NounCont ;
+  spoyler  N  NounCont ;
   sprey  N  NounCont ;
   sprint  N  NounCont ;
   sprinter  N  NounCont ;
+  squat  N  NounCont ;
   stabilite  N  NounCont ;
   stabilizasyon  N  NounCont ;
   stabilizatör  N  NounCont ;
   stadya  N  NounCont ;
   stadyum  N  NounCont ;
   stafilokok  N  NounCont @soft ;
+  stagflasyon  N  NounCont ;
   stagflâsyon  N  NounCont ;
   staj  N  NounCont ;
   stajyer  N  NounCont ;
@@ -16627,6 +16930,7 @@ LEXICON Nouns @open=N
   start  N  NounCont ;
   stat  N  NounCont @soft ;
   statik  N  NounCont @soft ;
+  statin  N  NounCont ;
   statolit  N  NounCont @soft ;
   stator  N  NounCont ;
   statosist  N  NounCont ;
@@ -16634,6 +16938,7 @@ LEXICON Nouns @open=N
   statüko  N  NounCont ;
   stearik  N  NounCont @soft ;
   stearin  N  NounCont ;
+  stel  N  NounCont ;
   sten  N  NounCont ;
   steno  N  NounCont ;
   stenograf  N  NounCont ;
@@ -16657,13 +16962,13 @@ LEXICON Nouns @open=N
   sterol  N  NounCont @set:vow=fr ;
   stetoskop  N  NounCont @soft ;
   steyşın  N  NounCont ;
-  sticker  N  NounCont ;
   stil  N  NounCont ;
   stilist  N  NounCont ;
   stilistik  N  NounCont @soft ;
   stilizasyon  N  NounCont ;
   stilize  N  NounCont ;
   stilo  N  NounCont ;
+  stimülasyon  N  NounCont ;
   stoacılık  N  NounCont @soft ;
   stok  N  NounCont ;
   stok  N  NounCont @soft ;
@@ -16673,6 +16978,7 @@ LEXICON Nouns @open=N
   stoper  N  NounCont ;
   stoplazma  N  NounCont ;
   stor  N  NounCont ;
+  strafor  N  NounCont ;
   straplez  N  NounCont ;
   stratej  N  NounCont ;
   strateji  N  NounCont ;
@@ -16706,6 +17012,7 @@ LEXICON Nouns @open=N
   subjektivizm  N  NounCont ;
   subra  N  NounCont ;
   subret  N  NounCont ;
+  substrat  N  NounCont ;
   subuk  N  NounCont @soft ;
   subye  N  NounCont ;
   suböreği  N  NounCont ;
@@ -16731,6 +17038,7 @@ LEXICON Nouns @open=N
   sukayağı  N  NounCont ;
   sukeleri  N  NounCont ;
   sukemeri  N  NounCont ;
+  sukulent  N  NounCont ;
   sukut  N  NounCont @soft ;
   sukutuhayal  N  NounCont @set:vow=fu ;
   suküre  N  NounCont ;
@@ -16916,10 +17224,12 @@ LEXICON Nouns @open=N
   sünnet  N  NounCont ;
   süperbilgisayar  N  NounCont ;
   süpergüç  N  NounCont @soft ;
+  süperiletken  N  NounCont ;
   süpermarket  N  NounCont ;
   süpermen  N  NounCont ;
   süpernova  N  NounCont ;
   süperstar  N  NounCont ;
+  süpervizör  N  NounCont ;
   süprüntü  N  NounCont ;
   süpürge  N  NounCont ;
   süpürgedarısı  N  NounCont ;
@@ -16959,6 +17269,7 @@ LEXICON Nouns @open=N
   sürümdeğer  N  NounCont ;
   sürünceme  N  NounCont ;
   sürüngenler  N  NounCont ;
+  sürüntü  N  NounCont ;
   sürşarj  N  NounCont ;
   süs  N  NounCont ;
   süsen  N  NounCont ;
@@ -17271,6 +17582,7 @@ LEXICON Nouns @open=N
   taklavat  N  NounCont ;
   taklip  N  NounCont @soft ;
   taklit  N  NounCont @soft ;
+  tako  N  NounCont ;
   takograf  N  NounCont ;
   takometre  N  NounCont ;
   takoz  N  NounCont ;
@@ -17286,6 +17598,7 @@ LEXICON Nouns @open=N
   taksirat  N  NounCont ;
   taksit  N  NounCont ;
   taksit  N  NounCont @soft ;
+  takson  N  NounCont ;
   taksonomi  N  NounCont ;
   taksonomist  N  NounCont ;
   takt  N  NounCont ;
@@ -17495,6 +17808,7 @@ LEXICON Nouns @open=N
   tasvir  N  NounCont ;
   tasım  N  NounCont ;
   tat  N  NounCont @soft ;
+  tatami  N  NounCont ;
   tatar  N  NounCont ;
   tatarböreği  N  NounCont ;
   tatava  N  NounCont ;
@@ -17561,6 +17875,7 @@ LEXICON Nouns @open=N
   taygeldi  N  NounCont ;
   tayin  N  NounCont ;
   tayip  N  NounCont @soft ;
+  taykonot  N  NounCont ;
   taylak  N  NounCont @soft ;
   tayt  N  NounCont ;
   tayyare  N  NounCont ;
@@ -17644,6 +17959,7 @@ LEXICON Nouns @open=N
   tebeşir  N  NounCont ;
   tebligat  N  NounCont ;
   tebliğ  N  NounCont ;
+  tebliğname  N  NounCont ;
   tebrik  N  NounCont @soft ;
   tebriye  N  NounCont ;
   tebyiz  N  NounCont ;
@@ -17677,6 +17993,7 @@ LEXICON Nouns @open=N
   tedahül  N  NounCont ;
   tedai  N  NounCont ;
   tedarik  N  NounCont ;
+  tedarik  N  NounCont @soft ;
   tedavi  N  NounCont ;
   tedavül  N  NounCont ;
   tedbir  N  NounCont ;
@@ -17878,6 +18195,7 @@ LEXICON Nouns @open=N
   tellâl  N  NounCont ;
   tellür  N  NounCont ;
   telmih  N  NounCont ;
+  telomer  N  NounCont ;
   telsiz  N  NounCont ;
   teltik  N  NounCont @soft ;
   telve  N  NounCont ;
@@ -17928,6 +18246,7 @@ LEXICON Nouns @open=N
   temin  N  NounCont ;
   teminat  N  NounCont ;
   teminen  N  NounCont ;
+  temizlikçi  N  NounCont ;
   temkin  N  NounCont ;
   temlik  N  NounCont ;
   temlikname  N  NounCont ;
@@ -17975,6 +18294,7 @@ LEXICON Nouns @open=N
   tensikat  N  NounCont ;
   tensil  N  NounCont ;
   tensip  N  NounCont @soft ;
+  tensör  N  NounCont ;
   tente  N  NounCont ;
   tentene  N  NounCont ;
   tentür  N  NounCont ;
@@ -18016,8 +18336,10 @@ LEXICON Nouns @open=N
   terane  N  NounCont ;
   terapi  N  NounCont ;
   terapist  N  NounCont ;
+  terapötik  N  NounCont @soft ;
   teras  N  NounCont ;
   terasa  N  NounCont ;
+  teravatsaat  N  NounCont @set:vow=fu ;
   teravi  N  NounCont ;
   teravih  N  NounCont ;
   terazi  N  NounCont ;
@@ -18095,6 +18417,7 @@ LEXICON Nouns @open=N
   termosifon  N  NounCont ;
   termostat  N  NounCont ;
   termoterapi  N  NounCont ;
+  teropod  N  NounCont ;
   ters  N  NounCont ;
   tersane  N  NounCont ;
   tersevirme  N  NounCont ;
@@ -18274,6 +18597,7 @@ LEXICON Nouns @open=N
   teşviş  N  NounCont ;
   teşyi  N  NounCont ;
   ti  N  NounCont ;
+  tibia  N  NounCont ;
   ticaret  N  NounCont ;
   ticaretgâh  N  NounCont ;
   ticarethane  N  NounCont ;
@@ -18324,6 +18648,7 @@ LEXICON Nouns @open=N
   tiriz  N  NounCont ;
   tirle  N  NounCont ;
   tirlin  N  NounCont ;
+  tiroidit  N  NounCont ;
   tiroit  N  NounCont @soft ;
   tirokalsitonin  N  NounCont ;
   tiroksin  N  NounCont ;
@@ -18339,7 +18664,9 @@ LEXICON Nouns @open=N
   titr  N  NounCont ;
   titrem  N  NounCont ;
   titreşim  N  NounCont ;
+  tivit  N  NounCont ;
   tiyatro  N  NounCont ;
+  tiyatrosever  N  NounCont ;
   tiyo  N  NounCont ;
   tişört  N  NounCont ;
   tofu  N  NounCont ;
@@ -18457,6 +18784,7 @@ LEXICON Nouns @open=N
   torpido  N  NounCont ;
   torpidobot  N  NounCont ;
   torpil  N  NounCont ;
+  tortilla  N  NounCont ;
   tortu  N  NounCont ;
   torum  N  NounCont ;
   torun  N  NounCont ;
@@ -18501,6 +18829,7 @@ LEXICON Nouns @open=N
   traksiyon  N  NounCont ;
   traktör  N  NounCont ;
   trakunya  N  NounCont ;
+  trambolin  N  NounCont ;
   trampa  N  NounCont ;
   trampet  N  NounCont ;
   tramplen  N  NounCont ;
@@ -18559,14 +18888,17 @@ LEXICON Nouns @open=N
   trikotaj  N  NounCont ;
   triloji  N  NounCont ;
   trilyoner  N  NounCont ;
+  trimester  N  NounCont ;
   trinketa  N  NounCont ;
   tripod  N  NounCont ;
   tripoli  N  NounCont ;
   triportör  N  NounCont ;
   triptik  N  NounCont @soft ;
+  triptofan  N  NounCont ;
   tritium  N  NounCont ;
   triton  N  NounCont ;
   trityum  N  NounCont ;
+  triyaj  N  NounCont ;
   triyas  N  NounCont ;
   triyo  N  NounCont ;
   trişin  N  NounCont ;
@@ -18630,6 +18962,9 @@ LEXICON Nouns @open=N
   tura  N  NounCont ;
   turaç  N  NounCont @soft ;
   turba  N  NounCont ;
+  turbofan  N  NounCont ;
+  turbojet  N  NounCont ;
+  turboprop  N  NounCont ;
   turboşarj  N  NounCont ;
   turgay  N  NounCont ;
   turgor  N  NounCont ;
@@ -18698,6 +19033,7 @@ LEXICON Nouns @open=N
   tuğyan  N  NounCont ;
   tuş  N  NounCont ;
   tvist  N  NounCont ;
+  twit  N  NounCont ;
   tâbi  N  NounCont ;
   tâbiiyet  N  NounCont ;
   töhmet  N  NounCont ;
@@ -19026,6 +19362,8 @@ LEXICON Nouns @open=N
   vale  N  NounCont ;
   valf  N  NounCont @set:vow=fu ;
   vali  N  NounCont ;
+  validasyon  N  NounCont ;
+  validatör  N  NounCont ;
   valide  N  NounCont ;
   valiz  N  NounCont ;
   vals  N  NounCont @set:vow=fu ;
@@ -19072,6 +19410,7 @@ LEXICON Nouns @open=N
   varyasyon  N  NounCont ;
   varyete  N  NounCont ;
   varyos  N  NounCont ;
+  vasal  N  NounCont ;
   vasat  N  NounCont ;
   vasatî  N  NounCont ;
   vasektomi  N  NounCont ;
@@ -19141,8 +19480,11 @@ LEXICON Nouns @open=N
   velâyetname  N  NounCont ;
   velûr  N  NounCont ;
   velût  N  NounCont @soft ;
+  ven  N  NounCont ;
   vena  N  NounCont ;
   ventilasyon  N  NounCont ;
+  ventilatör  N  NounCont ;
+  ventrikül  N  NounCont ;
   venüsçarığı  N  NounCont ;
   veranda  N  NounCont ;
   veraset  N  NounCont ;
@@ -19255,10 +19597,12 @@ LEXICON Nouns @open=N
   viziyer  N  NounCont ;
   vizon  N  NounCont ;
   vizyon  N  NounCont ;
+  vizyoner  N  NounCont ;
   vizör  N  NounCont ;
   vişnap  N  NounCont @soft ;
   vişne  N  NounCont ;
   vişneçürüğü  N  NounCont ;
+  vlog  N  NounCont ;
   vodvil  N  NounCont ;
   vokabüler  N  NounCont ;
   vokal  N  NounCont @set:vow=fu ;
@@ -19269,6 +19613,7 @@ LEXICON Nouns @open=N
   volfram  N  NounCont ;
   voli  N  NounCont ;
   volkan  N  NounCont ;
+  volkanizma  N  NounCont ;
   volkmen  N  NounCont ;
   volontarizm  N  NounCont ;
   volt  N  NounCont ;
@@ -19278,6 +19623,7 @@ LEXICON Nouns @open=N
   voltamper  N  NounCont ;
   voltmetre  N  NounCont ;
   volân  N  NounCont ;
+  volüm  N  NounCont ;
   vombat  N  NounCont ;
   vonoz  N  NounCont ;
   votka  N  NounCont ;
@@ -19308,6 +19654,7 @@ LEXICON Nouns @open=N
   vırıltı  N  NounCont ;
   vız  N  NounCont ;
   vızıltı  N  NounCont ;
+  webinar  N  NounCont ;
   yaba  N  NounCont ;
   yaban  N  NounCont ;
   yabanarısı  N  NounCont ;
@@ -19396,6 +19743,7 @@ LEXICON Nouns @open=N
   yangeçit  N  NounCont @soft ;
   yangı  N  NounCont ;
   yangın  N  NounCont ;
+  yangınzede  N  NounCont ;
   yankesici  N  NounCont ;
   yankı  N  NounCont ;
   yankılanım  N  NounCont ;
@@ -19717,7 +20065,7 @@ LEXICON Nouns @open=N
   yiğitbaşı  N  NounCont ;
   yoga  N  NounCont ;
   yogi  N  NounCont ;
-  yok  N  NounCont ;
+  yok  N  NounCont @soft ;
   yokoğluyok  N  NounCont @soft ;
   yokum  N  NounCont ;
   yokuş  N  NounCont ;
@@ -19801,6 +20149,7 @@ LEXICON Nouns @open=N
   yöneltim  N  NounCont ;
   yönerge  N  NounCont ;
   yönetim  N  NounCont ;
+  yönetişim  N  NounCont ;
   yönetke  N  NounCont ;
   yönetken  N  NounCont ;
   yönetmelik  N  NounCont @soft ;
@@ -20091,6 +20440,7 @@ LEXICON Nouns @open=N
   zona  N  NounCont ;
   zoolog  N  NounCont ;
   zooloji  N  NounCont ;
+  zoonoz  N  NounCont ;
   zoospor  N  NounCont ;
   zootekni  N  NounCont ;
   zor  N  NounCont ;
@@ -20397,6 +20747,7 @@ LEXICON Nouns @open=N
   çelikhane  N  NounCont ;
   çelim  N  NounCont ;
   çelişki  N  NounCont ;
+  çellist  N  NounCont ;
   çello  N  NounCont ;
   çelme  N  NounCont ;
   çelmik  N  NounCont @soft ;
@@ -20766,6 +21117,7 @@ LEXICON Nouns @open=N
   öge  N  NounCont ;
   öglena  N  NounCont ;
   öglenagiller  N  NounCont ;
+  ökaryot  N  NounCont ;
   öke  N  NounCont ;
   ökse  N  NounCont ;
   ökseotu  N  NounCont ;
@@ -20848,6 +21200,7 @@ LEXICON Nouns @open=N
   önvurgu  N  NounCont ;
   önyargı  N  NounCont ;
   önyükleme  N  NounCont ;
+  önyüz  N  NounCont ;
   önyüzbaşı  N  NounCont ;
   önçalışma  N  NounCont ;
   önödeme  N  NounCont ;
@@ -20887,6 +21240,7 @@ LEXICON Nouns @open=N
   öte  N  NounCont ;
   öteberi  N  NounCont ;
   ötedil  N  NounCont ;
+  ötegezegen  N  NounCont ;
   ötleğen  N  NounCont ;
   ötleğengiller  N  NounCont ;
   ötleği  N  NounCont ;
@@ -20936,6 +21290,7 @@ LEXICON Nouns @open=N
   özne  N  NounCont ;
   öznitelik  N  NounCont @soft ;
   özodun  N  NounCont ;
+  özofagus  N  NounCont ;
   özsaygı  N  NounCont ;
   özsermaye  N  NounCont ;
   özsu  N  NounCont ;
@@ -20948,6 +21303,7 @@ LEXICON Nouns @open=N
   özyaşamöyküsü  N  NounCont ;
   özyeterlik  N  NounCont @soft ;
   özyönetim  N  NounCont ;
+  özçekim  N  NounCont ;
   özür  N  NounCont @drop ;
   özüt  N  NounCont ;
   özışın  N  NounCont ;
@@ -21041,6 +21397,7 @@ LEXICON Nouns @open=N
   üstgeçit  N  NounCont @soft ;
   üstinsan  N  NounCont ;
   üstlenim  N  NounCont ;
+  üstsoy  N  NounCont ;
   üstsubay  N  NounCont ;
   üstyapı  N  NounCont ;
   üstyönetim  N  NounCont ;
@@ -21533,6 +21890,7 @@ LEXICON Nouns @open=N
   şurda  N  NounCont ;
   şurup  N  NounCont @soft ;
   şut  N  NounCont ;
+  şutör  N  NounCont ;
   şuur  N  NounCont ;
   şuuraltı  N  NounCont ;
   şvester  N  NounCont ;
@@ -21547,7 +21905,6 @@ LEXICON Nouns @open=N
   şönt  N  NounCont ;
   şövale  N  NounCont ;
   şövalye  N  NounCont ;
-  şöylemesine  N  NounCont ;
   şûra  N  NounCont ;
   şüfa  N  NounCont ;
   şüheda  N  NounCont ;
@@ -21663,6 +22020,7 @@ LEXICON Adjs @open=ADJ
   aksi  ADJ  NounCont ;
   aktif  ADJ  NounCont ;
   aktinolojik  ADJ  NounCont @soft ;
+  aktivist  ADJ  NounCont ;
   aktüel  ADJ  NounCont ;
   aktüeryal  ADJ  NounCont ;
   akur  ADJ  NounCont ;
@@ -21793,6 +22151,7 @@ LEXICON Adjs @open=ADJ
   antidiüretik  ADJ  NounCont @soft ;
   antiemperyalist  ADJ  NounCont ;
   antihijyenik  ADJ  NounCont @soft ;
+  antihistaminik  ADJ  NounCont @soft ;
   antik  ADJ  NounCont @soft ;
   antika  ADJ  NounCont ;
   antikapitalist  ADJ  NounCont ;
@@ -21801,6 +22160,7 @@ LEXICON Adjs @open=ADJ
   antinükleer  ADJ  NounCont ;
   antipatik  ADJ  NounCont @soft ;
   antipersonel  ADJ  NounCont ;
+  antipsikotik  ADJ  NounCont @soft ;
   antisemit  ADJ  NounCont ;
   antisemitik  ADJ  NounCont @soft ;
   antisemitist  ADJ  NounCont ;
@@ -21905,7 +22265,7 @@ LEXICON Adjs @open=ADJ
   astropikal  ADJ  NounCont @set:vow=fu ;
   asude  ADJ  NounCont ;
   asık  ADJ  NounCont @soft ;
-  asıl  ADJ  NounCont ;
+  asıl  ADJ  NounCont @drop ;
   ataerkil  ADJ  NounCont ;
   atak  ADJ  NounCont @soft ;
   atavik  ADJ  NounCont @soft ;
@@ -21922,13 +22282,14 @@ LEXICON Adjs @open=ADJ
   atık  ADJ  NounCont @soft ;
   atıl  ADJ  NounCont ;
   atılgan  ADJ  NounCont ;
-  aval  ADJ  NounCont ;
+  aval  ADJ  NounCont @set:vow=fu ;
   avanak  ADJ  NounCont @soft ;
   avantüriye  ADJ  NounCont ;
   avantüriyer  ADJ  NounCont ;
   avare  ADJ  NounCont ;
   avcı  ADJ  NounCont ;
   avdetî  ADJ  NounCont ;
+  aviyonik  ADJ  NounCont @soft ;
   ayan  ADJ  NounCont ;
   aydın  ADJ  NounCont ;
   aykırı  ADJ  NounCont ;
@@ -21982,6 +22343,7 @@ LEXICON Adjs @open=ADJ
   aşkın  ADJ  NounCont ;
   aşı  ADJ  NounCont ;
   aşırı  ADJ  NounCont ;
+  aşırılıkçı  ADJ  NounCont ;
   baba  ADJ  NounCont ;
   babacan  ADJ  NounCont ;
   babacıl  ADJ  NounCont ;
@@ -21997,7 +22359,7 @@ LEXICON Adjs @open=ADJ
   bakire  ADJ  NounCont ;
   baklaçiçeği  ADJ  NounCont ;
   bakraç  ADJ  NounCont @soft ;
-  bakterisit  ADJ  NounCont @soft ;
+  bakterisit  ADJ  NounCont ;
   bakteriyel  ADJ  NounCont ;
   bakteriyolojik  ADJ  NounCont @soft ;
   bakıcı  ADJ  NounCont ;
@@ -22041,7 +22403,7 @@ LEXICON Adjs @open=ADJ
   batık  ADJ  NounCont @soft ;
   batıl  ADJ  NounCont ;
   bay  ADJ  NounCont ;
-  bayat  ADJ  NounCont @soft ;
+  bayat  ADJ  NounCont ;
   bayağı  ADJ  NounCont ;
   baygın  ADJ  NounCont ;
   baylan  ADJ  NounCont ;
@@ -22114,7 +22476,6 @@ LEXICON Adjs @open=ADJ
   benci  ADJ  NounCont ;
   bencil  ADJ  NounCont ;
   bengi  ADJ  NounCont ;
-  benimki  ADJ  NounCont ;
   beniçinci  ADJ  NounCont ;
   benmerkezci  ADJ  NounCont ;
   benzer  ADJ  NounCont ;
@@ -22146,7 +22507,6 @@ LEXICON Adjs @open=ADJ
   besili  ADJ  NounCont ;
   besleme  ADJ  NounCont ;
   beslenen  ADJ  NounCont ;
-  bestseller  ADJ  NounCont ;
   beter  ADJ  NounCont ;
   beton  ADJ  NounCont ;
   betonarme  ADJ  NounCont ;
@@ -22189,7 +22549,7 @@ LEXICON Adjs @open=ADJ
   bileyici  ADJ  NounCont ;
   bileşik  ADJ  NounCont @soft ;
   bilge  ADJ  NounCont ;
-  bilgiç  ADJ  NounCont @soft ;
+  bilgiç  ADJ  NounCont ;
   bilimdışı  ADJ  NounCont ;
   bilimsel  ADJ  NounCont ;
   bilindik  ADJ  NounCont @soft ;
@@ -22242,7 +22602,7 @@ LEXICON Adjs @open=ADJ
   biyomedikal  ADJ  NounCont @set:vow=fu ;
   biyometeorolojik  ADJ  NounCont @soft ;
   biyonik  ADJ  NounCont @soft ;
-  bizimki  ADJ  NounCont ;
+  biyoteknolojik  ADJ  NounCont @soft ;
   biçimli  ADJ  NounCont ;
   blok  ADJ  NounCont ;
   bloke  ADJ  NounCont ;
@@ -22282,7 +22642,7 @@ LEXICON Adjs @open=ADJ
   bronşiyal  ADJ  NounCont ;
   brüt  ADJ  NounCont ;
   budala  ADJ  NounCont ;
-  buklet  ADJ  NounCont @soft ;
+  buklet  ADJ  NounCont ;
   bulamaç  ADJ  NounCont @soft ;
   bulanık  ADJ  NounCont @soft ;
   bulaşkan  ADJ  NounCont ;
@@ -22325,7 +22685,7 @@ LEXICON Adjs @open=ADJ
   bükük  ADJ  NounCont @soft ;
   bükülgen  ADJ  NounCont ;
   bükülü  ADJ  NounCont ;
-  bürokrat  ADJ  NounCont @soft ;
+  bürokrat  ADJ  NounCont ;
   bürokratik  ADJ  NounCont @soft ;
   bürülü  ADJ  NounCont ;
   bürümcük  ADJ  NounCont @soft ;
@@ -22387,9 +22747,9 @@ LEXICON Adjs @open=ADJ
   cemi  ADJ  NounCont ;
   cemil  ADJ  NounCont ;
   cemile  ADJ  NounCont ;
-  cenabet  ADJ  NounCont @soft ;
+  cenabet  ADJ  NounCont ;
   cengâver  ADJ  NounCont ;
-  cennet  ADJ  NounCont @soft ;
+  cennet  ADJ  NounCont ;
   cennetmekân  ADJ  NounCont ;
   centilmen  ADJ  NounCont ;
   cenubi  ADJ  NounCont ;
@@ -22516,10 +22876,11 @@ LEXICON Adjs @open=ADJ
   deccal  ADJ  NounCont ;
   defakto  ADJ  NounCont ;
   defansif  ADJ  NounCont ;
+  deflasyonist  ADJ  NounCont ;
   deforme  ADJ  NounCont ;
   degaje  ADJ  NounCont ;
   dehhaş  ADJ  NounCont ;
-  dehşet  ADJ  NounCont @soft ;
+  dehşet  ADJ  NounCont ;
   dehşetli  ADJ  NounCont ;
   deist  ADJ  NounCont ;
   dejenere  ADJ  NounCont ;
@@ -22571,7 +22932,7 @@ LEXICON Adjs @open=ADJ
   deruni  ADJ  NounCont ;
   deryadil  ADJ  NounCont ;
   deskriptif  ADJ  NounCont ;
-  despot  ADJ  NounCont @soft ;
+  despot  ADJ  NounCont ;
   despotik  ADJ  NounCont ;
   dessas  ADJ  NounCont ;
   destani  ADJ  NounCont ;
@@ -22623,7 +22984,7 @@ LEXICON Adjs @open=ADJ
   dilsever  ADJ  NounCont ;
   dimdik  ADJ  NounCont @soft ;
   dinamik  ADJ  NounCont @soft ;
-  dinamit  ADJ  NounCont @soft ;
+  dinamit  ADJ  NounCont ;
   dindar  ADJ  NounCont ;
   dingil  ADJ  NounCont ;
   dingildek  ADJ  NounCont @soft ;
@@ -22646,6 +23007,7 @@ LEXICON Adjs @open=ADJ
   diyalektolojik  ADJ  NounCont @soft ;
   diyez  ADJ  NounCont ;
   dizaltı  ADJ  NounCont ;
+  diüretik  ADJ  NounCont @soft ;
   diğer  ADJ  NounCont ;
   diğerkâm  ADJ  NounCont ;
   dişbudak  ADJ  NounCont @soft ;
@@ -22666,7 +23028,7 @@ LEXICON Adjs @open=ADJ
   dolam  ADJ  NounCont ;
   dolaşık  ADJ  NounCont @soft ;
   dolgun  ADJ  NounCont ;
-  dolikosefal  ADJ  NounCont ;
+  dolikosefal  ADJ  NounCont @set:vow=fu ;
   dolma  ADJ  NounCont ;
   dolmuş  ADJ  NounCont ;
   dolu  ADJ  NounCont ;
@@ -22677,6 +23039,7 @@ LEXICON Adjs @open=ADJ
   donuk  ADJ  NounCont @soft ;
   dopdolu  ADJ  NounCont ;
   dore  ADJ  NounCont ;
+  dorsal  ADJ  NounCont @set:vow=fu ;
   doru  ADJ  NounCont ;
   dosdoğru  ADJ  NounCont ;
   dost  ADJ  NounCont ;
@@ -22807,6 +23170,7 @@ LEXICON Adjs @open=ADJ
   eflatun  ADJ  NounCont ;
   eflatuni  ADJ  NounCont ;
   efsanevi  ADJ  NounCont ;
+  efso  ADJ  NounCont ;
   efsunkâr  ADJ  NounCont ;
   egemen  ADJ  NounCont ;
   egoist  ADJ  NounCont ;
@@ -22884,7 +23248,9 @@ LEXICON Adjs @open=ADJ
   emekli  ADJ  NounCont ;
   emektar  ADJ  NounCont ;
   emin  ADJ  NounCont ;
+  empatik  ADJ  NounCont @soft ;
   empermeabl  ADJ  NounCont ;
+  emperyal  ADJ  NounCont @set:vow=fu ;
   emperyalist  ADJ  NounCont ;
   empoze  ADJ  NounCont ;
   empresyonist  ADJ  NounCont ;
@@ -22917,10 +23283,12 @@ LEXICON Adjs @open=ADJ
   enterne  ADJ  NounCont ;
   entipüften  ADJ  NounCont ;
   entomolojik  ADJ  NounCont @soft ;
+  entübe  ADJ  NounCont ;
   envaitürlü  ADJ  NounCont ;
   envaiçeşit  ADJ  NounCont @soft ;
   epidemik  ADJ  NounCont @soft ;
   epidemiyolojik  ADJ  NounCont @soft ;
+  epigenetik  ADJ  NounCont @soft ;
   epik  ADJ  NounCont @soft ;
   epileptik  ADJ  NounCont @soft ;
   epistemolojik  ADJ  NounCont @soft ;
@@ -22964,7 +23332,7 @@ LEXICON Adjs @open=ADJ
   etiyolojik  ADJ  NounCont @soft ;
   etkin  ADJ  NounCont ;
   etnik  ADJ  NounCont @soft ;
-  etnografik  ADJ  NounCont @soft ;
+  etnografik  ADJ  NounCont ;
   etnolojik  ADJ  NounCont @soft ;
   etnoğrafik  ADJ  NounCont @soft ;
   etobur  ADJ  NounCont ;
@@ -23061,7 +23429,7 @@ LEXICON Adjs @open=ADJ
   faşizan  ADJ  NounCont ;
   feci  ADJ  NounCont ;
   fedakâr  ADJ  NounCont ;
-  federal  ADJ  NounCont ;
+  federal  ADJ  NounCont @set:vow=fu ;
   federatif  ADJ  NounCont ;
   federe  ADJ  NounCont ;
   felsefî  ADJ  NounCont ;
@@ -23069,7 +23437,7 @@ LEXICON Adjs @open=ADJ
   fena  ADJ  NounCont ;
   fennî  ADJ  NounCont ;
   fenomenal  ADJ  NounCont ;
-  feodal  ADJ  NounCont ;
+  feodal  ADJ  NounCont @set:vow=fu ;
   ferah  ADJ  NounCont ;
   ferdî  ADJ  NounCont ;
   ferih  ADJ  NounCont ;
@@ -23090,6 +23458,7 @@ LEXICON Adjs @open=ADJ
   fildişi  ADJ  NounCont ;
   filinta  ADJ  NounCont ;
   filizî  ADJ  NounCont ;
+  filogenetik  ADJ  NounCont @soft ;
   filolojik  ADJ  NounCont @soft ;
   filozofik  ADJ  NounCont @soft ;
   finalist  ADJ  NounCont ;
@@ -23102,8 +23471,9 @@ LEXICON Adjs @open=ADJ
   fiske  ADJ  NounCont ;
   fisto  ADJ  NounCont ;
   fitne  ADJ  NounCont ;
+  fitokimyasal  ADJ  NounCont ;
   fitopatolojik  ADJ  NounCont @soft ;
-  fizyokrat  ADJ  NounCont @soft ;
+  fizyokrat  ADJ  NounCont ;
   fizyolojik  ADJ  NounCont @soft ;
   fodul  ADJ  NounCont ;
   fokurdak  ADJ  NounCont @soft ;
@@ -23120,6 +23490,7 @@ LEXICON Adjs @open=ADJ
   fotojen  ADJ  NounCont ;
   fotojenik  ADJ  NounCont @soft ;
   fotomekanik  ADJ  NounCont @soft ;
+  fotonik  ADJ  NounCont @soft ;
   fotoğrafik  ADJ  NounCont @soft ;
   frapan  ADJ  NounCont ;
   frenolojik  ADJ  NounCont @soft ;
@@ -23162,7 +23533,7 @@ LEXICON Adjs @open=ADJ
   gayretkeş  ADJ  NounCont ;
   gayrikabil  ADJ  NounCont ;
   gayrimahdut  ADJ  NounCont @soft ;
-  gayrimakul  ADJ  NounCont ;
+  gayrimakul  ADJ  NounCont @set:vow=fr ;
   gayrimemnun  ADJ  NounCont ;
   gayrimeskûn  ADJ  NounCont ;
   gayrimeşru  ADJ  NounCont ;
@@ -23184,7 +23555,7 @@ LEXICON Adjs @open=ADJ
   gelecek  ADJ  NounCont @soft ;
   gelen  ADJ  NounCont ;
   geleğen  ADJ  NounCont ;
-  gelgeç  ADJ  NounCont @soft ;
+  gelgeç  ADJ  NounCont ;
   gelinlik  ADJ  NounCont @soft ;
   gelişigüzel  ADJ  NounCont ;
   gelişkin  ADJ  NounCont ;
@@ -23196,7 +23567,7 @@ LEXICON Adjs @open=ADJ
   geniş  ADJ  NounCont ;
   genzek  ADJ  NounCont @soft ;
   genzel  ADJ  NounCont ;
-  genç  ADJ  NounCont ;
+  genç  ADJ  NounCont @soft ;
   gençten  ADJ  NounCont ;
   geometrik  ADJ  NounCont @soft ;
   gepegenç  ADJ  NounCont @soft ;
@@ -23234,21 +23605,21 @@ LEXICON Adjs @open=ADJ
   gidi  ADJ  NounCont ;
   giranbaha  ADJ  NounCont ;
   girgin  ADJ  NounCont ;
-  girift  ADJ  NounCont @soft ;
+  girift  ADJ  NounCont ;
   giriftar  ADJ  NounCont ;
   girişik  ADJ  NounCont @soft ;
   girişken  ADJ  NounCont ;
   giyinik  ADJ  NounCont @soft ;
   gizil  ADJ  NounCont ;
   gizli  ADJ  NounCont ;
-  global  ADJ  NounCont ;
+  global  ADJ  NounCont @set:vow=fu ;
   goblen  ADJ  NounCont ;
   godoş  ADJ  NounCont ;
   grafolojik  ADJ  NounCont @soft ;
-  gramatikal  ADJ  NounCont ;
+  gramatikal  ADJ  NounCont @set:vow=fu ;
   gri  ADJ  NounCont ;
   grimtırak  ADJ  NounCont @soft ;
-  gudubet  ADJ  NounCont @soft ;
+  gudubet  ADJ  NounCont ;
   gâvur  ADJ  NounCont ;
   gödeş  ADJ  NounCont ;
   gök  ADJ  NounCont @soft ;
@@ -23331,7 +23702,7 @@ LEXICON Adjs @open=ADJ
   güzelduyusal  ADJ  NounCont ;
   güzeşte  ADJ  NounCont ;
   güzide  ADJ  NounCont ;
-  güç  ADJ  NounCont ;
+  güç  ADJ  NounCont @soft ;
   güçlü  ADJ  NounCont ;
   gıcık  ADJ  NounCont @soft ;
   gıcır  ADJ  NounCont ;
@@ -23346,11 +23717,11 @@ LEXICON Adjs @open=ADJ
   hafız  ADJ  NounCont ;
   hain  ADJ  NounCont ;
   haiz  ADJ  NounCont ;
-  hak  ADJ  NounCont ;
+  hak  ADJ  NounCont @dbl ;
   hakaretamiz  ADJ  NounCont ;
   hakim  ADJ  NounCont ;
   hakir  ADJ  NounCont ;
-  hakperest  ADJ  NounCont @soft ;
+  hakperest  ADJ  NounCont ;
   haksever  ADJ  NounCont ;
   haktanır  ADJ  NounCont ;
   hakşinas  ADJ  NounCont ;
@@ -23360,7 +23731,7 @@ LEXICON Adjs @open=ADJ
   halisüddem  ADJ  NounCont ;
   halka  ADJ  NounCont ;
   hallice  ADJ  NounCont ;
-  haluk  ADJ  NounCont @soft ;
+  haluk  ADJ  NounCont ;
   ham  ADJ  NounCont ;
   hamarat  ADJ  NounCont ;
   hamhalat  ADJ  NounCont ;
@@ -23374,7 +23745,7 @@ LEXICON Adjs @open=ADJ
   hangi  ADJ  NounCont ;
   hantal  ADJ  NounCont ;
   hanım  ADJ  NounCont ;
-  hapis  ADJ  NounCont ;
+  hapis  ADJ  NounCont @drop ;
   harabi  ADJ  NounCont ;
   haram  ADJ  NounCont ;
   harap  ADJ  NounCont @soft ;
@@ -23400,7 +23771,7 @@ LEXICON Adjs @open=ADJ
   havadan  ADJ  NounCont ;
   havadar  ADJ  NounCont ;
   havi  ADJ  NounCont ;
-  hayalperest  ADJ  NounCont @soft ;
+  hayalperest  ADJ  NounCont ;
   hayalî  ADJ  NounCont ;
   hayatî  ADJ  NounCont ;
   haylaz  ADJ  NounCont ;
@@ -23410,7 +23781,7 @@ LEXICON Adjs @open=ADJ
   hayta  ADJ  NounCont ;
   hayvan  ADJ  NounCont ;
   hayvansever  ADJ  NounCont ;
-  hayır  ADJ  NounCont ;
+  hayır  ADJ  NounCont @drop ;
   hayırhah  ADJ  NounCont ;
   hayırperver  ADJ  NounCont ;
   hayırsever  ADJ  NounCont ;
@@ -23419,7 +23790,7 @@ LEXICON Adjs @open=ADJ
   hazık  ADJ  NounCont ;
   hazır  ADJ  NounCont ;
   hazırcevap  ADJ  NounCont @soft ;
-  hazırlop  ADJ  NounCont @soft ;
+  hazırlop  ADJ  NounCont ;
   haçvari  ADJ  NounCont ;
   haşarı  ADJ  NounCont ;
   haşat  ADJ  NounCont @soft ;
@@ -23431,7 +23802,7 @@ LEXICON Adjs @open=ADJ
   hemdert  ADJ  NounCont @soft ;
   hemen  ADJ  NounCont ;
   hemfikir  ADJ  NounCont ;
-  hemhâl  ADJ  NounCont ;
+  hemhâl  ADJ  NounCont @set:vow=fu ;
   hemofil  ADJ  NounCont ;
   hemzemin  ADJ  NounCont ;
   hepatolojik  ADJ  NounCont @soft ;
@@ -23455,7 +23826,7 @@ LEXICON Adjs @open=ADJ
   hidrojeolojik  ADJ  NounCont @soft ;
   hidrolik  ADJ  NounCont @soft ;
   hidrolojik  ADJ  NounCont @soft ;
-  hidrosefal  ADJ  NounCont ;
+  hidrosefal  ADJ  NounCont @set:vow=fu ;
   hidrostatik  ADJ  NounCont @soft ;
   higrofil  ADJ  NounCont ;
   higrometrik  ADJ  NounCont @soft ;
@@ -23472,7 +23843,7 @@ LEXICON Adjs @open=ADJ
   hiper  ADJ  NounCont ;
   hiperaktif  ADJ  NounCont ;
   hiperbolik  ADJ  NounCont @soft ;
-  hiperboloidal  ADJ  NounCont ;
+  hiperboloidal  ADJ  NounCont @set:vow=fu ;
   hiperboloit  ADJ  NounCont @soft ;
   hipermetrop  ADJ  NounCont @soft ;
   hipnotize  ADJ  NounCont ;
@@ -23485,7 +23856,7 @@ LEXICON Adjs @open=ADJ
   hiçten  ADJ  NounCont ;
   hodbin  ADJ  NounCont ;
   hodkâm  ADJ  NounCont ;
-  hodpesent  ADJ  NounCont @soft ;
+  hodpesent  ADJ  NounCont ;
   hokkabaz  ADJ  NounCont ;
   homojen  ADJ  NounCont ;
   homolog  ADJ  NounCont ;
@@ -23500,9 +23871,9 @@ LEXICON Adjs @open=ADJ
   hoyrat  ADJ  NounCont ;
   hoş  ADJ  NounCont ;
   hoşnut  ADJ  NounCont @soft ;
-  hoşsohbet  ADJ  NounCont @soft ;
+  hoşsohbet  ADJ  NounCont ;
   hoşur  ADJ  NounCont ;
-  hudayinabit  ADJ  NounCont @soft ;
+  hudayinabit  ADJ  NounCont ;
   hukukî  ADJ  NounCont ;
   huluskâr  ADJ  NounCont ;
   hulûskâr  ADJ  NounCont ;
@@ -23536,13 +23907,13 @@ LEXICON Adjs @open=ADJ
   hıyarağası  ADJ  NounCont ;
   hızlı  ADJ  NounCont ;
   hışır  ADJ  NounCont ;
-  ibaret  ADJ  NounCont @soft ;
+  ibaret  ADJ  NounCont ;
   ibiş  ADJ  NounCont ;
   iblisane  ADJ  NounCont ;
-  ibret  ADJ  NounCont @soft ;
+  ibret  ADJ  NounCont ;
   ibretamiz  ADJ  NounCont ;
   ibrişim  ADJ  NounCont ;
-  ideal  ADJ  NounCont ;
+  ideal  ADJ  NounCont @set:vow=fu ;
   idealist  ADJ  NounCont ;
   idealize  ADJ  NounCont ;
   identik  ADJ  NounCont @soft ;
@@ -23561,6 +23932,7 @@ LEXICON Adjs @open=ADJ
   ikiyüzlü  ADJ  NounCont ;
   ikiz  ADJ  NounCont ;
   ikizkenar  ADJ  NounCont ;
+  ikonik  ADJ  NounCont @soft ;
   iktisadî  ADJ  NounCont ;
   ileri  ADJ  NounCont ;
   ilerlek  ADJ  NounCont @soft ;
@@ -23570,12 +23942,12 @@ LEXICON Adjs @open=ADJ
   ilişik  ADJ  NounCont @soft ;
   ilk  ADJ  NounCont ;
   ilkel  ADJ  NounCont ;
-  illegal  ADJ  NounCont ;
-  illet  ADJ  NounCont @soft ;
+  illegal  ADJ  NounCont @set:vow=fu ;
+  illet  ADJ  NounCont ;
   illî  ADJ  NounCont ;
   ilmî  ADJ  NounCont ;
   iltifatkâr  ADJ  NounCont ;
-  immoral  ADJ  NounCont ;
+  immoral  ADJ  NounCont @set:vow=fu ;
   immünolojik  ADJ  NounCont @soft ;
   inandırıcı  ADJ  NounCont ;
   inanılmaz  ADJ  NounCont ;
@@ -23589,7 +23961,7 @@ LEXICON Adjs @open=ADJ
   indirgen  ADJ  NounCont ;
   indirgenebilir  ADJ  NounCont ;
   inek  ADJ  NounCont @soft ;
-  infinitezimal  ADJ  NounCont ;
+  infinitezimal  ADJ  NounCont @set:vow=fu ;
   ingin  ADJ  NounCont ;
   inik  ADJ  NounCont @soft ;
   inorganik  ADJ  NounCont @soft ;
@@ -23610,7 +23982,7 @@ LEXICON Adjs @open=ADJ
   irsî  ADJ  NounCont ;
   irticaî  ADJ  NounCont ;
   isfendan  ADJ  NounCont ;
-  iskelet  ADJ  NounCont @soft ;
+  iskelet  ADJ  NounCont ;
   istatistiki  ADJ  NounCont ;
   istençdışı  ADJ  NounCont ;
   isterik  ADJ  NounCont @soft ;
@@ -23679,7 +24051,7 @@ LEXICON Adjs @open=ADJ
   jeotermik  ADJ  NounCont @soft ;
   jinekolojik  ADJ  NounCont @soft ;
   joker  ADJ  NounCont ;
-  jorjet  ADJ  NounCont @soft ;
+  jorjet  ADJ  NounCont ;
   jön  ADJ  NounCont ;
   jülyen  ADJ  NounCont ;
   jüt  ADJ  NounCont ;
@@ -23698,7 +24070,7 @@ LEXICON Adjs @open=ADJ
   kadirbilmez  ADJ  NounCont ;
   kadirşinas  ADJ  NounCont ;
   kadit  ADJ  NounCont @soft ;
-  kadük  ADJ  NounCont @soft ;
+  kadük  ADJ  NounCont ;
   kadın  ADJ  NounCont ;
   kadıncıl  ADJ  NounCont ;
   kafkasyalı  ADJ  NounCont ;
@@ -23755,7 +24127,8 @@ LEXICON Adjs @open=ADJ
   kapkara  ADJ  NounCont ;
   kapkaranlık  ADJ  NounCont @soft ;
   kaplama  ADJ  NounCont ;
-  kaput  ADJ  NounCont @soft ;
+  kapsayıcı  ADJ  NounCont ;
+  kaput  ADJ  NounCont ;
   kapılgan  ADJ  NounCont ;
   kara  ADJ  NounCont ;
   karaca  ADJ  NounCont ;
@@ -23769,7 +24142,7 @@ LEXICON Adjs @open=ADJ
   karaşın  ADJ  NounCont ;
   karbonik  ADJ  NounCont @soft ;
   kardeş  ADJ  NounCont ;
-  kardiyak  ADJ  NounCont @soft ;
+  kardiyak  ADJ  NounCont ;
   kardiyolojik  ADJ  NounCont @soft ;
   kardiyovasküler  ADJ  NounCont ;
   kare  ADJ  NounCont ;
@@ -23793,7 +24166,7 @@ LEXICON Adjs @open=ADJ
   karıncaincitmez  ADJ  NounCont ;
   karışık  ADJ  NounCont @soft ;
   karşı  ADJ  NounCont ;
-  karşıt  ADJ  NounCont @soft ;
+  karşıt  ADJ  NounCont ;
   kasap  ADJ  NounCont @soft ;
   kaskatı  ADJ  NounCont ;
   kassıl  ADJ  NounCont ;
@@ -23802,7 +24175,7 @@ LEXICON Adjs @open=ADJ
   kasılgan  ADJ  NounCont ;
   kataleptik  ADJ  NounCont @soft ;
   katalitik  ADJ  NounCont @soft ;
-  kategorik  ADJ  NounCont @soft ;
+  kategorik  ADJ  NounCont ;
   kategorize  ADJ  NounCont ;
   katil  ADJ  NounCont ;
   katı  ADJ  NounCont ;
@@ -23826,12 +24199,12 @@ LEXICON Adjs @open=ADJ
   kaytak  ADJ  NounCont @soft ;
   kayık  ADJ  NounCont @soft ;
   kayın  ADJ  NounCont ;
-  kayıp  ADJ  NounCont @soft ;
+  kayıp  ADJ  NounCont @soft @drop ;
   kaz  ADJ  NounCont ;
   kazak  ADJ  NounCont @soft ;
   kazayağı  ADJ  NounCont ;
   kazboku  ADJ  NounCont ;
-  kazulet  ADJ  NounCont @soft ;
+  kazulet  ADJ  NounCont ;
   kazıbilimsel  ADJ  NounCont ;
   kazık  ADJ  NounCont @soft ;
   kaç  ADJ  NounCont ;
@@ -23845,7 +24218,7 @@ LEXICON Adjs @open=ADJ
   kaçınık  ADJ  NounCont @soft ;
   kaçınılmaz  ADJ  NounCont ;
   kağşak  ADJ  NounCont @soft ;
-  kaşalot  ADJ  NounCont @soft ;
+  kaşalot  ADJ  NounCont ;
   kaşkaval  ADJ  NounCont ;
   kaşmir  ADJ  NounCont ;
   kebap  ADJ  NounCont @soft ;
@@ -23916,7 +24289,7 @@ LEXICON Adjs @open=ADJ
   kof  ADJ  NounCont ;
   kognitif  ADJ  NounCont ;
   kokak  ADJ  NounCont @soft ;
-  koket  ADJ  NounCont @soft ;
+  koket  ADJ  NounCont ;
   kokoz  ADJ  NounCont ;
   kokoş  ADJ  NounCont ;
   kokuşuk  ADJ  NounCont @soft ;
@@ -23924,7 +24297,7 @@ LEXICON Adjs @open=ADJ
   kolaycacık  ADJ  NounCont @soft ;
   kolektif  ADJ  NounCont ;
   kolektivist  ADJ  NounCont ;
-  koloidal  ADJ  NounCont ;
+  koloidal  ADJ  NounCont @set:vow=fu ;
   kolonyal  ADJ  NounCont ;
   kombine  ADJ  NounCont ;
   komedyen  ADJ  NounCont ;
@@ -23935,10 +24308,14 @@ LEXICON Adjs @open=ADJ
   komplike  ADJ  NounCont ;
   kompoze  ADJ  NounCont ;
   kompozit  ADJ  NounCont @soft ;
+  kompulsif  ADJ  NounCont ;
+  kompülsif  ADJ  NounCont ;
   komşu  ADJ  NounCont ;
   konargöçer  ADJ  NounCont ;
   konfederatif  ADJ  NounCont ;
   konfedere  ADJ  NounCont ;
+  konfigüre  ADJ  NounCont ;
+  konfirme  ADJ  NounCont ;
   konformist  ADJ  NounCont ;
   koni  ADJ  NounCont ;
   konik  ADJ  NounCont @soft ;
@@ -23946,11 +24323,12 @@ LEXICON Adjs @open=ADJ
   konkav  ADJ  NounCont ;
   konkre  ADJ  NounCont ;
   konsantre  ADJ  NounCont ;
+  konseptüel  ADJ  NounCont @set:vow=fu ;
   konserve  ADJ  NounCont ;
   konsolide  ADJ  NounCont ;
   kontak  ADJ  NounCont @soft ;
   kontra  ADJ  NounCont ;
-  kontrast  ADJ  NounCont @soft ;
+  kontrast  ADJ  NounCont ;
   konuksever  ADJ  NounCont ;
   konur  ADJ  NounCont ;
   konuşkan  ADJ  NounCont ;
@@ -23962,7 +24340,7 @@ LEXICON Adjs @open=ADJ
   kopuk  ADJ  NounCont @soft ;
   kopya  ADJ  NounCont ;
   kor  ADJ  NounCont ;
-  koral  ADJ  NounCont ;
+  koral  ADJ  NounCont @set:vow=fu ;
   korkak  ADJ  NounCont @soft ;
   korkunç  ADJ  NounCont @soft ;
   koroner  ADJ  NounCont ;
@@ -23983,7 +24361,7 @@ LEXICON Adjs @open=ADJ
   kozmik  ADJ  NounCont @soft ;
   kozmogonik  ADJ  NounCont @soft ;
   kozmolojik  ADJ  NounCont @soft ;
-  kozmopolit  ADJ  NounCont @soft ;
+  kozmopolit  ADJ  NounCont ;
   koçak  ADJ  NounCont @soft ;
   koşa  ADJ  NounCont ;
   koşer  ADJ  NounCont ;
@@ -23995,8 +24373,8 @@ LEXICON Adjs @open=ADJ
   krem  ADJ  NounCont ;
   kriminolojik  ADJ  NounCont @soft ;
   kriptolojik  ADJ  NounCont @soft ;
-  kristal  ADJ  NounCont ;
-  kristaloit  ADJ  NounCont @soft ;
+  kristal  ADJ  NounCont @set:vow=fu ;
+  kristaloit  ADJ  NounCont ;
   kritik  ADJ  NounCont @soft ;
   krokodil  ADJ  NounCont ;
   krom  ADJ  NounCont ;
@@ -24029,7 +24407,7 @@ LEXICON Adjs @open=ADJ
   kurbağalama  ADJ  NounCont ;
   kurmay  ADJ  NounCont ;
   kurnaz  ADJ  NounCont ;
-  kurt  ADJ  NounCont ;
+  kurt  ADJ  NounCont @soft ;
   kurtçul  ADJ  NounCont ;
   kuru  ADJ  NounCont ;
   kurşun  ADJ  NounCont ;
@@ -24106,7 +24484,7 @@ LEXICON Adjs @open=ADJ
   kılâptan  ADJ  NounCont ;
   kılıbık  ADJ  NounCont @soft ;
   kımkım  ADJ  NounCont ;
-  kıpkıp  ADJ  NounCont @soft ;
+  kıpkıp  ADJ  NounCont ;
   kıpkırmızı  ADJ  NounCont ;
   kıpkızıl  ADJ  NounCont ;
   kıpık  ADJ  NounCont @soft ;
@@ -24123,6 +24501,7 @@ LEXICON Adjs @open=ADJ
   kırmızımtırak  ADJ  NounCont @soft ;
   kırnak  ADJ  NounCont @soft ;
   kırpık  ADJ  NounCont @soft ;
+  kırsal  ADJ  NounCont ;
   kırtıpil  ADJ  NounCont ;
   kırçıl  ADJ  NounCont ;
   kırık  ADJ  NounCont @soft ;
@@ -24165,33 +24544,34 @@ LEXICON Adjs @open=ADJ
   lahut  ADJ  NounCont @soft ;
   laik  ADJ  NounCont @soft ;
   lain  ADJ  NounCont ;
-  lakayt  ADJ  NounCont @soft ;
+  lakayt  ADJ  NounCont ;
   lakayıt  ADJ  NounCont @soft ;
   lake  ADJ  NounCont ;
   lakonik  ADJ  NounCont @soft ;
-  lakrimal  ADJ  NounCont ;
+  lakrimal  ADJ  NounCont @set:vow=fu ;
   laktik  ADJ  NounCont @soft ;
-  lal  ADJ  NounCont ;
+  lal  ADJ  NounCont @set:vow=fu ;
   lalettayin  ADJ  NounCont ;
   lalüebkem  ADJ  NounCont ;
   lame  ADJ  NounCont ;
   lamelif  ADJ  NounCont ;
-  lanet  ADJ  NounCont @soft ;
+  lanet  ADJ  NounCont ;
   lanse  ADJ  NounCont ;
   larvacıl  ADJ  NounCont ;
   laski  ADJ  NounCont ;
   lasteks  ADJ  NounCont ;
   lastik  ADJ  NounCont @soft ;
   lastikotin  ADJ  NounCont ;
+  lateral  ADJ  NounCont @set:vow=fu ;
   latif  ADJ  NounCont ;
   lavuk  ADJ  NounCont @soft ;
-  layemut  ADJ  NounCont @soft ;
+  layemut  ADJ  NounCont ;
   layenkati  ADJ  NounCont ;
   layuhti  ADJ  NounCont ;
   layık  ADJ  NounCont @soft ;
   lazım  ADJ  NounCont ;
   laçka  ADJ  NounCont ;
-  legal  ADJ  NounCont ;
+  legal  ADJ  NounCont @set:vow=fu ;
   lejitimist  ADJ  NounCont ;
   lenduha  ADJ  NounCont ;
   lenfatik  ADJ  NounCont @soft ;
@@ -24206,6 +24586,7 @@ LEXICON Adjs @open=ADJ
   leşçil  ADJ  NounCont ;
   liberal  ADJ  NounCont @set:vow=fu ;
   liberalist  ADJ  NounCont ;
+  liberteryen  ADJ  NounCont ;
   lider  ADJ  NounCont ;
   light  ADJ  NounCont ;
   likide  ADJ  NounCont ;
@@ -24221,7 +24602,7 @@ LEXICON Adjs @open=ADJ
   logaritmik  ADJ  NounCont @soft ;
   lojik  ADJ  NounCont @soft ;
   lojistik  ADJ  NounCont @soft ;
-  lokal  ADJ  NounCont ;
+  lokal  ADJ  NounCont @set:vow=fu ;
   lop  ADJ  NounCont ;
   loş  ADJ  NounCont ;
   lustrin  ADJ  NounCont ;
@@ -24232,7 +24613,7 @@ LEXICON Adjs @open=ADJ
   lüks  ADJ  NounCont ;
   lümpen  ADJ  NounCont ;
   lütufkâr  ADJ  NounCont ;
-  maceraperest  ADJ  NounCont @soft ;
+  maceraperest  ADJ  NounCont ;
   madara  ADJ  NounCont ;
   maddî  ADJ  NounCont ;
   maden  ADJ  NounCont ;
@@ -24250,11 +24631,11 @@ LEXICON Adjs @open=ADJ
   mahfuz  ADJ  NounCont ;
   mahir  ADJ  NounCont ;
   mahirane  ADJ  NounCont ;
-  mahkûk  ADJ  NounCont @soft ;
+  mahkûk  ADJ  NounCont ;
   mahkûm  ADJ  NounCont ;
   mahlul  ADJ  NounCont ;
   mahlut  ADJ  NounCont @soft ;
-  mahmul  ADJ  NounCont ;
+  mahmul  ADJ  NounCont @set:vow=fr ;
   mahmur  ADJ  NounCont ;
   mahpus  ADJ  NounCont ;
   mahrem  ADJ  NounCont ;
@@ -24264,33 +24645,33 @@ LEXICON Adjs @open=ADJ
   mahsup  ADJ  NounCont @soft ;
   mahsur  ADJ  NounCont ;
   mahsus  ADJ  NounCont ;
-  mahut  ADJ  NounCont @soft ;
+  mahut  ADJ  NounCont ;
   mahzun  ADJ  NounCont ;
   mahçup  ADJ  NounCont @soft ;
   mahşerî  ADJ  NounCont ;
   mail  ADJ  NounCont ;
   majör  ADJ  NounCont ;
-  makbul  ADJ  NounCont ;
+  makbul  ADJ  NounCont @set:vow=fr ;
   makro  ADJ  NounCont ;
   makroekonomik  ADJ  NounCont @soft ;
   makromoleküler  ADJ  NounCont ;
-  makrosefal  ADJ  NounCont ;
+  makrosefal  ADJ  NounCont @set:vow=fu ;
   maksi  ADJ  NounCont ;
   maksimal  ADJ  NounCont @set:vow=fu ;
   maksimum  ADJ  NounCont ;
   maksut  ADJ  NounCont @soft ;
   maktu  ADJ  NounCont ;
-  maktul  ADJ  NounCont ;
+  maktul  ADJ  NounCont @set:vow=fr ;
   maktül  ADJ  NounCont ;
   makul  ADJ  NounCont @set:vow=fr ;
   makûs  ADJ  NounCont ;
   malayani  ADJ  NounCont ;
-  malul  ADJ  NounCont ;
+  malul  ADJ  NounCont @set:vow=fr ;
   malum  ADJ  NounCont ;
   malumatfuruş  ADJ  NounCont ;
   malumattar  ADJ  NounCont ;
   malî  ADJ  NounCont ;
-  mamul  ADJ  NounCont ;
+  mamul  ADJ  NounCont @set:vow=fr ;
   mamur  ADJ  NounCont ;
   mamül  ADJ  NounCont ;
   manevî  ADJ  NounCont ;
@@ -24310,7 +24691,7 @@ LEXICON Adjs @open=ADJ
   marazî  ADJ  NounCont ;
   marine  ADJ  NounCont ;
   mariz  ADJ  NounCont ;
-  marjinal  ADJ  NounCont ;
+  marjinal  ADJ  NounCont @set:vow=fu ;
   marke  ADJ  NounCont ;
   marksçı  ADJ  NounCont ;
   maroken  ADJ  NounCont ;
@@ -24322,7 +24703,7 @@ LEXICON Adjs @open=ADJ
   masif  ADJ  NounCont ;
   maskara  ADJ  NounCont ;
   maskulen  ADJ  NounCont ;
-  maslup  ADJ  NounCont @soft ;
+  maslup  ADJ  NounCont ;
   masmavi  ADJ  NounCont ;
   masnu  ADJ  NounCont ;
   masruf  ADJ  NounCont ;
@@ -24338,7 +24719,7 @@ LEXICON Adjs @open=ADJ
   matiz  ADJ  NounCont ;
   matlup  ADJ  NounCont @soft ;
   matrak  ADJ  NounCont @soft ;
-  matriarkal  ADJ  NounCont ;
+  matriarkal  ADJ  NounCont @set:vow=fu ;
   matrut  ADJ  NounCont @soft ;
   matruş  ADJ  NounCont ;
   matuf  ADJ  NounCont ;
@@ -24349,7 +24730,7 @@ LEXICON Adjs @open=ADJ
   maviş  ADJ  NounCont ;
   mayhoş  ADJ  NounCont ;
   maymun  ADJ  NounCont ;
-  mazbut  ADJ  NounCont @soft ;
+  mazbut  ADJ  NounCont ;
   mazhar  ADJ  NounCont ;
   mazi  ADJ  NounCont ;
   mazlum  ADJ  NounCont ;
@@ -24365,7 +24746,7 @@ LEXICON Adjs @open=ADJ
   maşerî  ADJ  NounCont ;
   maşuk  ADJ  NounCont @soft ;
   mebni  ADJ  NounCont ;
-  mebzul  ADJ  NounCont ;
+  mebzul  ADJ  NounCont @set:vow=fr ;
   mecaz  ADJ  NounCont ;
   mecazî  ADJ  NounCont ;
   mecbur  ADJ  NounCont ;
@@ -24373,7 +24754,7 @@ LEXICON Adjs @open=ADJ
   mecburî  ADJ  NounCont ;
   meccanî  ADJ  NounCont ;
   meclisara  ADJ  NounCont ;
-  meclup  ADJ  NounCont @soft ;
+  meclup  ADJ  NounCont ;
   mecmu  ADJ  NounCont ;
   mecnun  ADJ  NounCont ;
   mecnunane  ADJ  NounCont ;
@@ -24388,7 +24769,7 @@ LEXICON Adjs @open=ADJ
   mefruş  ADJ  NounCont ;
   mefsuh  ADJ  NounCont ;
   meftun  ADJ  NounCont ;
-  meful  ADJ  NounCont ;
+  meful  ADJ  NounCont @set:vow=fr ;
   mekanik  ADJ  NounCont @soft ;
   mekanize  ADJ  NounCont ;
   meknuz  ADJ  NounCont ;
@@ -24406,16 +24787,16 @@ LEXICON Adjs @open=ADJ
   memeli  ADJ  NounCont ;
   memnu  ADJ  NounCont ;
   memnun  ADJ  NounCont ;
-  memul  ADJ  NounCont ;
+  memul  ADJ  NounCont @set:vow=fr ;
   memur  ADJ  NounCont ;
   mendebur  ADJ  NounCont ;
-  menfaatperest  ADJ  NounCont @soft ;
+  menfaatperest  ADJ  NounCont ;
   menfaatperver  ADJ  NounCont ;
   menfaattar  ADJ  NounCont ;
   menfi  ADJ  NounCont ;
   menfur  ADJ  NounCont ;
   menhus  ADJ  NounCont ;
-  menkul  ADJ  NounCont ;
+  menkul  ADJ  NounCont @set:vow=fr ;
   menkıbevi  ADJ  NounCont ;
   mensup  ADJ  NounCont @soft ;
   mental  ADJ  NounCont @set:vow=fu ;
@@ -24430,25 +24811,25 @@ LEXICON Adjs @open=ADJ
   meri  ADJ  NounCont ;
   merinos  ADJ  NounCont ;
   merkezcil  ADJ  NounCont ;
-  merkezkaç  ADJ  NounCont @soft ;
+  merkezkaç  ADJ  NounCont ;
   merkezî  ADJ  NounCont ;
   merkum  ADJ  NounCont ;
-  merkûp  ADJ  NounCont @soft ;
+  merkûp  ADJ  NounCont ;
   mermer  ADJ  NounCont ;
   merserize  ADJ  NounCont ;
   mert  ADJ  NounCont ;
   meskûn  ADJ  NounCont ;
-  meskût  ADJ  NounCont @soft ;
+  meskût  ADJ  NounCont ;
   meslekî  ADJ  NounCont ;
   mesmu  ADJ  NounCont ;
   mesrur  ADJ  NounCont ;
   mest  ADJ  NounCont ;
   mestur  ADJ  NounCont ;
   mesture  ADJ  NounCont ;
-  mesul  ADJ  NounCont ;
+  mesul  ADJ  NounCont @set:vow=fr ;
   mesut  ADJ  NounCont @soft ;
   metaforik  ADJ  NounCont @soft ;
-  metal  ADJ  NounCont ;
+  metal  ADJ  NounCont @set:vow=fu ;
   metalik  ADJ  NounCont @soft ;
   metalürjik  ADJ  NounCont @soft ;
   metamorfik  ADJ  NounCont @soft ;
@@ -24471,11 +24852,11 @@ LEXICON Adjs @open=ADJ
   mevdu  ADJ  NounCont ;
   mevhum  ADJ  NounCont ;
   mevkuf  ADJ  NounCont ;
-  mevkut  ADJ  NounCont @soft ;
+  mevkut  ADJ  NounCont ;
   mevrut  ADJ  NounCont @soft ;
   mevsuf  ADJ  NounCont ;
-  mevsuk  ADJ  NounCont @soft ;
-  mevut  ADJ  NounCont @soft ;
+  mevsuk  ADJ  NounCont ;
+  mevut  ADJ  NounCont ;
   mevziî  ADJ  NounCont ;
   mevzubahis  ADJ  NounCont ;
   mevzun  ADJ  NounCont ;
@@ -24483,7 +24864,7 @@ LEXICON Adjs @open=ADJ
   meymenet  ADJ  NounCont ;
   meyus  ADJ  NounCont ;
   meyvedar  ADJ  NounCont ;
-  meyyal  ADJ  NounCont ;
+  meyyal  ADJ  NounCont @set:vow=fu ;
   mezkûr  ADJ  NounCont ;
   mezkür  ADJ  NounCont ;
   mezru  ADJ  NounCont ;
@@ -24491,14 +24872,14 @@ LEXICON Adjs @open=ADJ
   meçhul  ADJ  NounCont @set:vow=fr ;
   meşbu  ADJ  NounCont ;
   meşe  ADJ  NounCont ;
-  meşgul  ADJ  NounCont ;
+  meşgul  ADJ  NounCont @set:vow=fr ;
   meşhur  ADJ  NounCont ;
   meşhut  ADJ  NounCont @soft ;
   meşin  ADJ  NounCont ;
   meşkûk  ADJ  NounCont @soft ;
   meşkûr  ADJ  NounCont ;
   meşru  ADJ  NounCont ;
-  meşrut  ADJ  NounCont @soft ;
+  meşrut  ADJ  NounCont ;
   meşrutî  ADJ  NounCont ;
   meşum  ADJ  NounCont ;
   midevî  ADJ  NounCont ;
@@ -24512,7 +24893,8 @@ LEXICON Adjs @open=ADJ
   mikrobiyolojik  ADJ  NounCont @soft ;
   mikroekonomik  ADJ  NounCont @soft ;
   mikrofonik  ADJ  NounCont @soft ;
-  mikrosefal  ADJ  NounCont ;
+  mikroplastik  ADJ  NounCont @soft ;
+  mikrosefal  ADJ  NounCont @set:vow=fu ;
   mikroskobik  ADJ  NounCont @soft ;
   milimetrik  ADJ  NounCont @soft ;
   milletlerarası  ADJ  NounCont ;
@@ -24525,11 +24907,12 @@ LEXICON Adjs @open=ADJ
   milyonlarca  ADJ  NounCont ;
   milâdî  ADJ  NounCont ;
   mimarî  ADJ  NounCont ;
-  mineral  ADJ  NounCont ;
+  mineral  ADJ  NounCont @set:vow=fu ;
   mini  ADJ  NounCont ;
   minicik  ADJ  NounCont @soft ;
   minik  ADJ  NounCont @soft ;
-  minimal  ADJ  NounCont ;
+  minimal  ADJ  NounCont @set:vow=fu ;
+  minimalist  ADJ  NounCont ;
   minimini  ADJ  NounCont ;
   miniminnacık  ADJ  NounCont @soft ;
   minimum  ADJ  NounCont ;
@@ -24543,17 +24926,18 @@ LEXICON Adjs @open=ADJ
   miskin  ADJ  NounCont ;
   mistik  ADJ  NounCont @soft ;
   mitolojik  ADJ  NounCont @soft ;
-  mitral  ADJ  NounCont ;
+  mitral  ADJ  NounCont @set:vow=fu ;
   miyop  ADJ  NounCont @soft ;
   miyosen  ADJ  NounCont ;
   mizahî  ADJ  NounCont ;
-  mizantrop  ADJ  NounCont @soft ;
+  mizantrop  ADJ  NounCont ;
   mizaçgir  ADJ  NounCont ;
   mobil  ADJ  NounCont ;
   mobilize  ADJ  NounCont ;
   moda  ADJ  NounCont ;
   modern  ADJ  NounCont ;
   modernize  ADJ  NounCont ;
+  modüle  ADJ  NounCont ;
   modüler  ADJ  NounCont ;
   moher  ADJ  NounCont ;
   moleküler  ADJ  NounCont ;
@@ -24608,34 +24992,34 @@ LEXICON Adjs @open=ADJ
   muhaddep  ADJ  NounCont @soft ;
   muhafazakâr  ADJ  NounCont ;
   muhakkak  ADJ  NounCont ;
-  muhakkik  ADJ  NounCont @soft ;
-  muhal  ADJ  NounCont ;
+  muhakkik  ADJ  NounCont ;
+  muhal  ADJ  NounCont @set:vow=fu ;
   muhalif  ADJ  NounCont ;
   muhammen  ADJ  NounCont ;
   muhammes  ADJ  NounCont ;
   muhammin  ADJ  NounCont ;
   muharrer  ADJ  NounCont ;
-  muharrik  ADJ  NounCont @soft ;
+  muharrik  ADJ  NounCont ;
   muharriş  ADJ  NounCont ;
   muhassas  ADJ  NounCont ;
   muhat  ADJ  NounCont ;
   muhavvil  ADJ  NounCont ;
   muhayyel  ADJ  NounCont ;
   muhayyer  ADJ  NounCont ;
-  muhik  ADJ  NounCont @soft ;
-  muhil  ADJ  NounCont ;
-  muhip  ADJ  NounCont @soft ;
+  muhik  ADJ  NounCont @soft @dbl @set:vow=fu ;
+  muhil  ADJ  NounCont @dbl ;
+  muhip  ADJ  NounCont @soft @dbl ;
   muhkem  ADJ  NounCont ;
   muhlis  ADJ  NounCont ;
-  muhrik  ADJ  NounCont @soft ;
+  muhrik  ADJ  NounCont ;
   muhtar  ADJ  NounCont ;
   muhtasar  ADJ  NounCont ;
   muhtaç  ADJ  NounCont @soft ;
   muhtekir  ADJ  NounCont ;
-  muhtel  ADJ  NounCont ;
+  muhtel  ADJ  NounCont @dbl ;
   muhtelif  ADJ  NounCont ;
   muhtelis  ADJ  NounCont ;
-  muhtelit  ADJ  NounCont @soft ;
+  muhtelit  ADJ  NounCont ;
   muhtemel  ADJ  NounCont ;
   muhterem  ADJ  NounCont ;
   muhteri  ADJ  NounCont ;
@@ -24657,7 +25041,7 @@ LEXICON Adjs @open=ADJ
   mukavim  ADJ  NounCont ;
   mukavves  ADJ  NounCont ;
   mukavvi  ADJ  NounCont ;
-  mukayyet  ADJ  NounCont @soft ;
+  mukayyet  ADJ  NounCont ;
   mukim  ADJ  NounCont ;
   mukni  ADJ  NounCont ;
   mukriz  ADJ  NounCont ;
@@ -24683,16 +25067,16 @@ LEXICON Adjs @open=ADJ
   muris  ADJ  NounCont ;
   musaddak  ADJ  NounCont @soft ;
   musaffa  ADJ  NounCont ;
-  musallat  ADJ  NounCont @soft ;
+  musallat  ADJ  NounCont ;
   musalli  ADJ  NounCont ;
   musanna  ADJ  NounCont ;
   musap  ADJ  NounCont @soft ;
   musavver  ADJ  NounCont ;
-  musibet  ADJ  NounCont @soft ;
+  musibet  ADJ  NounCont ;
   musikişinas  ADJ  NounCont ;
   muslin  ADJ  NounCont ;
   mustarip  ADJ  NounCont @soft ;
-  musır  ADJ  NounCont ;
+  musır  ADJ  NounCont @dbl ;
   mutaassıp  ADJ  NounCont @soft ;
   mutabık  ADJ  NounCont ;
   mutantan  ADJ  NounCont ;
@@ -24700,7 +25084,7 @@ LEXICON Adjs @open=ADJ
   mutasavver  ADJ  NounCont ;
   mutasyonist  ADJ  NounCont ;
   mutat  ADJ  NounCont ;
-  mutavaat  ADJ  NounCont @soft ;
+  mutavaat  ADJ  NounCont ;
   mutazarrır  ADJ  NounCont ;
   muteber  ADJ  NounCont ;
   mutedil  ADJ  NounCont ;
@@ -24713,10 +25097,10 @@ LEXICON Adjs @open=ADJ
   mutmain  ADJ  NounCont ;
   mutsuz  ADJ  NounCont ;
   muttali  ADJ  NounCont ;
-  muttarit  ADJ  NounCont @soft ;
+  muttarit  ADJ  NounCont ;
   muttasıf  ADJ  NounCont ;
   muttasıl  ADJ  NounCont ;
-  muvaffak  ADJ  NounCont @soft ;
+  muvaffak  ADJ  NounCont ;
   muvafık  ADJ  NounCont @soft ;
   muvahhit  ADJ  NounCont @soft ;
   muvakkat  ADJ  NounCont @set:vow=fu ;
@@ -24726,7 +25110,7 @@ LEXICON Adjs @open=ADJ
   muzdarip  ADJ  NounCont ;
   muzip  ADJ  NounCont @soft ;
   muzlim  ADJ  NounCont ;
-  muzmahil  ADJ  NounCont ;
+  muzmahil  ADJ  NounCont @dbl ;
   muzur  ADJ  NounCont ;
   muzır  ADJ  NounCont ;
   muğber  ADJ  NounCont ;
@@ -24756,9 +25140,9 @@ LEXICON Adjs @open=ADJ
   müdellel  ADJ  NounCont ;
   müdevven  ADJ  NounCont ;
   müdevver  ADJ  NounCont ;
-  müdrik  ADJ  NounCont @soft ;
+  müdrik  ADJ  NounCont ;
   müdrir  ADJ  NounCont ;
-  müebbet  ADJ  NounCont @soft ;
+  müebbet  ADJ  NounCont ;
   müeccel  ADJ  NounCont ;
   müeddep  ADJ  NounCont @soft ;
   müemmen  ADJ  NounCont ;
@@ -24772,7 +25156,7 @@ LEXICON Adjs @open=ADJ
   müfit  ADJ  NounCont @soft ;
   müflis  ADJ  NounCont ;
   müfrez  ADJ  NounCont ;
-  müfrit  ADJ  NounCont @soft ;
+  müfrit  ADJ  NounCont ;
   müfsit  ADJ  NounCont @soft ;
   müft  ADJ  NounCont ;
   müftehir  ADJ  NounCont ;
@@ -24780,7 +25164,7 @@ LEXICON Adjs @open=ADJ
   müheyya  ADJ  NounCont ;
   müheyyiç  ADJ  NounCont @soft ;
   mühim  ADJ  NounCont ;
-  mühlik  ADJ  NounCont @soft ;
+  mühlik  ADJ  NounCont ;
   mühmel  ADJ  NounCont ;
   mühtedi  ADJ  NounCont ;
   mükedder  ADJ  NounCont ;
@@ -24798,14 +25182,14 @@ LEXICON Adjs @open=ADJ
   mülevves  ADJ  NounCont ;
   müleyyin  ADJ  NounCont ;
   mülga  ADJ  NounCont ;
-  mülhak  ADJ  NounCont @soft ;
+  mülhak  ADJ  NounCont ;
   mülhem  ADJ  NounCont ;
   mülhit  ADJ  NounCont @soft ;
   mülkî  ADJ  NounCont ;
-  mültefit  ADJ  NounCont @soft ;
+  mültefit  ADJ  NounCont ;
   mümas  ADJ  NounCont ;
   mümasil  ADJ  NounCont ;
-  mümbit  ADJ  NounCont @soft ;
+  mümbit  ADJ  NounCont ;
   mümeyyiz  ADJ  NounCont ;
   mümin  ADJ  NounCont ;
   mümkün  ADJ  NounCont ;
@@ -24813,7 +25197,7 @@ LEXICON Adjs @open=ADJ
   mümteni  ADJ  NounCont ;
   münafık  ADJ  NounCont @soft ;
   münasip  ADJ  NounCont @soft ;
-  müncer  ADJ  NounCont ;
+  müncer  ADJ  NounCont @dbl ;
   mündemiç  ADJ  NounCont @soft ;
   münderiç  ADJ  NounCont @soft ;
   münebbih  ADJ  NounCont ;
@@ -24822,11 +25206,11 @@ LEXICON Adjs @open=ADJ
   münfail  ADJ  NounCont ;
   münferit  ADJ  NounCont @soft ;
   münfesih  ADJ  NounCont ;
-  münhal  ADJ  NounCont ;
+  münhal  ADJ  NounCont @set:vow=fu ;
   münhani  ADJ  NounCont ;
   münharif  ADJ  NounCont ;
   münhasır  ADJ  NounCont ;
-  münhat  ADJ  NounCont @soft ;
+  münhat  ADJ  NounCont ;
   münhezim  ADJ  NounCont ;
   münkesir  ADJ  NounCont ;
   münkir  ADJ  NounCont ;
@@ -24851,7 +25235,7 @@ LEXICON Adjs @open=ADJ
   mürteci  ADJ  NounCont ;
   mürtefi  ADJ  NounCont ;
   mürtekip  ADJ  NounCont @soft ;
-  mürtet  ADJ  NounCont @soft ;
+  mürtet  ADJ  NounCont ;
   müsabık  ADJ  NounCont @soft ;
   müsadif  ADJ  NounCont ;
   müsait  ADJ  NounCont ;
@@ -24870,12 +25254,12 @@ LEXICON Adjs @open=ADJ
   müsrif  ADJ  NounCont ;
   müstacel  ADJ  NounCont ;
   müstafi  ADJ  NounCont ;
-  müstahak  ADJ  NounCont @soft ;
+  müstahak  ADJ  NounCont ;
   müstahkem  ADJ  NounCont ;
   müstahsil  ADJ  NounCont ;
   müstahzar  ADJ  NounCont ;
-  müstait  ADJ  NounCont @soft ;
-  müstakar  ADJ  NounCont ;
+  müstait  ADJ  NounCont @soft @dbl ;
+  müstakar  ADJ  NounCont @dbl ;
   müstakbel  ADJ  NounCont ;
   müstakil  ADJ  NounCont ;
   müstakim  ADJ  NounCont ;
@@ -24884,7 +25268,7 @@ LEXICON Adjs @open=ADJ
   müstear  ADJ  NounCont ;
   müstebat  ADJ  NounCont ;
   müstebit  ADJ  NounCont @soft ;
-  müstefit  ADJ  NounCont @soft ;
+  müstefit  ADJ  NounCont ;
   müstehcen  ADJ  NounCont ;
   müstehzi  ADJ  NounCont ;
   müstekreh  ADJ  NounCont ;
@@ -24899,7 +25283,7 @@ LEXICON Adjs @open=ADJ
   müteaddit  ADJ  NounCont @soft ;
   müteaffin  ADJ  NounCont ;
   müteakip  ADJ  NounCont @soft ;
-  müteallik  ADJ  NounCont @soft ;
+  müteallik  ADJ  NounCont ;
   müteammim  ADJ  NounCont ;
   mütebahhir  ADJ  NounCont ;
   mütebaki  ADJ  NounCont ;
@@ -24916,11 +25300,11 @@ LEXICON Adjs @open=ADJ
   mütedeyyin  ADJ  NounCont ;
   müteessif  ADJ  NounCont ;
   müteessir  ADJ  NounCont ;
-  müteferrik  ADJ  NounCont @soft ;
+  müteferrik  ADJ  NounCont ;
   mütegallibe  ADJ  NounCont ;
   mütehakkim  ADJ  NounCont ;
   mütehammil  ADJ  NounCont ;
-  müteharrik  ADJ  NounCont @soft ;
+  müteharrik  ADJ  NounCont ;
   mütehassis  ADJ  NounCont ;
   mütehassıs  ADJ  NounCont ;
   mütehavvil  ADJ  NounCont ;
@@ -24975,7 +25359,7 @@ LEXICON Adjs @open=ADJ
   müteşekkil  ADJ  NounCont ;
   müteşekkir  ADJ  NounCont ;
   müthiş  ADJ  NounCont ;
-  müttefik  ADJ  NounCont @soft ;
+  müttefik  ADJ  NounCont ;
   müttehit  ADJ  NounCont @soft ;
   müvesvis  ADJ  NounCont ;
   müyesser  ADJ  NounCont ;
@@ -24985,7 +25369,7 @@ LEXICON Adjs @open=ADJ
   müzekker  ADJ  NounCont ;
   müzevir  ADJ  NounCont ;
   müzeyyen  ADJ  NounCont ;
-  müzikal  ADJ  NounCont ;
+  müzikal  ADJ  NounCont @set:vow=fu ;
   müziksever  ADJ  NounCont ;
   müziç  ADJ  NounCont @soft ;
   müzmin  ADJ  NounCont ;
@@ -24995,13 +25379,13 @@ LEXICON Adjs @open=ADJ
   müşekkel  ADJ  NounCont ;
   müşerref  ADJ  NounCont ;
   müşevveş  ADJ  NounCont ;
-  müşevvik  ADJ  NounCont @soft ;
+  müşevvik  ADJ  NounCont ;
   müşfik  ADJ  NounCont @soft ;
   müşir  ADJ  NounCont ;
   müşkül  ADJ  NounCont ;
   müşkülpesent  ADJ  NounCont @soft ;
-  müşrik  ADJ  NounCont @soft ;
-  müştak  ADJ  NounCont @soft ;
+  müşrik  ADJ  NounCont ;
+  müştak  ADJ  NounCont ;
   müştehi  ADJ  NounCont ;
   müşteki  ADJ  NounCont ;
   müşterek  ADJ  NounCont @soft ;
@@ -25021,7 +25405,7 @@ LEXICON Adjs @open=ADJ
   nafi  ADJ  NounCont ;
   nafile  ADJ  NounCont ;
   nafiz  ADJ  NounCont ;
-  nahak  ADJ  NounCont @soft ;
+  nahak  ADJ  NounCont ;
   nahif  ADJ  NounCont ;
   nahoş  ADJ  NounCont ;
   naif  ADJ  NounCont ;
@@ -25042,10 +25426,12 @@ LEXICON Adjs @open=ADJ
   namütenahi  ADJ  NounCont ;
   nanemolla  ADJ  NounCont ;
   nankör  ADJ  NounCont ;
+  nano  ADJ  NounCont ;
   nanoteknolojik  ADJ  NounCont @soft ;
   narin  ADJ  NounCont ;
   narkotik  ADJ  NounCont @soft ;
   narsist  ADJ  NounCont ;
+  narsistik  ADJ  NounCont @soft ;
   narçiçeği  ADJ  NounCont ;
   nasıl  ADJ  NounCont ;
   natamam  ADJ  NounCont ;
@@ -25084,6 +25470,7 @@ LEXICON Adjs @open=ADJ
   nemçeker  ADJ  NounCont ;
   neojen  ADJ  NounCont ;
   neoklasik  ADJ  NounCont @soft ;
+  neoliberal  ADJ  NounCont @set:vow=fu ;
   neolitik  ADJ  NounCont @soft ;
   neozoik  ADJ  NounCont @soft ;
   neritik  ADJ  NounCont @soft ;
@@ -25109,9 +25496,9 @@ LEXICON Adjs @open=ADJ
   nobran  ADJ  NounCont ;
   nohudî  ADJ  NounCont ;
   noksan  ADJ  NounCont ;
-  nominal  ADJ  NounCont ;
+  nominal  ADJ  NounCont @set:vow=fu ;
   nonfigüratif  ADJ  NounCont ;
-  normal  ADJ  NounCont ;
+  normal  ADJ  NounCont @set:vow=fu ;
   normalaltı  ADJ  NounCont ;
   normalüstü  ADJ  NounCont ;
   normatif  ADJ  NounCont ;
@@ -25136,7 +25523,6 @@ LEXICON Adjs @open=ADJ
   nümayişkâr  ADJ  NounCont ;
   nümerik  ADJ  NounCont @soft ;
   nüsha  ADJ  NounCont ;
-  o  ADJ  NounCont ;
   obez  ADJ  NounCont ;
   objektif  ADJ  NounCont ;
   objektivist  ADJ  NounCont ;
@@ -25170,6 +25556,7 @@ LEXICON Adjs @open=ADJ
   oluşuk  ADJ  NounCont @soft ;
   onat  ADJ  NounCont ;
   onca  ADJ  NounCont ;
+  ondalık  ADJ  NounCont @soft ;
   ondüle  ADJ  NounCont ;
   ongun  ADJ  NounCont ;
   onkolojik  ADJ  NounCont @soft ;
@@ -25190,7 +25577,7 @@ LEXICON Adjs @open=ADJ
   organize  ADJ  NounCont ;
   organtin  ADJ  NounCont ;
   organze  ADJ  NounCont ;
-  orijinal  ADJ  NounCont ;
+  orijinal  ADJ  NounCont @set:vow=fu ;
   orlon  ADJ  NounCont ;
   orta  ADJ  NounCont ;
   ortak  ADJ  NounCont @soft ;
@@ -25200,16 +25587,16 @@ LEXICON Adjs @open=ADJ
   ortay  ADJ  NounCont ;
   ortaçağcıl  ADJ  NounCont ;
   ortopedik  ADJ  NounCont @soft ;
-  oryantal  ADJ  NounCont ;
+  oryantal  ADJ  NounCont @set:vow=fu ;
   osurgan  ADJ  NounCont ;
   ot  ADJ  NounCont ;
   otantik  ADJ  NounCont @soft ;
   otistik  ADJ  NounCont @soft ;
   otobiyografik  ADJ  NounCont @soft ;
   otobur  ADJ  NounCont ;
-  otodidakt  ADJ  NounCont @soft ;
+  otodidakt  ADJ  NounCont ;
   otograf  ADJ  NounCont ;
-  otokrat  ADJ  NounCont @soft ;
+  otokrat  ADJ  NounCont ;
   otokratik  ADJ  NounCont @soft ;
   otokton  ADJ  NounCont ;
   otomatik  ADJ  NounCont @soft ;
@@ -25219,7 +25606,7 @@ LEXICON Adjs @open=ADJ
   otsul  ADJ  NounCont ;
   oturak  ADJ  NounCont @soft ;
   otçul  ADJ  NounCont ;
-  oval  ADJ  NounCont ;
+  oval  ADJ  NounCont @set:vow=fu ;
   oylum  ADJ  NounCont ;
   oynak  ADJ  NounCont @soft ;
   oyunbaz  ADJ  NounCont ;
@@ -25230,7 +25617,7 @@ LEXICON Adjs @open=ADJ
   pahal  ADJ  NounCont ;
   pahalı  ADJ  NounCont ;
   pak  ADJ  NounCont ;
-  paket  ADJ  NounCont @soft ;
+  paket  ADJ  NounCont ;
   palas  ADJ  NounCont ;
   paleontolojik  ADJ  NounCont @soft ;
   paleozoik  ADJ  NounCont @soft ;
@@ -25261,7 +25648,7 @@ LEXICON Adjs @open=ADJ
   paslanmaz  ADJ  NounCont ;
   paspal  ADJ  NounCont ;
   pastel  ADJ  NounCont ;
-  pastoral  ADJ  NounCont ;
+  pastoral  ADJ  NounCont @set:vow=fu ;
   pastörize  ADJ  NounCont ;
   patavatsız  ADJ  NounCont ;
   patetik  ADJ  NounCont @soft ;
@@ -25286,7 +25673,7 @@ LEXICON Adjs @open=ADJ
   pekişik  ADJ  NounCont @soft ;
   pekmezkefi  ADJ  NounCont ;
   pekmezköpüğü  ADJ  NounCont ;
-  pektoral  ADJ  NounCont ;
+  pektoral  ADJ  NounCont @set:vow=fu ;
   pekâlâ  ADJ  NounCont ;
   peltek  ADJ  NounCont @soft ;
   pembe  ADJ  NounCont ;
@@ -25316,17 +25703,17 @@ LEXICON Adjs @open=ADJ
   peşin  ADJ  NounCont ;
   peşpeşe  ADJ  NounCont ;
   pike  ADJ  NounCont ;
-  pilot  ADJ  NounCont @soft ;
+  pilot  ADJ  NounCont ;
   pimpirik  ADJ  NounCont @soft ;
   pinhan  ADJ  NounCont ;
   pinpon  ADJ  NounCont ;
   pinti  ADJ  NounCont ;
-  piramidal  ADJ  NounCont ;
+  piramidal  ADJ  NounCont @set:vow=fu ;
   pirinç  ADJ  NounCont @soft ;
-  pirüpak  ADJ  NounCont @soft ;
+  pirüpak  ADJ  NounCont @soft @set:vow=fu ;
   pis  ADJ  NounCont ;
   pisboğaz  ADJ  NounCont ;
-  pitoresk  ADJ  NounCont @soft ;
+  pitoresk  ADJ  NounCont ;
   piyata  ADJ  NounCont ;
   pişek  ADJ  NounCont @soft ;
   pişeğen  ADJ  NounCont ;
@@ -25336,8 +25723,9 @@ LEXICON Adjs @open=ADJ
   plastik  ADJ  NounCont @soft ;
   platonik  ADJ  NounCont @soft ;
   plüralist  ADJ  NounCont ;
-  podösüet  ADJ  NounCont @soft ;
+  podösüet  ADJ  NounCont ;
   poetik  ADJ  NounCont @soft ;
+  pofuduk  ADJ  NounCont @soft ;
   pog  ADJ  NounCont ;
   polifonik  ADJ  NounCont @soft ;
   poligam  ADJ  NounCont ;
@@ -25347,6 +25735,7 @@ LEXICON Adjs @open=ADJ
   politeist  ADJ  NounCont ;
   politik  ADJ  NounCont @soft ;
   politize  ADJ  NounCont ;
+  ponçik  ADJ  NounCont @soft ;
   pop  ADJ  NounCont ;
   poplin  ADJ  NounCont ;
   popüler  ADJ  NounCont ;
@@ -25369,6 +25758,7 @@ LEXICON Adjs @open=ADJ
   pragmatist  ADJ  NounCont ;
   pratik  ADJ  NounCont @soft ;
   pratisyen  ADJ  NounCont ;
+  prebiyotik  ADJ  NounCont @soft ;
   prefabrik  ADJ  NounCont @soft ;
   prehistorik  ADJ  NounCont @soft ;
   prematüre  ADJ  NounCont ;
@@ -25378,12 +25768,15 @@ LEXICON Adjs @open=ADJ
   prezantabl  ADJ  NounCont ;
   prezante  ADJ  NounCont ;
   primitif  ADJ  NounCont ;
+  proaktif  ADJ  NounCont ;
+  probiyotik  ADJ  NounCont @soft ;
   problem  ADJ  NounCont ;
   problematik  ADJ  NounCont @soft ;
   profesyonel  ADJ  NounCont ;
   protez  ADJ  NounCont ;
   provokatör  ADJ  NounCont ;
   provoke  ADJ  NounCont ;
+  psikedelik  ADJ  NounCont @soft ;
   psikolojik  ADJ  NounCont @soft ;
   psikopatolojik  ADJ  NounCont @soft ;
   psikoterapötik  ADJ  NounCont @soft ;
@@ -25391,7 +25784,7 @@ LEXICON Adjs @open=ADJ
   puluç  ADJ  NounCont @soft ;
   pumba  ADJ  NounCont ;
   pusarık  ADJ  NounCont @soft ;
-  putperest  ADJ  NounCont @soft ;
+  putperest  ADJ  NounCont ;
   puşt  ADJ  NounCont ;
   pörsük  ADJ  NounCont @soft ;
   pörtlek  ADJ  NounCont @soft ;
@@ -25399,21 +25792,21 @@ LEXICON Adjs @open=ADJ
   pötikare  ADJ  NounCont ;
   pür  ADJ  NounCont ;
   pürdikkat  ADJ  NounCont @soft @set:vow=fu ;
-  pürhiddet  ADJ  NounCont @soft ;
+  pürhiddet  ADJ  NounCont ;
   püriten  ADJ  NounCont ;
   pürneşe  ADJ  NounCont ;
-  pürsıhhat  ADJ  NounCont @soft ;
+  pürsıhhat  ADJ  NounCont @soft @set:vow=fu ;
   püskürük  ADJ  NounCont @soft ;
   püsür  ADJ  NounCont ;
   pırlanta  ADJ  NounCont ;
   pırpırı  ADJ  NounCont ;
-  pırpıt  ADJ  NounCont @soft ;
+  pırpıt  ADJ  NounCont ;
   pırtlak  ADJ  NounCont @soft ;
   pısırık  ADJ  NounCont @soft ;
   pıtrak  ADJ  NounCont @soft ;
   rabbanî  ADJ  NounCont ;
   raci  ADJ  NounCont ;
-  radikal  ADJ  NounCont ;
+  radikal  ADJ  NounCont @set:vow=fu ;
   radyan  ADJ  NounCont ;
   radyoaktif  ADJ  NounCont ;
   radyobiyolojik  ADJ  NounCont @soft ;
@@ -25429,7 +25822,7 @@ LEXICON Adjs @open=ADJ
   rahmetlik  ADJ  NounCont @soft ;
   rahvan  ADJ  NounCont ;
   rahîm  ADJ  NounCont ;
-  rakik  ADJ  NounCont @soft ;
+  rakik  ADJ  NounCont @soft @set:vow=fu ;
   rakit  ADJ  NounCont @soft ;
   ram  ADJ  NounCont ;
   randımanlı  ADJ  NounCont ;
@@ -25447,6 +25840,7 @@ LEXICON Adjs @open=ADJ
   rebabi  ADJ  NounCont ;
   reel  ADJ  NounCont ;
   reformist  ADJ  NounCont ;
+  regüle  ADJ  NounCont ;
   rencide  ADJ  NounCont ;
   rengârenk  ADJ  NounCont @soft ;
   renksemez  ADJ  NounCont ;
@@ -25473,7 +25867,7 @@ LEXICON Adjs @open=ADJ
   riyasız  ADJ  NounCont ;
   riyazî  ADJ  NounCont ;
   rokoko  ADJ  NounCont ;
-  romanesk  ADJ  NounCont @soft ;
+  romanesk  ADJ  NounCont ;
   romantik  ADJ  NounCont @soft ;
   roza  ADJ  NounCont ;
   rugan  ADJ  NounCont ;
@@ -25487,7 +25881,7 @@ LEXICON Adjs @open=ADJ
   rüküş  ADJ  NounCont ;
   rüsva  ADJ  NounCont ;
   sabi  ADJ  NounCont ;
-  sabit  ADJ  NounCont @soft ;
+  sabit  ADJ  NounCont ;
   sabitkadem  ADJ  NounCont ;
   sabur  ADJ  NounCont ;
   sabık  ADJ  NounCont @soft ;
@@ -25514,7 +25908,7 @@ LEXICON Adjs @open=ADJ
   sairfilmenam  ADJ  NounCont ;
   sak  ADJ  NounCont ;
   sakar  ADJ  NounCont ;
-  sakat  ADJ  NounCont @soft ;
+  sakat  ADJ  NounCont ;
   sakil  ADJ  NounCont ;
   sakim  ADJ  NounCont ;
   sakin  ADJ  NounCont ;
@@ -25547,7 +25941,7 @@ LEXICON Adjs @open=ADJ
   sanatsever  ADJ  NounCont ;
   sangı  ADJ  NounCont ;
   sansasyonel  ADJ  NounCont ;
-  santimantal  ADJ  NounCont ;
+  santimantal  ADJ  NounCont @set:vow=fu ;
   santrifüj  ADJ  NounCont ;
   sapa  ADJ  NounCont ;
   sapak  ADJ  NounCont @soft ;
@@ -25646,6 +26040,7 @@ LEXICON Adjs @open=ADJ
   semiyotik  ADJ  NounCont @soft ;
   semiz  ADJ  NounCont ;
   sempatik  ADJ  NounCont @soft ;
+  semptomatik  ADJ  NounCont @soft ;
   sendikal  ADJ  NounCont ;
   senevî  ADJ  NounCont ;
   senfonik  ADJ  NounCont @soft ;
@@ -25653,7 +26048,7 @@ LEXICON Adjs @open=ADJ
   senkronik  ADJ  NounCont @soft ;
   sentaktik  ADJ  NounCont @soft ;
   sentetik  ADJ  NounCont @soft ;
-  sepet  ADJ  NounCont @soft ;
+  sepet  ADJ  NounCont ;
   septik  ADJ  NounCont @soft ;
   sepya  ADJ  NounCont ;
   seramik  ADJ  NounCont @soft ;
@@ -25667,7 +26062,7 @@ LEXICON Adjs @open=ADJ
   serinkanlı  ADJ  NounCont ;
   serkeş  ADJ  NounCont ;
   sermayedar  ADJ  NounCont ;
-  sermest  ADJ  NounCont @soft ;
+  sermest  ADJ  NounCont ;
   sersefil  ADJ  NounCont ;
   sersem  ADJ  NounCont ;
   serseri  ADJ  NounCont ;
@@ -25714,7 +26109,7 @@ LEXICON Adjs @open=ADJ
   sinonim  ADJ  NounCont ;
   sinsi  ADJ  NounCont ;
   sinüsoidal  ADJ  NounCont ;
-  sinüzoidal  ADJ  NounCont ;
+  sinüzoidal  ADJ  NounCont @set:vow=fu ;
   siper  ADJ  NounCont ;
   sipsivri  ADJ  NounCont ;
   sismik  ADJ  NounCont @soft ;
@@ -25732,6 +26127,7 @@ LEXICON Adjs @open=ADJ
   siyasal  ADJ  NounCont ;
   siyasî  ADJ  NounCont ;
   siyonist  ADJ  NounCont ;
+  skaler  ADJ  NounCont ;
   skorer  ADJ  NounCont ;
   snop  ADJ  NounCont ;
   sof  ADJ  NounCont ;
@@ -25753,7 +26149,7 @@ LEXICON Adjs @open=ADJ
   somaki  ADJ  NounCont ;
   somurtkan  ADJ  NounCont ;
   somurtuk  ADJ  NounCont @soft ;
-  somut  ADJ  NounCont @soft ;
+  somut  ADJ  NounCont ;
   son  ADJ  NounCont ;
   soncul  ADJ  NounCont ;
   sonlu  ADJ  NounCont ;
@@ -25763,7 +26159,7 @@ LEXICON Adjs @open=ADJ
   sorumlu  ADJ  NounCont ;
   sorumsuz  ADJ  NounCont ;
   sorutkan  ADJ  NounCont ;
-  sosyal  ADJ  NounCont ;
+  sosyal  ADJ  NounCont @set:vow=fu ;
   sosyalistik  ADJ  NounCont @soft ;
   sosyetik  ADJ  NounCont @soft ;
   sosyoekonomik  ADJ  NounCont @soft ;
@@ -25774,14 +26170,15 @@ LEXICON Adjs @open=ADJ
   soysal  ADJ  NounCont ;
   soysuz  ADJ  NounCont ;
   soyuntu  ADJ  NounCont ;
-  soyut  ADJ  NounCont @soft ;
+  soyut  ADJ  NounCont ;
   soğuk  ADJ  NounCont @soft ;
   soğukkanlı  ADJ  NounCont ;
   soğurgan  ADJ  NounCont ;
   soğutkan  ADJ  NounCont ;
+  spekülatif  ADJ  NounCont ;
   spesifik  ADJ  NounCont @soft ;
-  spesiyal  ADJ  NounCont ;
-  spiral  ADJ  NounCont ;
+  spesiyal  ADJ  NounCont @set:vow=fu ;
+  spiral  ADJ  NounCont @set:vow=fu ;
   spiritüel  ADJ  NounCont ;
   spontane  ADJ  NounCont ;
   spor  ADJ  NounCont ;
@@ -25809,7 +26206,7 @@ LEXICON Adjs @open=ADJ
   sulak  ADJ  NounCont @soft ;
   sulhperver  ADJ  NounCont ;
   sulhsever  ADJ  NounCont ;
-  sulp  ADJ  NounCont ;
+  sulp  ADJ  NounCont @soft @set:vow=fr ;
   sultanî  ADJ  NounCont ;
   sulu  ADJ  NounCont ;
   sulugöz  ADJ  NounCont ;
@@ -25851,6 +26248,7 @@ LEXICON Adjs @open=ADJ
   sümsük  ADJ  NounCont @soft ;
   sünepe  ADJ  NounCont ;
   süper  ADJ  NounCont ;
+  süperiletken  ADJ  NounCont ;
   süpersonik  ADJ  NounCont @soft ;
   süratlı  ADJ  NounCont ;
   süreduran  ADJ  NounCont ;
@@ -25935,7 +26333,7 @@ LEXICON Adjs @open=ADJ
   takılgan  ADJ  NounCont ;
   talepkâr  ADJ  NounCont ;
   tali  ADJ  NounCont ;
-  talik  ADJ  NounCont @soft ;
+  talik  ADJ  NounCont @soft @set:vow=fu ;
   talip  ADJ  NounCont @soft ;
   tam  ADJ  NounCont ;
   tamahkâr  ADJ  NounCont ;
@@ -25943,7 +26341,7 @@ LEXICON Adjs @open=ADJ
   tamburî  ADJ  NounCont ;
   tamtakır  ADJ  NounCont ;
   tanecil  ADJ  NounCont ;
-  tanjant  ADJ  NounCont @soft ;
+  tanjant  ADJ  NounCont ;
   tannan  ADJ  NounCont ;
   tanrıtanımaz  ADJ  NounCont ;
   tanıdık  ADJ  NounCont @soft ;
@@ -25964,6 +26362,7 @@ LEXICON Adjs @open=ADJ
   tatarı  ADJ  NounCont ;
   tatbikî  ADJ  NounCont ;
   tatlı  ADJ  NounCont ;
+  tatlış  ADJ  NounCont ;
   tatminkâr  ADJ  NounCont ;
   tatsız  ADJ  NounCont ;
   tava  ADJ  NounCont ;
@@ -26004,7 +26403,7 @@ LEXICON Adjs @open=ADJ
   tekir  ADJ  NounCont ;
   tekmil  ADJ  NounCont ;
   teknik  ADJ  NounCont @soft ;
-  teknokrat  ADJ  NounCont @soft ;
+  teknokrat  ADJ  NounCont ;
   teknolojik  ADJ  NounCont @soft ;
   tekparça  ADJ  NounCont ;
   tektanrıcı  ADJ  NounCont ;
@@ -26026,7 +26425,7 @@ LEXICON Adjs @open=ADJ
   temel  ADJ  NounCont ;
   temiz  ADJ  NounCont ;
   temsilî  ADJ  NounCont ;
-  tendürüst  ADJ  NounCont @soft ;
+  tendürüst  ADJ  NounCont ;
   teneke  ADJ  NounCont ;
   tenha  ADJ  NounCont ;
   tenkidî  ADJ  NounCont ;
@@ -26038,8 +26437,9 @@ LEXICON Adjs @open=ADJ
   tepkin  ADJ  NounCont ;
   tepsi  ADJ  NounCont ;
   terakkiperver  ADJ  NounCont ;
+  terapötik  ADJ  NounCont @soft ;
   terelelli  ADJ  NounCont ;
-  tergal  ADJ  NounCont ;
+  tergal  ADJ  NounCont @set:vow=fu ;
   terilen  ADJ  NounCont ;
   terkibî  ADJ  NounCont ;
   terliksi  ADJ  NounCont ;
@@ -26088,6 +26488,7 @@ LEXICON Adjs @open=ADJ
   tombul  ADJ  NounCont ;
   tonla  ADJ  NounCont ;
   tonlarca  ADJ  NounCont ;
+  tontiş  ADJ  NounCont ;
   tonton  ADJ  NounCont ;
   top  ADJ  NounCont ;
   topal  ADJ  NounCont ;
@@ -26108,7 +26509,7 @@ LEXICON Adjs @open=ADJ
   tortop  ADJ  NounCont @soft ;
   tortul  ADJ  NounCont ;
   tostoparlak  ADJ  NounCont @soft ;
-  total  ADJ  NounCont ;
+  total  ADJ  NounCont @set:vow=fu ;
   totaliter  ADJ  NounCont ;
   toy  ADJ  NounCont ;
   toz  ADJ  NounCont ;
@@ -26118,7 +26519,8 @@ LEXICON Adjs @open=ADJ
   trajik  ADJ  NounCont @soft ;
   trajikomik  ADJ  NounCont @soft ;
   transatlantik  ADJ  NounCont @soft ;
-  transit  ADJ  NounCont @soft ;
+  transgenik  ADJ  NounCont @soft ;
+  transit  ADJ  NounCont ;
   transparan  ADJ  NounCont ;
   transseksüel  ADJ  NounCont ;
   travmatik  ADJ  NounCont @soft ;
@@ -26135,7 +26537,7 @@ LEXICON Adjs @open=ADJ
   tuhaf  ADJ  NounCont ;
   tulum  ADJ  NounCont ;
   tumbadız  ADJ  NounCont ;
-  tunç  ADJ  NounCont ;
+  tunç  ADJ  NounCont @soft ;
   turbo  ADJ  NounCont ;
   turfa  ADJ  NounCont ;
   turfanda  ADJ  NounCont ;
@@ -26242,7 +26644,7 @@ LEXICON Adjs @open=ADJ
   uzlaşmaz  ADJ  NounCont ;
   uzman  ADJ  NounCont ;
   uzun  ADJ  NounCont ;
-  uç  ADJ  NounCont ;
+  uç  ADJ  NounCont @soft ;
   uçar  ADJ  NounCont ;
   uçarı  ADJ  NounCont ;
   uçkun  ADJ  NounCont ;
@@ -26252,7 +26654,7 @@ LEXICON Adjs @open=ADJ
   vacip  ADJ  NounCont @soft ;
   vahi  ADJ  NounCont ;
   vahim  ADJ  NounCont ;
-  vahit  ADJ  NounCont @soft ;
+  vahit  ADJ  NounCont @soft @drop ;
   vahşî  ADJ  NounCont ;
   vaki  ADJ  NounCont ;
   vakum  ADJ  NounCont ;
@@ -26262,7 +26664,7 @@ LEXICON Adjs @open=ADJ
   var  ADJ  NounCont ;
   vardakosta  ADJ  NounCont ;
   vareste  ADJ  NounCont ;
-  varit  ADJ  NounCont @soft ;
+  varit  ADJ  NounCont @soft @drop ;
   varoluşçu  ADJ  NounCont ;
   varsıl  ADJ  NounCont ;
   varyemez  ADJ  NounCont ;
@@ -26290,15 +26692,17 @@ LEXICON Adjs @open=ADJ
   virütik  ADJ  NounCont @soft ;
   vitrifiye  ADJ  NounCont ;
   vizon  ADJ  NounCont ;
+  vizyoner  ADJ  NounCont ;
   vişneçürüğü  ADJ  NounCont ;
-  vokal  ADJ  NounCont ;
+  vokal  ADJ  NounCont @set:vow=fu ;
+  volatil  ADJ  NounCont @set:vow=fu ;
   volkanik  ADJ  NounCont @soft ;
   vulgarize  ADJ  NounCont ;
   vurdumduymaz  ADJ  NounCont ;
   vurgun  ADJ  NounCont ;
   vuruk  ADJ  NounCont @soft ;
   vuruşkan  ADJ  NounCont ;
-  vâkıf  ADJ  NounCont ;
+  vâkıf  ADJ  NounCont @drop ;
   vâsi  ADJ  NounCont ;
   vıcık  ADJ  NounCont @soft ;
   yaban  ADJ  NounCont ;
@@ -26307,7 +26711,7 @@ LEXICON Adjs @open=ADJ
   yabanıl  ADJ  NounCont ;
   yahşi  ADJ  NounCont ;
   yaklaşık  ADJ  NounCont @soft ;
-  yakut  ADJ  NounCont @soft ;
+  yakut  ADJ  NounCont ;
   yakın  ADJ  NounCont ;
   yakınsak  ADJ  NounCont @soft ;
   yakışıklı  ADJ  NounCont ;
@@ -26403,7 +26807,7 @@ LEXICON Adjs @open=ADJ
   yediz  ADJ  NounCont ;
   yegâne  ADJ  NounCont ;
   yek  ADJ  NounCont ;
-  yeknesak  ADJ  NounCont @soft ;
+  yeknesak  ADJ  NounCont ;
   yekpare  ADJ  NounCont ;
   yeksan  ADJ  NounCont ;
   yekta  ADJ  NounCont ;
@@ -26517,7 +26921,7 @@ LEXICON Adjs @open=ADJ
   yığılı  ADJ  NounCont ;
   yığınla  ADJ  NounCont ;
   yığışık  ADJ  NounCont @soft ;
-  zabit  ADJ  NounCont @soft ;
+  zabit  ADJ  NounCont ;
   zade  ADJ  NounCont ;
   zahir  ADJ  NounCont ;
   zahirî  ADJ  NounCont ;
@@ -26540,7 +26944,7 @@ LEXICON Adjs @open=ADJ
   zecrî  ADJ  NounCont ;
   zeki  ADJ  NounCont ;
   zelil  ADJ  NounCont ;
-  zendost  ADJ  NounCont @soft ;
+  zendost  ADJ  NounCont ;
   zengin  ADJ  NounCont ;
   zerrin  ADJ  NounCont ;
   zevalî  ADJ  NounCont ;
@@ -26551,10 +26955,10 @@ LEXICON Adjs @open=ADJ
   zibidi  ADJ  NounCont ;
   zifirî  ADJ  NounCont ;
   zifos  ADJ  NounCont ;
-  zihayat  ADJ  NounCont @soft ;
+  zihayat  ADJ  NounCont ;
   zihnî  ADJ  NounCont ;
   zikzak  ADJ  NounCont @soft ;
-  zikıymet  ADJ  NounCont @soft ;
+  zikıymet  ADJ  NounCont ;
   zil  ADJ  NounCont ;
   zilzurna  ADJ  NounCont ;
   zinde  ADJ  NounCont ;
@@ -26785,7 +27189,7 @@ LEXICON Adjs @open=ADJ
   özdeş  ADJ  NounCont ;
   özel  ADJ  NounCont ;
   özengen  ADJ  NounCont ;
-  özerk  ADJ  NounCont @soft ;
+  özerk  ADJ  NounCont ;
   özge  ADJ  NounCont ;
   özgecil  ADJ  NounCont ;
   özgü  ADJ  NounCont ;
@@ -26806,7 +27210,7 @@ LEXICON Adjs @open=ADJ
   ünik  ADJ  NounCont @soft ;
   üniseks  ADJ  NounCont ;
   üniter  ADJ  NounCont ;
-  üniversal  ADJ  NounCont ;
+  üniversal  ADJ  NounCont @set:vow=fu ;
   üremik  ADJ  NounCont @soft ;
   üretken  ADJ  NounCont ;
   üreysel  ADJ  NounCont ;
@@ -26884,10 +27288,10 @@ LEXICON Adjs @open=ADJ
   şeci  ADJ  NounCont ;
   şedit  ADJ  NounCont @soft ;
   şeffaf  ADJ  NounCont ;
-  şefik  ADJ  NounCont @soft ;
+  şefik  ADJ  NounCont ;
   şehevî  ADJ  NounCont ;
   şehvanî  ADJ  NounCont ;
-  şehvetperest  ADJ  NounCont @soft ;
+  şehvetperest  ADJ  NounCont ;
   şeker  ADJ  NounCont ;
   şekerrenk  ADJ  NounCont @soft ;
   şekilperest  ADJ  NounCont @soft ;
@@ -26896,7 +27300,7 @@ LEXICON Adjs @open=ADJ
   şemsî  ADJ  NounCont ;
   şen  ADJ  NounCont ;
   şeni  ADJ  NounCont ;
-  şer  ADJ  NounCont ;
+  şer  ADJ  NounCont @dbl ;
   şerefyap  ADJ  NounCont @soft ;
   şerif  ADJ  NounCont ;
   şeriye  ADJ  NounCont ;
@@ -26931,7 +27335,6 @@ LEXICON Adjs @open=ADJ
   şoke  ADJ  NounCont ;
   şom  ADJ  NounCont ;
   şopar  ADJ  NounCont ;
-  şu  ADJ  NounCont ;
   şuh  ADJ  NounCont ;
   şuncacık  ADJ  NounCont @soft ;
   şık  ADJ  NounCont ;
@@ -27511,6 +27914,7 @@ LEXICON Verbs @open=V
   daral  V  VerbCont ;
   darbele  V  VerbCont ;
   darbet  V  VerbContA @soft ;
+  darla  V  VerbCont ;
   darıl  V  VerbCont ;
   davran  V  VerbCont ;
   daya  V  VerbCont ;
@@ -27756,6 +28160,7 @@ LEXICON Verbs @open=V
   eleştir  V  VerbCont ;
   elkoy  V  VerbCont ;
   elle  V  VerbCont ;
+  elleçle  V  VerbCont ;
   elver  V  VerbCont ;
   em  V  VerbContA ;
   emayla  V  VerbCont ;
@@ -28150,6 +28555,7 @@ LEXICON Verbs @open=V
   haşırda  V  VerbCont ;
   hecele  V  VerbCont ;
   hedefle  V  VerbCont ;
+  hekle  V  VerbCont ;
   helallaş  V  VerbCont ;
   helecanlan  V  VerbCont ;
   helmelen  V  VerbCont ;
@@ -28524,6 +28930,7 @@ LEXICON Verbs @open=V
   kolla  V  VerbCont ;
   kolonyala  V  VerbCont ;
   koltukla  V  VerbCont ;
+  kombinle  V  VerbCont ;
   kompostla  V  VerbCont ;
   kon  V  VerbContA ;
   konakla  V  VerbCont ;
@@ -28723,10 +29130,13 @@ LEXICON Verbs @open=V
   lifle  V  VerbCont ;
   limanla  V  VerbCont ;
   limonla  V  VerbCont ;
+  linkle  V  VerbCont ;
+  linçle  V  VerbCont ;
   lisanla  V  VerbCont ;
   lisansla  V  VerbCont ;
   listele  V  VerbCont ;
   lodosla  V  VerbCont ;
+  logla  V  VerbCont ;
   loğla  V  VerbCont ;
   lökle  V  VerbCont ;
   lüplet  V  VerbCont ;
@@ -28776,6 +29186,7 @@ LEXICON Verbs @open=V
   meraklan  V  VerbCont ;
   merdanele  V  VerbCont ;
   merhemle  V  VerbCont ;
+  merkezileş  V  VerbCont ;
   merkezle  V  VerbCont ;
   merkezlen  V  VerbCont ;
   mesajlaş  V  VerbCont ;
@@ -28990,6 +29401,7 @@ LEXICON Verbs @open=V
   peşpeşele  V  VerbCont ;
   peşrevlen  V  VerbCont ;
   pinekle  V  VerbCont ;
+  pinle  V  VerbCont ;
   pirelen  V  VerbCont ;
   pisle  V  VerbCont ;
   pislen  V  VerbCont ;
@@ -29009,6 +29421,7 @@ LEXICON Verbs @open=V
   porsu  V  VerbCont ;
   posalan  V  VerbCont ;
   postala  V  VerbCont ;
+  postla  V  VerbCont ;
   potlan  V  VerbCont ;
   poyrazla  V  VerbCont ;
   pozla  V  VerbCont ;
@@ -29066,6 +29479,7 @@ LEXICON Verbs @open=V
   rekzet  V  VerbContA @soft ;
   rendele  V  VerbCont ;
   renkle  V  VerbCont ;
+  resetle  V  VerbCont ;
   resimle  V  VerbCont ;
   resmet  V  VerbContA @soft ;
   restleş  V  VerbCont ;
@@ -29299,6 +29713,7 @@ LEXICON Verbs @open=V
   soğur  V  VerbCont ;
   soğut  V  VerbCont ;
   soğuş  V  VerbCont ;
+  spamla  V  VerbCont ;
   sporlan  V  VerbCont ;
   stokla  V  VerbCont ;
   sula  V  VerbCont ;
@@ -29511,6 +29926,7 @@ LEXICON Verbs @open=V
   tezgâhla  V  VerbCont ;
   tezle  V  VerbCont ;
   teşkilâtlan  V  VerbCont ;
+  ticarileş  V  VerbCont ;
   tiftikle  V  VerbCont ;
   tiftiklen  V  VerbCont ;
   tiksin  V  VerbCont ;
@@ -29556,6 +29972,7 @@ LEXICON Verbs @open=V
   tozlan  V  VerbCont ;
   tozu  V  VerbCont ;
   tozut  V  VerbCont ;
+  triplen  V  VerbCont ;
   trolle  V  VerbCont ;
   tunçla  V  VerbCont ;
   turala  V  VerbCont ;
@@ -29980,6 +30397,7 @@ LEXICON Verbs @open=V
   zikrol  V  VerbCont ;
   zimmetle  V  VerbCont ;
   zincirle  V  VerbCont ;
+  ziple  V  VerbCont ;
   zonkla  V  VerbCont ;
   zorla  V  VerbCont ;
   zulala  V  VerbCont ;
@@ -30616,7 +31034,6 @@ LEXICON Words
   bembeyaz  ADV  # ;
   bence  ADV  # ;
   bencileyin  ADV  # ;
-  benimki  PRON  # ;
   beraber  ADV  # ;
   beraber  POSTP  # ;
   beraberce  ADV  # ;
@@ -30702,7 +31119,6 @@ LEXICON Words
   bizatihi  ADV  # ;
   bizce  ADV  # ;
   bizcileyin  ADV  # ;
-  bizimki  PRON  # ;
   bizzat  ADV  # ;
   biçimli  ADV  # ;
   bodoslama  ADV  # ;
@@ -32199,6 +32615,7 @@ LEXICON Words
   şorolop  ADV  # ;
   şuracıkta  ADV  # ;
   şöyle  ADV  # ;
+  şöylemesine  ADV  # ;
   şöylesine  ADV  # ;
   şüphesiz  ADV  # ;
   şımarık  ADV  # ;
