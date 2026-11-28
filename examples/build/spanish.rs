@@ -16,6 +16,7 @@
 //! give `acción` the lemma `accionar`. A prefixed word is its own lemma
 //! (`imposibles` → `imposible`, not `posible`).
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::process::ExitCode;
 
@@ -34,21 +35,25 @@ const SLOTS: [&[&str]; 8] = [
     &["SBJV;PST;1;SG", "SBJV;PST;2;SG", "SBJV;PST;3;SG", "SBJV;PST;1;PL", "SBJV;PST;2;PL", "SBJV;PST;3;PL"],
 ];
 
+/// Each verb of `irregular.txt` with its forms and their features.
+type Table<'a> = BTreeMap<&'a str, Vec<(&'a str, &'static str)>>;
+
 /// `LEXICON Irregular` from `irregular.txt`, in the table's order (among
 /// equal readings the earlier entry wins: `fue` is ser before ir), and the
 /// verbs it covers.
-fn irregular(table: &str) -> Result<(String, BTreeSet<&str>), String> {
+fn irregular(table: &str) -> Result<(String, Table<'_>), String> {
     let mut lines: Vec<String> = Vec::new();
-    let mut verbs = BTreeSet::new();
+    let mut verbs = Table::new();
     for (n, line) in table.lines().enumerate().filter(|(_, l)| !l.trim().is_empty() && !l.starts_with('#')) {
         let groups: Vec<Vec<&str>> = line.split('|').map(|g| g.split_whitespace().collect()).collect();
         let lemma = *groups.first().and_then(|g| g.first()).ok_or(format!("irregular.txt line {}: empty", n + 1))?;
         if groups.len() != SLOTS.len() || groups.iter().zip(SLOTS).any(|(g, s)| g.len() != s.len()) {
             return Err(format!("irregular.txt line {}: expected 3 | 6 x 7 forms", n + 1));
         }
-        verbs.insert(lemma);
+        let entry = verbs.entry(lemma).or_default();
         for (forms, feats) in groups.iter().zip(SLOTS) {
             for (form, f) in forms.iter().zip(feats) {
+                entry.push((*form, *f));
                 let line = format!("  {form}:{lemma}  V;{f}  # ;\n");
                 if !lines.contains(&line) {
                     lines.push(line);
@@ -172,6 +177,22 @@ fn verb_features(lemma: &str, form: &str) -> Vec<String> {
     out
 }
 
+/// Features of a form of a compound of a table verb (`compongo` of
+/// componer: com + pongo), matched as spelled or with the accent a
+/// monosyllable takes once prefixed (`preví`: pre + vi).
+fn compound_features(lemma: &str, form: &str, irregular: &Table<'_>) -> Vec<String> {
+    let plain = |s: &str| s.chars().map(|c| match c { 'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', c => c }).collect::<String>();
+    let mut out = Vec::new();
+    for (verb, forms) in irregular {
+        let Some(prefix) = lemma.strip_suffix(verb).filter(|p| !p.is_empty()) else { continue };
+        let Some(rest) = form.strip_prefix(prefix) else { continue };
+        let exact: Vec<&str> = forms.iter().filter(|(f, _)| *f == rest).map(|(_, t)| *t).collect();
+        let matched = if exact.is_empty() { forms.iter().filter(|(f, _)| plain(f) == plain(rest)).map(|(_, t)| *t).collect() } else { exact };
+        out.extend(matched.into_iter().map(|t| format!("V;{t}")));
+    }
+    out
+}
+
 /// Gender and number of a noun or adjective form.
 fn nominal_features(pos: &str, lemma: &str, form: &str) -> String {
     let plural = form != lemma && form.ends_with('s');
@@ -185,7 +206,7 @@ fn nominal_features(pos: &str, lemma: &str, form: &str) -> String {
 
 /// UniMorph rows with word classes and features, from the dictionary's
 /// expanded rows (`lemma<TAB>form<TAB>STEM;SFX_x`).
-fn label(expanded: &str, closed: &BTreeSet<&str>, irregular: &BTreeSet<&str>, listed: &BTreeSet<String>) -> String {
+fn label(expanded: &str, closed: &BTreeSet<&str>, irregular: &Table<'_>, listed: &BTreeSet<String>) -> String {
     let rows: Vec<(&str, &str, Vec<&str>)> = expanded
         .lines()
         .filter_map(|line| {
@@ -205,7 +226,7 @@ fn label(expanded: &str, closed: &BTreeSet<&str>, irregular: &BTreeSet<&str>, li
         .collect();
     // the classes each lemma's forms use
     let mut flags: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
-    let mut forms: Vec<(&str, &str)> = Vec::new();
+    let mut forms: Vec<(&str, Cow<'_, str>)> = Vec::new();
     for (base, form, classes) in &rows {
         let (lemma, suffixes) = match classes.split_first() {
             Some((p, rest)) if p.starts_with("PFX_") => match prefixed.get(&(*base, *p)) {
@@ -217,19 +238,35 @@ fn label(expanded: &str, closed: &BTreeSet<&str>, irregular: &BTreeSet<&str>, li
         let class = suffixes.first().copied();
         // bare entries of irregular forms (es, ha, fue) are the hand table's
         let bare_irregular = class.is_none() && listed.contains(*form);
-        if class.is_some_and(|k| !inflectional(k)) || lemma.starts_with(char::is_uppercase) || closed.contains(form) || irregular.contains(base) || bare_irregular {
+        if class.is_some_and(|k| !inflectional(k)) || lemma.starts_with(char::is_uppercase) || closed.contains(form) || (irregular.contains_key(base) && lemma == *base) || bare_irregular {
             continue;
         }
         flags.entry(lemma).or_default().extend(class);
-        forms.push((lemma, form));
+        forms.push((lemma, Cow::Borrowed(*form)));
+    }
+    // A prefixed table verb (deshacer) takes every table form: Hunspell
+    // lists some base forms bare (hice), which no prefix reaches.
+    for ((base, _), lemma) in &prefixed {
+        let (Some(table), Some(prefix)) = (irregular.get(base), lemma.strip_suffix(base)) else { continue };
+        // only where Hunspell conjugates it too: superpoder is a noun
+        if !flags.get(lemma).is_some_and(|f| f.contains("SFX_X")) {
+            continue;
+        }
+        for (f, _) in table {
+            forms.push((lemma, Cow::Owned(format!("{prefix}{f}"))));
+        }
     }
     let mut rows = BTreeSet::new();
-    for (lemma, form) in forms {
+    for (lemma, form) in &forms {
+        let (lemma, form) = (*lemma, form.as_ref());
         let f = flags.get(lemma).cloned().unwrap_or_default();
         let has = |k: &str| f.contains(k);
         let verb = ["SFX_R", "SFX_E", "SFX_I", "SFX_X"].iter().any(|k| has(k)) && ["ar", "er", "ir"].iter().any(|e| lemma.ends_with(e));
         let feats = if verb {
-            verb_features(lemma, form)
+            // the table names what regular endings cannot, for Hunspell's irregular class
+            let regular = verb_features(lemma, form);
+            let compound = if regular == ["V"] && has("SFX_X") { compound_features(lemma, form, irregular) } else { Vec::new() };
+            if compound.is_empty() { regular } else { compound }
         } else if has("SFX_G") {
             vec![nominal_features("ADJ", lemma, form)]
         } else if lemma.ends_with("mente") && f.is_empty() {
@@ -296,10 +333,33 @@ mod tests {
     #[test]
     fn a_prefixed_word_is_its_own_lemma() {
         let expanded = morph_fst::hunspell::to_unimorph(AFF, "1\nposible/kS\n").unwrap_or_else(|e| panic!("{e}"));
-        let rows = label(&expanded, &BTreeSet::new(), &BTreeSet::new(), &BTreeSet::new());
+        let rows = label(&expanded, &BTreeSet::new(), &BTreeMap::new(), &BTreeSet::new());
         for row in ["posible\tposibles\tN;PL\n", "imposible\timposible\tN;SG\n", "imposible\timposibles\tN;PL\n"] {
             assert!(rows.contains(row), "missing {row:?} in\n{rows}");
         }
         assert!(!rows.lines().any(|r| r.starts_with("posible\timposible")), "prefixed form under the base lemma:\n{rows}");
+    }
+
+    #[test]
+    fn a_compound_of_an_irregular_verb_conjugates_like_it() {
+        let (_, verbs) = irregular(IRREGULAR).unwrap_or_else(|e| panic!("{e}"));
+        let expanded = "componer\tcomponer\tSTEM\ncomponer\tcompongo\tSTEM;SFX_X\ncomponer\tcompusieron\tSTEM;SFX_X\n\
+                        prever\tpreví\tSTEM;SFX_X\nhacer\tdeshacer\tSTEM;PFX_h\nhacer\tdeshice\tSTEM;PFX_h;SFX_X\nhacer\thago\tSTEM;SFX_X\n";
+        let rows = label(expanded, &BTreeSet::new(), &verbs, &BTreeSet::new());
+        for row in [
+            "componer\tcomponer\tV;NFIN\n",
+            "componer\tcompongo\tV;IND;PRS;1;SG\n",
+            "componer\tcompusieron\tV;IND;PST;PFV;3;PL\n",
+            "prever\tpreví\tV;IND;PST;PFV;1;SG\n",
+            "deshacer\tdeshice\tV;IND;PST;PFV;1;SG\n",
+        ] {
+            assert!(rows.contains(row), "missing {row:?} in\n{rows}");
+        }
+        assert!(!rows.contains("\thago\t"), "the hand table's verb was relabelled:\n{rows}");
+        // a regular verb spelled like a compound keeps its own features
+        let regular = label("prestar\tprestare\tSTEM;SFX_R\n", &BTreeSet::new(), &verbs, &BTreeSet::new());
+        assert_eq!(regular, "prestar\tprestare\tV\n");
+        // forms Hunspell lists bare under the base still reach the prefixed verb
+        assert!(rows.contains("deshacer\tdeshizo\tV;IND;PST;PFV;3;SG\n"), "missing deshizo in\n{rows}");
     }
 }
