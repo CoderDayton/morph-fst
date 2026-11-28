@@ -151,6 +151,7 @@ LEXICON Closed
   such         DET    # ;
   what         DET    # ;
   which        DET    # ;
+  whichever    DET    # ;
   whose        DET    # ;
   another      DET    # ;
   much         DET    # ;
@@ -161,8 +162,9 @@ LEXICON Closed
   those:that   PRON   # ;
   what         PRON   # ;
   which        PRON   # ;
+  whichever    PRON   # ;
   i            PRON   # ;
-  me:i         PRON   # ;
+  me:i         PRON+ACC # ;
   my           PRON   # ;
   mine:my      PRON   # ;
   myself       PRON   # ;
@@ -172,28 +174,29 @@ LEXICON Closed
   yourself     PRON   # ;
   yourselves   PRON   # ;
   he           PRON   # ;
-  him:he       PRON   # ;
+  him:he       PRON+ACC # ;
   his          PRON   # ;
   himself      PRON   # ;
   she          PRON   # ;
-  her:she      PRON   # ;
+  her:she      PRON+ACC # ;
   hers         PRON   # ;
   herself      PRON   # ;
   it           PRON   # ;
   its          PRON   # ;
   itself       PRON   # ;
   we           PRON   # ;
-  us:we        PRON   # ;
+  us:we        PRON+ACC # ;
   our          PRON   # ;
   ours         PRON   # ;
   ourselves    PRON   # ;
   they         PRON   # ;
-  them:they    PRON   # ;
+  them:they    PRON+ACC # ;
   their        PRON   # ;
   theirs       PRON   # ;
   themselves   PRON   # ;
   who          PRON   # ;
   whom         PRON   # ;
+  whomever     PRON   # ;
   one          PRON   # ;
   someone      PRON   # ;
   somebody     PRON   # ;
@@ -323,6 +326,7 @@ LEXICON Closed
   later        ADV    # ;
   where        ADV    # ;
   when         ADV    # ;
+  whenever     ADV    # ;
   why          ADV    # ;
   how          ADV    # ;
   yes          ADV    # ;
@@ -510,6 +514,7 @@ LEXICON Irregular
   beaux:beau               N+PL     # ;
   became:become            V+PAST   # ;
   become                   V+PTCP   # ;
+  beeves:beef              N+PL     # ;
   befallen:befall          V+PTCP   # ;
   befell:befall            V+PAST   # ;
   began:begin              V+PAST   # ;
@@ -626,6 +631,7 @@ LEXICON Irregular
   cervices:cervix          N+PL     # ;
   chairmen:chairman        N+PL     # ;
   chairwomen:chairwoman    N+PL     # ;
+  chamoix:chamois          N+PL     # ;
   chapeaux:chapeau         N+PL     # ;
   charwomen:charwoman      N+PL     # ;
   cherubim:cherub          N+PL     # ;
@@ -747,6 +753,7 @@ LEXICON Irregular
   driven:drive             V+PTCP   # ;
   drove:drive              V+PAST   # ;
   drunk:drink              V+PTCP   # ;
+  dryest:dry               ADJ+SUP  # ;
   drys:dry                 N+PL     # ;
   dug:dig                  V+PAST   # ;
   dug:dig                  V+PTCP   # ;
@@ -1073,6 +1080,9 @@ LEXICON Irregular
   mice:mouse               N+PL     # ;
   middlemen:middleman      N+PL     # ;
   midshipmen:midshipman    N+PL     # ;
+  midwived:midwife         V+PAST   # ;
+  midwived:midwife         V+PTCP   # ;
+  midwiving:midwife        V+PROG   # ;
   might:may                V+PAST   # ;
   might:may                V+PTCP   # ;
   militiamen:militiaman    N+PL     # ;
@@ -1775,6 +1785,7 @@ LEXICON Irregular
   yachtswomen:yachtswoman  N+PL     # ;
   yardmen:yardman          N+PL     # ;
   yeomen:yeoman            N+PL     # ;
+  yeshivot:yeshiva         N+PL     # ;
   zlotys:zloty             N+PL     # ;
 
 LEXICON Adverbs
@@ -11298,7 +11309,7 @@ LEXICON NounStems @open=N
   adapter              N      NounCont ;
   adaption             N      NounCont ;
   addend               N      NounCont ;
-  addendum             N      NounNoPl ;
+  addendum             N      NounCont ;
   adder                N      NounCont ;
   addict               N      NounCont ;
   addiction            N      NounCont ;
@@ -11939,7 +11950,6 @@ LEXICON NounStems @open=N
   appendectomy         N      NounCont ;
   appendicitis         N      NounCont ;
   appendix             N      NounCont ;
-  appendix             N      NounNoPl ;
   appetite             N      NounCont ;
   appetizer            N      NounCont ;
   applauder            N      NounCont ;
@@ -12772,7 +12782,6 @@ LEXICON NounStems @open=N
   beech                N      NounCont ;
   beechnut             N      NounCont ;
   beef                 N      NounCont ;
-  beef                 N      NounCont @ves ;
   beefburger           N      NounCont ;
   beefcake             N      NounCont ;
   beefsteak            N      NounCont ;
@@ -21751,7 +21760,7 @@ LEXICON NounStems @open=N
   insider              N      NounCont ;
   insides              N      NounCont ;
   insight              N      NounCont ;
-  insignia             N      NounNoPl ;
+  insignia             N      NounCont ;
   insignificance       N      NounCont ;
   insinuation          N      NounCont ;
   insinuator           N      NounCont ;
@@ -29105,7 +29114,7 @@ LEXICON NounStems @open=N
   schadenfreude        N      NounCont ;
   schedule             N      NounCont ;
   scheduler            N      NounCont ;
-  schema               N      NounNoPl ;
+  schema               N      NounCont ;
   schematic            N      NounCont ;
   scheme               N      NounCont ;
   schemer              N      NounCont ;
@@ -31026,7 +31035,7 @@ LEXICON NounStems @open=N
   strategy             N      NounCont ;
   stratification       N      NounCont ;
   stratosphere         N      NounCont ;
-  stratum              N      NounNoPl ;
+  stratum              N      NounCont ;
   stratus              N      NounNoPl ;
   straw                N      NounCont ;
   strawberry           N      NounCont ;
@@ -32347,7 +32356,7 @@ LEXICON NounStems @open=N
   topcoat              N      NounCont ;
   topdressing          N      NounCont ;
   topee                N      NounCont ;
-  topi                 N      NounNoPl ;
+  topi                 N      NounCont ;
   topiary              N      NounCont ;
   topic                N      NounCont ;
   topknot              N      NounCont ;
@@ -33948,7 +33957,7 @@ LEXICON NounStems @open=N
   wienie               N      NounCont ;
   wife                 N      NounCont @ves ;
   wig                  N      NounCont ;
-  wigeon               N      NounNoPl ;
+  wigeon               N      NounCont ;
   wiggle               N      NounCont ;
   wiggler              N      NounCont ;
   wight                N      NounCont ;

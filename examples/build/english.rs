@@ -160,15 +160,21 @@ fn pick_form(slot: &str) -> Option<String> {
 }
 
 /// Every American spelling of one form slot that [`pick_form`] would accept,
-/// and its unmarked-region variants (`?: gotten`, `.: proven`).
-fn pick_forms(slot: &str) -> Vec<String> {
+/// and its unmarked-region variants (`?: gotten`, `.: proven`). Spelling
+/// variants (`=`, `v`, `V`: `schemata | V: schemas`) are kept unless spelled
+/// like a lemma (`drier | V: dryer`). `~:` marks a separate word
+/// (`persons | ~: people`), not a spelling, and is left out.
+fn pick_forms(slot: &str, lemmas: &BTreeSet<&str>) -> Vec<String> {
     let alts: Vec<&str> = match slot.strip_prefix('(').and_then(|s| s.strip_suffix(')')) {
         Some(inner) => inner.split(" | ").collect(),
         None => vec![slot],
     };
     alts.into_iter()
         .filter_map(|a| match a.rsplit_once(": ") {
-            Some((info, w)) => (american(info) || matches!(info.trim(), "?" | ".")).then_some(w),
+            Some((info, w)) => match info.trim() {
+                "=" | "v" | "V" => (!lemmas.contains(w.trim())).then_some(w),
+                i => (american(i) || matches!(i, "?" | ".")).then_some(w),
+            },
             None => Some(a),
         })
         .filter_map(|word| {
@@ -192,6 +198,7 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
     let mut index: BTreeMap<(String, Pos, String), usize> = BTreeMap::new();
     let mut last: Option<usize> = None;
     let mut skip_lemmas: BTreeSet<String> = BTreeSet::new();
+    let lemmas: BTreeSet<&str> = esdb.lines().filter_map(parse_line).map(|l| l.lemma).filter(|l| *l != "-").collect();
     for raw in esdb.lines() {
         if raw.trim().is_empty() {
             last = None;
@@ -221,7 +228,7 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
             .into_iter()
             .map(|s| {
                 let first = pick_form(s);
-                let all = if first.is_some() { pick_forms(s) } else { Vec::new() };
+                let all = if first.is_some() { pick_forms(s, &lemmas) } else { Vec::new() };
                 (first, all)
             })
             .collect();
@@ -534,8 +541,8 @@ fn closed_words(grammar: &str, tags: &[&str]) -> BTreeSet<String> {
         .filter_map(|l| {
             let mut t = l.split_whitespace();
             let surface = t.next()?.split(':').next()?;
-            let tag = t.next()?;
-            (tags.is_empty() || tags.contains(&tag)).then(|| surface.to_string())
+            let class = t.next()?.split('+').next()?;
+            (tags.is_empty() || tags.contains(&class)).then(|| surface.to_string())
         })
         .collect()
 }
@@ -702,6 +709,15 @@ mod tests {
 35 [12dicts]: need <v>: needed, needing, needs
 
 40 [3esl]: needs <av>
+
+60 [brif]: him <n>
+
+35 [12dicts]: dry <aj>: (drier | V: dryer), (driest | V: dryest)
+
+35 [12dicts]: dryer <n>
+
+50 [ukfreq]: schema <n>
+60 [brif]: - <n>: (schemata | V: schemas)
 ";
 
     fn spec() -> String {
@@ -782,6 +798,34 @@ mod tests {
         assert!(!has(&s, "needs ADV # ;"), "needs listed as an adverb");
         let lx = morph_fst::Lexer::compile(&s).unwrap_or_else(|e| panic!("{e}"));
         assert_eq!(lx.analyze("needs").tokens(), ["need<V>", "s<3SG>"]);
+    }
+
+    #[test]
+    fn acceptable_variant_forms_are_kept() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("schemata").tokens(), ["schema<N+PL>"]);
+        assert_eq!(lx.analyze("schemas").tokens(), ["schema<N>", "s<PL>"]);
+        assert_eq!(lx.analyze("dryest").tokens(), ["dry<ADJ+SUP>"]);
+        // a variant spelled like another word does not shadow it
+        assert_eq!(lx.analyze("dryer").tokens(), ["dryer<N>"]);
+    }
+
+    #[test]
+    fn ever_words_are_closed_class() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("whenever").tokens(), ["whenever<ADV>"]);
+        assert_eq!(lx.analyze("whichever").tokens(), ["whichever<DET>"]);
+        assert_eq!(lx.analyze("whomever").tokens(), ["whomever<PRON>"]);
+    }
+
+    #[test]
+    fn object_pronouns_are_tagged_accusative() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("they").tokens(), ["they<PRON>"]);
+        assert!(lx.analyze("him").alternatives().is_empty(), "him also read as an open-class word");
+        for (form, lemma) in [("me", "i"), ("him", "he"), ("her", "she"), ("us", "we"), ("them", "they")] {
+            assert_eq!(lx.analyze(form).tokens(), [format!("{lemma}<PRON+ACC>")], "{form}");
+        }
     }
 
     #[test]

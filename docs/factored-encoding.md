@@ -281,7 +281,7 @@ after it. Every tokenizer decodes the held-out text back exactly.
 
 | Tokenizer | Vocabulary | Tokens per byte | Encode speed |
 |---|---:|---:|---:|
-| **Factored encoder** | 4,555 lemmas, 8,256 pieces | **0.222** | 36.0 MB/s |
+| **Factored encoder** | 4,557 lemmas, 8,256 pieces | **0.222** | 36.0 MB/s |
 | tiktoken o200k_base | 200k | 0.243 | 37.6 MB/s |
 | tiktoken cl100k_base | 100k | 0.244 | 24.7 MB/s |
 | Byte-level BPE, same 10 MB | 38.8k | 0.253 | |
@@ -295,10 +295,10 @@ after it. Every tokenizer decodes the held-out text back exactly.
 - Speeds are single-threaded, from one run each; tiktoken is 0.14.0 with
   `encode_ordinary`. The same-text BPE speeds are left out: encoding 30 MB as
   one string is not representative of that library.
-- The encoder's tokens are 56.8% words, 18.6% punctuation runs, 21.3%
+- The encoder's tokens are 56.8% words, 18.6% punctuation runs, 21.2%
   fallback pieces, 2.5% digit groups and 0.7% clitics. Most of the remaining
-  fallback is code: identifiers, paths, URLs and hex ids (16.6% of tokens).
-  Words the grammar only guesses (`Claude`, `API`) are 1.9%, and words it
+  fallback is code: identifiers, paths, URLs and hex ids (16.2% of tokens).
+  Words the grammar only guesses (`Claude`, `API`) are 1.8%, and words it
   knows but the 10 MB never showed are 1.3%.
 - Entering frequent unknown words as whole lemmas would cut fallback to
   16.5%, but it lengthens sequences to 0.226 tokens per byte: it breaks up
@@ -349,7 +349,7 @@ Each step has a gate. Failing a gate stops the project or changes the design.
 
    **Done** ([Measured so far](#measured-so-far)). Slots per byte is 0.222,
    below every BPE measured (0.243 for o200k, 0.254 for a same-text BPE-32k).
-   Fallback pieces are 21.3% of tokens, most of them code. Cross-lemma
+   Fallback pieces are 21.2% of tokens, most of them code. Cross-lemma
    ambiguous spellings are 3.7% of word tokens.
 
 2. **Generation mode in morph-fst.** Build-time listing of the surface forms
