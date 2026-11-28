@@ -74,6 +74,9 @@ struct Word {
     forms: BTreeMap<Slot, String>,
     /// Other accepted spellings of a slot: `(rabbit | rabbits*)`, `(proved | proven)`.
     alts: BTreeMap<Slot, Vec<String>>,
+    /// ESDB marks the lemma uncommon in this class (`-metric <n>`): only its
+    /// forms are listed, never the bare word.
+    uncommon: bool,
 }
 
 /// One line of `scowl-pre.txt`: `SIZE ...: [VARIANTS: ]LEMMA <POS[/CLASS]> [{SENSE}] [(USAGE)][: FORMS]`.
@@ -212,13 +215,20 @@ fn parse(esdb: &str, max: u32) -> Vec<Word> {
             last.filter(|_| usable)
         } else {
             last = None;
-            let ok = usable && l.lemma.len() > 1 && l.lemma.bytes().all(|b| b.is_ascii_lowercase());
+            let (lemma, uncommon) = match l.lemma.strip_prefix('-') {
+                Some(rest) => (rest, true),
+                None => (l.lemma, false),
+            };
+            let ok = usable && lemma.len() > 1 && lemma.bytes().all(|b| b.is_ascii_lowercase());
             let Some(pos) = pos.filter(|_| ok) else { continue };
-            let key = (l.lemma.to_string(), pos, l.sense.to_string());
+            let key = (lemma.to_string(), pos, l.sense.to_string());
             let id = *index.entry(key).or_insert_with(|| {
-                words.push(Word { lemma: l.lemma.to_string(), pos, forms: BTreeMap::new(), alts: BTreeMap::new() });
+                words.push(Word { lemma: lemma.to_string(), pos, forms: BTreeMap::new(), alts: BTreeMap::new(), uncommon });
                 words.len() - 1
             });
+            if let Some(w) = words.get_mut(id) {
+                w.uncommon &= uncommon;
+            }
             last = Some(id);
             Some(id)
         };
@@ -576,7 +586,7 @@ const ARCHAIC_ADVERBS: [&str; 1] = ["needs"];
 fn build(grammar: &str, esdb: &str, max_size: u32) -> morph_fst::Result<String> {
     let function = closed_words(grammar, &["DET", "PRON"]);
     let closed = closed_words(grammar, &[]);
-    let mut words = parse(esdb, max_size);
+    let (uncommon, mut words): (Vec<Word>, Vec<Word>) = parse(esdb, max_size).into_iter().partition(|w| w.uncommon);
     words.retain(|w| {
         w.lemma != "be"
             && !function.contains(&w.lemma)
@@ -611,6 +621,15 @@ fn build(grammar: &str, esdb: &str, max_size: u32) -> morph_fst::Result<String> 
         .collect();
     for key in &derived {
         lex.stems.remove(key);
+    }
+    // An uncommon lemma's forms are listed whole when nothing else reads them.
+    let lx = morph_fst::Lexer::compile(&lex.render(grammar)?)?;
+    for w in &uncommon {
+        for (slot, form) in &w.forms {
+            if *form != w.lemma && !closed.contains(form) && analyses(&lx, form).is_empty() {
+                lex.list(form, w, *slot);
+            }
+        }
     }
     let count = |p: Pos| lex.stems.keys().filter(|(q, _)| *q == p).count();
     eprintln!(
@@ -716,6 +735,14 @@ mod tests {
 
 35 [12dicts]: dryer <n>
 
+35 [ukfreq]: -metric <n>
+50 [ukfreq]: - <n>: metrics
+
+35 [12dicts]: drove <n>
+
+35 [ukfreq]: -drove <v>
+80 [enable]: - <v>: -, droving, droves
+
 50 [ukfreq]: schema <n>
 60 [brif]: - <n>: (schemata | V: schemas)
 ";
@@ -808,6 +835,15 @@ mod tests {
         assert_eq!(lx.analyze("dryest").tokens(), ["dry<ADJ+SUP>"]);
         // a variant spelled like another word does not shadow it
         assert_eq!(lx.analyze("dryer").tokens(), ["dryer<N>"]);
+    }
+
+    #[test]
+    fn an_uncommon_lemma_lends_only_its_unclaimed_forms() {
+        let lx = morph_fst::Lexer::compile(&spec()).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("metrics").tokens(), ["metric<N+PL>"]);
+        assert!(lx.analyze("metric").kind() != morph_fst::Kind::Known, "bare uncommon lemma listed");
+        assert_eq!(lx.analyze("droves").tokens(), ["drove<N>", "s<PL>"]);
+        assert!(lx.analyze("droves").alternatives().is_empty(), "uncommon verb form shadows the noun");
     }
 
     #[test]
