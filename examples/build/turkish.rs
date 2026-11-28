@@ -3,7 +3,8 @@
 //! (<https://github.com/ahmetaa/zemberek-nlp>, Apache-2.0).
 //!
 //! ```sh
-//! git clone --depth 1 https://github.com/ahmetaa/zemberek-nlp
+//! git clone https://github.com/ahmetaa/zemberek-nlp
+//! git -C zemberek-nlp checkout 4be91c6064c4eaafffad44b39c91d5bf355afb5b
 //! cargo run --release --example build_turkish -- zemberek-nlp/morphology/src/main/resources/tr > data/turkish.morph
 //! ```
 //!
