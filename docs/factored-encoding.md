@@ -15,9 +15,10 @@ position carries separate factors: lemma, inflection, spelling variant, case
 and the space before it. Words the grammar does not know fall back to subword
 pieces.
 
-morph-fst compiles the vocabulary ahead of time. It generates every inflected
-form of a fixed lemma list into a two-way table, so encoding and decoding are
-table lookups at runtime.
+The vocabulary is compiled ahead of time into a two-way table, so encoding and
+decoding are table lookups at runtime. Today the table holds the inflected
+forms found in a corpus, each analyzed by morph-fst. Generating every form of
+a lemma from the grammar is planned (see [Plan](#plan)).
 
 The project goal is one claim:
 
@@ -47,24 +48,38 @@ Each slot is a tuple of factors:
 
 | Factor | Holds | "Refurbished" | Size |
 |---|---|---|---|
-| Space | none, space, newline, other before the word | space | ~4 |
+| Space | whitespace before the token: none, space, newline, blank line, tab | space | 5 |
 | Case | lower, Title, UPPER | Title | 3 |
-| Kind | word, number digit, punctuation, fallback piece | word | 4 |
-| Lemma | base word | refurbish | ~50k |
-| Inflection | tense, number, degree, person | past | ~30 |
-| Variant | which spelling when there are several (dreamed/dreamt, color/colour) | 0 | ~4 |
-| Fallback | subword piece, with an end marker | — | ~8k |
+| Kind | word, clitic, digit group, space run, fallback piece | word | 5 |
+| Lemma | base word | refurbish | `max_lemmas` (~50k) |
+| Inflection | a combination of PL, 3SG, PAST, PTCP, PROG, CMP, SUP, POSS | PAST | as found in the corpus |
+| Variant | which spelling when there are several (dreamed/dreamt, color/colour), most frequent first | 0 | up to 8 |
+| Fallback | byte-level subword piece | — | 256 + merges (~8k) |
+
+Lemma, inflection and variant belong to word tokens. The other kinds carry
+their own value: a clitic's index, a digit group's value and length, a space
+run's length, or a piece ID.
 
 The model's input for a slot is the sum of its factor embeddings.
 
 Lexical rules that go beyond morphemes:
 
-- Numbers are written one digit per slot.
-- Contractions split into their words: "don't" becomes do + n't.
-- camelCase and snake_case identifiers split into words with a join flag.
-- Punctuation gets its own slot.
-- Mixed case ("iPhone") and anything else the factors can't express go to
-  fallback.
+- Numbers split into groups of up to three digits, aligned from the right, so
+  each group lines up with a thousands boundary: "12345" becomes 12 + 345.
+  Leading zeros are kept ("007" is one group of length 3).
+- Contractions split into their words: "don't" becomes do + n't, "it's"
+  becomes it + 's.
+- camelCase splits into words with no space between them: "fooBar" becomes
+  foo + Bar, "HTTPServer" becomes HTTP + Server, "iPhone" becomes i + Phone.
+- Punctuation, unknown words and anything still in mixed case go to fallback.
+  A fallback run continues through punctuation and unknown words attached with
+  no space, and through a known word only right after a code joiner
+  (`/ \ . _ : @ # $ % = ~`). So "::" is one run, and paths and snake_case
+  identifiers ("serde_json::to_string") are piece runs, while prose such as
+  "(the" and "well-known" keeps its table words.
+- Digits stuck to letters ("sha256", "0x1F", "v2") are fallback too.
+- Whitespace that is not one of the five space values becomes a run of spaces
+  or fallback pieces.
 
 Version 1 covers inflection only, because tense and plural keep the word's
 meaning. Derived words such as "refurbishment" stay whole lemmas. Splitting
@@ -74,11 +89,16 @@ them (re-, -ment) is tested separately, since derivation often changes meaning
 **Why one slot per word matters.** Suffixes, case and the leading space ride
 inside the slot instead of taking extra positions. GPT-2's BPE averages about
 1.3 tokens per English word, so this encoding can match or beat BPE on
-sequence length. Only fallback words cost several positions. Splitting words
+sequence length. Measured on a held-out 30 MB of English session text (prose,
+code and logs), it uses 0.276 tokens per byte, against 0.309 for OpenAI's
+o200k BPE and 0.319–0.343 for BPEs trained on the same text. Only fallback words cost several positions. Splitting words
 into morpheme tokens instead would make sequences longer than BPE's, which is
 why this design factors words rather than splitting them.
 
 ## Output side
+
+Not built yet. This section designs the model side; the encoder above already
+produces its inputs and targets.
 
 ### Factor order
 
@@ -93,7 +113,8 @@ This is the chain rule, so it can express any joint distribution over slots.
 - Space and case come first because they depend on context, not on the word.
   After a period a capital is likely before the word is chosen, as with BPE's
   " The".
-- Kind routes the rest: a word, a digit, punctuation or a fallback piece.
+- Kind routes the rest: a word, a clitic, a digit group, a space run or a
+  fallback piece.
 - Lemma is the one large choice. Its ~50k-way head costs the same as BPE's
   50k vocabulary, and its weights can be tied to the lemma input embedding.
 - Inflection and variant are small heads conditioned on the lemma.
@@ -115,39 +136,58 @@ probability on, or writes, a word that does not exist.
 
 ### The compiled table
 
-Ahead of time, morph-fst generates every inflected form of the lemma list.
-That includes forms never seen in any corpus. The result is a few hundred
-thousand surface words, each paired with exactly one factor tuple.
+`Encoder::build` makes the table from a word list, and `Encoder::from_text`
+from running text:
+
+1. Count each all-letter word, lowercased.
+2. Analyze it with the lexer. Only words the grammar knows enter the table;
+   guessed and unknown words go to fallback.
+3. Split the analysis into a lemma (its stems) and an inflection (its
+   inflection tags).
+4. Keep the `max_lemmas` lemmas with the most occurrences.
+5. Number the spellings of each (lemma, inflection) pair by frequency, up to
+   8 variants.
+
+Each surface word is paired with exactly one factor tuple.
 
 - **Decode:** look up the surface for (lemma, inflection, variant), then apply
   case and space.
-- **Encode:** hash the surface word. If it is in the table, emit its tuple;
-  otherwise emit fallback pieces.
+- **Encode:** lowercase the word and hash it. If it is in the table and its
+  case is lower, Title or UPPER, emit its tuple; otherwise emit fallback
+  pieces.
 - **Lossless by construction.** The table is one-to-one, and anything outside
-  it is spelled by fallback, so decode(encode(x)) = x for every input.
-- **Generalization.** The model can write inflected forms it never saw in
-  training, because the grammar put them in the table.
-- **Speed.** Runtime is hash and array lookups, so speed in the same class as
-  tiktoken is realistic. This still has to be measured.
+  it is spelled by fallback, so decode(encode(x)) = x for every input. It
+  round-trips all 40 MB of the session corpus exactly. `decode` returns
+  `None` for a token that names no table entry, digit group or piece.
+- **Generalization (planned).** Once the table is generated from the grammar,
+  the model can write inflected forms it never saw in training. The
+  corpus-built table holds only forms the corpus contains.
+- **Speed.** Runtime is hash and array lookups, plus a per-call memo of
+  fallback runs. On the session corpus, encoding runs at about 31 MB/s, and
+  building the table and pieces from 10 MB takes about 0.6 s. A side-by-side
+  run against tiktoken on the same text is still to do.
 
-morph-fst's role is to **compile the vocabulary from a grammar**. It is not a
-runtime dependency of the model. This needs one new capability in morph-fst: a
-build-time generation mode that lists every surface form for a lemma and its
-tags. That is a public API change and needs approval before it is built.
+morph-fst's role is to **compile the vocabulary**. It is not a runtime
+dependency of the model. Generating the table from the grammar instead of a
+corpus needs one new capability in morph-fst: a build-time generation mode
+that lists every surface form for a lemma and its tags. That is a public API change and needs approval before it is built.
 
 ### Fallback
 
-Unknown words (names, typos, code) are spelled as subword pieces, one position
-each, closed by an end marker. The piece vocabulary is trained only on text
-the table does not cover.
+Unknown words (names, typos, code) are spelled as byte-level subword pieces,
+one position each. The vocabulary always holds all 256 bytes, so any input
+encodes. Merges are learned BPE-style only on the text the table does not
+cover, and no piece is longer than 24 bytes. A run's first piece carries the
+space before it, and a run never crosses a space. There is no end marker: the
+next token ends the run.
 
 There is one leak: the model could spell a table word such as "walked" out of
 pieces, which puts probability on a second encoding of the same string. There
 are two ways to handle it:
 
 - **Exact:** while pieces are being emitted, track them through an automaton
-  of the table's surface words, and mask the end marker whenever the pieces
-  would complete a table word.
+  of the table's surface words, and forbid ending the run whenever the pieces
+  would spell a table word.
 - **Cheap:** allow the leak and measure how much probability it wastes.
 
 Start with the cheap option.
@@ -155,7 +195,7 @@ Start with the cheap option.
 ### Ambiguous spellings
 
 "leaves" is leaf + plural or leave + 3rd person singular. The table keeps one
-canonical tuple per spelling, so the other reading is masked out on output.
+canonical tuple per spelling, the lexer's top-ranked reading, so the other reading is masked out on output.
 The model must then learn to write that reading under the canonical tuple.
 Accuracy is unaffected, but some meaning is lost. Scoring every reading
 instead would grow exponentially with the number of ambiguous words in a
@@ -242,16 +282,26 @@ Each step has a gate. Failing a gate stops the project or changes the design.
    **Gate:** slots per byte is at or below BPE's, and table coverage is high
    enough that fallback does not dominate.
 
+   **Partly done.** Slots per byte: 0.276, against 0.309 for o200k, on a
+   held-out 30 MB of session text. Table coverage and the ambiguity rate are
+   still to be measured.
+
 2. **Generation mode in morph-fst.** Build-time listing of the surface forms
    for each lemma and tag set (needs API approval). Then compile the table for
    the top 50k lemmas.
 
    **Gate:** decode(encode(x)) = x on every line of the corpus.
 
+   **Not built.** The encoder builds its table from the corpus instead. That
+   table already passes the round-trip gate on all 40 MB.
+
 3. **Encoder and decoder speed.** Implement the hash and array lookups, plus
    the fallback piece trainer.
 
    **Gate:** throughput within 3× of tiktoken on the same text.
+
+   **Built** (`src/encoder/`), encoding at about 31 MB/s. The tiktoken
+   comparison is still to run.
 
 4. **Small model comparison.** Train a GPT of about 20M parameters on about
    500 MB of English text: BPE-32k against the factored encoding, 3 seeds
@@ -270,7 +320,7 @@ availability on this machine has not been checked.
 **Risks, most serious first:**
 
 - **Coverage.** Code, names and web noise may fall back so often that the
-  advantage disappears. Step 1 measures this before anything else is built.
+  advantage disappears. Step 1 measures this.
 - **English is morphologically poor.** The overall gain may be small even if
   the idea is right. The unseen-inflection slice and the editability test are
   the backup evidence.
