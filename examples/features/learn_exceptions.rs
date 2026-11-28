@@ -10,11 +10,11 @@
 //! cargo run --example learn_exceptions
 use morph_fst::{Lexer, Mode};
 
-const TURKISH: &str = include_str!("../tests/fixtures/turkish.morph");
+const TURKISH: &str = include_str!("../../tests/fixtures/turkish.morph");
 
 fn main() -> morph_fst::Result<()> {
     let spec = TURKISH.replace(" @set:vow=fu", "") + "\nINDUCE vow IN Nouns Adjs\n";
-    let corpus = include_str!("../data/turkish_corpus.txt");
+    let corpus = include_str!("../../data/turkish_corpus.txt");
     let (lexer, learned) = Lexer::compile_with_corpus(&spec, corpus)?;
     println!("corpus: {} tokens, {} types", learned.tokens, learned.types);
     for d in learned.exceptions() {

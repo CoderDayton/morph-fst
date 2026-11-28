@@ -3,7 +3,7 @@
 ! ---------------------------------------------------------------------
 !  Affixes, spelling rules and function words. The open-class lexicon
 !  (nouns, verbs, adjectives, adverbs) and every irregular form are
-!  generated from ESDB by examples/build_english.rs at the GENERATED
+!  generated from ESDB by examples/build/english.rs at the GENERATED
 !  marker below; each word gets the class that reproduces its ESDB
 !  inflections. Regenerate data/english.morph after editing this file.
 !

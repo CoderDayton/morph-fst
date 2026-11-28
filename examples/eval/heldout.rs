@@ -10,7 +10,7 @@
 //! those lines; `--baseline FILE` prints each change against a saved run
 //! and exits with an error when any score drops. The tables are CC BY-SA:
 //! fetch them (`https://raw.githubusercontent.com/unimorph/<code>/master/<code>`),
-//! never commit them. `examples/heldout.baseline` holds the current scores.
+//! never commit them. `examples/eval/heldout.baseline` holds the current scores.
 
 use morph_fst::generate::from_unimorph;
 use morph_fst::normalize::{compose_hangul, normalize};

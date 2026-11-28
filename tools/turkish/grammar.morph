@@ -3,7 +3,7 @@
 ! ---------------------------------------------------------------------
 !  Suffixes, harmony, spelling rules and a few function words. The
 !  lexicon (nouns, adjectives, verbs and the other word classes) is
-!  generated from Zemberek-NLP (Apache-2.0) by examples/build_turkish.rs
+!  generated from Zemberek-NLP (Apache-2.0) by examples/build/turkish.rs
 !  at the GENERATED marker below. Regenerate data/turkish.morph after
 !  editing this file.
 !

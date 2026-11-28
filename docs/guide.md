@@ -38,12 +38,14 @@ let lx = Lexer::load("turkish.mcfu")?;
 
 A `Word` has `text()`, `span()`, `kind()`, `lemma()` (the whole word's dictionary form: `runners` → `runner`, `really` stays `really`), `parts()`, `alternatives()` (other readings, best first), `tokens()` and `Display`. A `Part` has `text()`, `lemma()`, `tag()` and `is_known()`.
 
-Runnable examples:
+Runnable examples, one per feature (all of them are listed in [examples/README.md](../examples/README.md)):
 
 ```sh
-cargo run --example quickstart
-cargo run --example search
-cargo run --example learn_exceptions
+cargo run --release --example quickstart
+cargo run --release --example words          # every Kind, parts, readings, detail
+cargo run --release --example split          # words, morphemes, lemmas, pieces
+cargo run --release --example search
+cargo run --release --example new_language   # tables, word list or spec
 ```
 
 ## Search
@@ -171,7 +173,7 @@ l'homme          FST  le<DET>+homme<N>                         [l'|homme]
 | `korean` | Hangul→jamo; 이/가, 을/를, 은/는, (으)로; 아/어 harmony and contraction; ㅡ ㅂ ㄷ 르 하 irregulars | 학생이, 서울로, 먹어요, 갔어요, 해요, 추워요, 몰라요, 들으면 |
 | `igbo` (simplified, tones stripped) | ATR harmony in **both** directions | iri / ịga, inye / ịṅụ, eri / aga, riri / gara / hụrụ, erighị / agaghị |
 
-English, Turkish, Spanish, French and Korean carry full lexicons, generated from a hand-written grammar plus third-party data (`examples/build_<language>.rs`; sources and licenses in the README). Igbo is a compact demo lexicon. Small demo grammars for the other four, in `tests/fixtures/`, are what the tests enumerate exhaustively. How the English one is built is in [How it works](how-it-works.md#the-bundled-english).
+English, Turkish, Spanish, French and Korean carry full lexicons, generated from a hand-written grammar plus third-party data (`examples/build/<language>.rs`; sources and licenses in the README). Igbo is a compact demo lexicon. Small demo grammars for the other four, in `tests/fixtures/`, are what the tests enumerate exhaustively. How the English one is built is in [How it works](how-it-works.md#the-bundled-english).
 
 **Normalization** is per language and applied by `analyze` and `analyze_text`:
 - Latin combining marks are composed.

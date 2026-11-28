@@ -14,8 +14,7 @@ include = [
     "/src/**/*.rs",
     "/data/*.morph",
     "/data/*.txt",
-    "/examples/quickstart.rs",
-    "/examples/learn_exceptions.rs",
+    "/examples/features/*.rs",
     "/tests/**/*.rs",
     "/tests/fixtures/*.morph",
     "/README.md",
@@ -26,46 +25,80 @@ include = [
 [[bin]]
 name = "morph-fst"
 
+# Examples live in three folders; see examples/README.md.
 [[example]]
 name = "quickstart"
+path = "examples/features/quickstart.rs"
+
+[[example]]
+name = "words"
+path = "examples/features/words.rs"
+
+[[example]]
+name = "modes"
+path = "examples/features/modes.rs"
+
+[[example]]
+name = "split"
+path = "examples/features/split.rs"
+
+[[example]]
+name = "tokenize"
+path = "examples/features/tokenize.rs"
 
 [[example]]
 name = "search"
+path = "examples/features/search.rs"
+
+[[example]]
+name = "new_language"
+path = "examples/features/new_language.rs"
 
 [[example]]
 name = "learn_exceptions"
+path = "examples/features/learn_exceptions.rs"
+
+[[example]]
+name = "languages"
+path = "examples/features/languages.rs"
+
+[[example]]
+name = "encoder"
+path = "examples/features/encoder.rs"
 
 [[example]]
 name = "heldout"
+path = "examples/eval/heldout.rs"
 
-# Part of speech and lemma on a UD treebank; learns PREFER rules.
 [[example]]
 name = "treebank"
+path = "examples/eval/treebank.rs"
 
-# English no-regression and throughput harness; not published.
 [[example]]
 name = "regress"
+path = "examples/eval/regress.rs"
 
-# Regenerates data/english.morph from tools/english/grammar.morph and ESDB.
+# Builders regenerate data/<lang>.morph; never edit those files by hand.
 [[example]]
 name = "build_english"
+path = "examples/build/english.rs"
 test = true
 
-# Regenerates data/turkish.morph from tools/turkish/grammar.morph and Zemberek.
 [[example]]
 name = "build_turkish"
+path = "examples/build/turkish.rs"
 
-# Regenerates data/french.morph from the Grammalecte lexicon.
 [[example]]
 name = "build_french"
+path = "examples/build/french.rs"
 
-# Regenerates data/spanish.morph from tools/spanish/closed.morph and RLA-ES.
 [[example]]
 name = "build_spanish"
+path = "examples/build/spanish.rs"
 
-# Regenerates data/korean.morph from tools/korean/grammar.morph and mecab-ko-dic.
 [[example]]
 name = "build_korean"
+path = "examples/build/korean.rs"
 
 [[test]]
 name = "api"

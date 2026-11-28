@@ -56,12 +56,12 @@ Underlying-form harmony and exception learning are **not** separate modes or add
 
 ```mermaid
 flowchart LR
-  G[tools/english/grammar.morph<br/>hand-written rules] --> B[examples/build_english.rs]
+  G[tools/english/grammar.morph<br/>hand-written rules] --> B[examples/build/english.rs]
   E[ESDB word list<br/>downloaded] --> B
   B --> D[data/english.morph<br/>generated, bundled]
 ```
 
-`examples/build_english.rs` fits the two together:
+`examples/build/english.rs` fits the two together:
 
 1. Each lemma gets the class and spelling-rule flag that reproduce its ESDB inflections. The lexer itself checks every candidate: `stop` → `@double`, `panic` → `@ck`, `knife` → `@ves`.
 2. Forms no class reproduces are listed whole (*went*, *mice*, *better*): 1,627 of them, every accepted alternative included (*proved* and *proven*).
@@ -105,7 +105,7 @@ src/
   bin/morph-fst.rs      the command-line tool
 data/                   bundled .morph grammars (generated), their licences, Turkish sample corpus
 tools/<lang>/           the hand-written half of each grammar (English, Turkish, Spanish, Korean)
-examples/               build_<lang> (regenerates each bundled language), heldout and treebank
+examples/               features/ (one example per feature), eval/ (heldout, treebank, regress), build/ (regenerates each bundled language)
                         (accuracy), regress (English speed and exact-output check),
                         quickstart, search, learn_exceptions
 tests/                  the test suite

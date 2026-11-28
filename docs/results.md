@@ -38,7 +38,7 @@ This scores word-form conflation, not retrieval: no queries or relevance judgmen
 
 ## Real text in the other bundled languages
 
-Each bundled grammar is built from a permissively licensed lexicon (see its `examples/build_<lang>.rs`) and scored with `analyze_text` on a UD test set it was not built from. Before is the earlier demo-sized grammar.
+Each bundled grammar is built from a permissively licensed lexicon (see its `examples/build/<lang>.rs`) and scored with `analyze_text` on a UD test set it was not built from. Before is the earlier demo-sized grammar.
 
 | Language | Lexicon (licence) | UD test set | Words | Part of speech | Lemma |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ The right features appear among the readings for 98.9% (Turkish), 97.7% (Spanish
 
 ### Across 18 languages
 
-Same protocol for every language (`cargo run --release --example heldout -- <tsv>...`: 4,000 evenly spaced lemmas, every tenth held out, a grammar built from the rest, each held-out form read in hybrid mode). Right means the top reading has the form's lemma and exact features; the last column counts a hit anywhere in the readings. All 18 run in about 40 s. `--baseline examples/heldout.baseline` prints each change against these numbers and fails on any drop.
+Same protocol for every language (`cargo run --release --example heldout -- <tsv>...`: 4,000 evenly spaced lemmas, every tenth held out, a grammar built from the rest, each held-out form read in hybrid mode). Right means the top reading has the form's lemma and exact features; the last column counts a hit anywhere in the readings. All 18 run in about 40 s. `--baseline examples/eval/heldout.baseline` prints each change against these numbers and fails on any drop.
 
 | Language | Top: features | Top: lemma + features | Any reading |
 |---|---|---|---|

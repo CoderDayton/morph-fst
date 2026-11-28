@@ -12,7 +12,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
     let dir = args.next().ok_or("usage: regress <outdir> [reps]")?;
     let reps: usize = args.next().map(|s| s.parse()).transpose()?.unwrap_or(11).max(1);
-    let src = include_str!("../data/english.morph");
+    let src = include_str!("../../data/english.morph");
     let corpus_path = format!("{dir}/corpus.txt");
     let words: Vec<String> = match std::fs::read_to_string(&corpus_path) {
         Ok(t) => t.lines().map(String::from).collect(),

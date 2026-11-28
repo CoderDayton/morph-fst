@@ -3,7 +3,7 @@
 ! ---------------------------------------------------------------------
 !  Function words and context rules. The open classes (nouns,
 !  adjectives, verbs) are generated from the RLA-ES Hunspell dictionary
-!  by examples/build_spanish.rs at the GENERATED marker below.
+!  by examples/build/spanish.rs at the GENERATED marker below.
 !  Regenerate data/spanish.morph after editing this file.
 ! =====================================================================
 

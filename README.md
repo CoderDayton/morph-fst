@@ -81,6 +81,8 @@ for word in lx.analyze_text("They visited Blorfing yesterday") {
 | Search: rank documents by shared lemmas (BM25) | `lx.index(docs).search(query)` |
 | Save and reload | `lx.save(path)`, `Lexer::load(path)` |
 
+Every feature has a runnable example (`cargo run --release --example words`, `split`, `search`, `new_language`, …), listed in [examples/README.md](examples/README.md).
+
 From the command line (see [Install](#install)):
 
 ```sh

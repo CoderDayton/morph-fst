@@ -5,7 +5,7 @@
 !  form, and a few function words. The lexicon (nouns, verbs,
 !  adjectives, other words, irregular forms) and mecab's lists of
 !  particles and endings are generated from mecab-ko-dic (Apache-2.0) by
-!  examples/build_korean.rs at the GENERATED marker below. Regenerate
+!  examples/build/korean.rs at the GENERATED marker below. Regenerate
 !  data/korean.morph after editing this file.
 !
 !  OPTION hangul_jamo: syllables (spec and input) are decomposed into
