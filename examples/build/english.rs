@@ -561,12 +561,20 @@ const HEADER: &str = "\
 
 ";
 
+/// ESDB adverbs that are archaic and spelled like a common inflection, so
+/// listing them would outrank it ("must needs" over need + 3SG).
+const ARCHAIC_ADVERBS: [&str; 1] = ["needs"];
+
 /// The full spec: `grammar` with the lexicon fitted from ESDB text.
 fn build(grammar: &str, esdb: &str, max_size: u32) -> morph_fst::Result<String> {
     let function = closed_words(grammar, &["DET", "PRON"]);
     let closed = closed_words(grammar, &[]);
     let mut words = parse(esdb, max_size);
-    words.retain(|w| w.lemma != "be" && !function.contains(&w.lemma) && !(w.pos == Pos::Adv && closed.contains(&w.lemma)));
+    words.retain(|w| {
+        w.lemma != "be"
+            && !function.contains(&w.lemma)
+            && !(w.pos == Pos::Adv && (closed.contains(&w.lemma) || ARCHAIC_ADVERBS.contains(&w.lemma.as_str())))
+    });
 
     let mut probe = Lexicon::default();
     for w in &words {
@@ -690,6 +698,10 @@ mod tests {
 35 [12dicts]: sheep <n>: sheep
 
 35 [12dicts]: prove <v>: proved, (proved | .: proven), proving, proves
+
+35 [12dicts]: need <v>: needed, needing, needs
+
+40 [3esl]: needs <av>
 ";
 
     fn spec() -> String {
@@ -762,6 +774,14 @@ mod tests {
         for w in ["happiness", "movement", "quickly", "untie"] {
             assert!(!s.lines().any(|l| l.split_whitespace().next() == Some(w)), "{w} listed");
         }
+    }
+
+    #[test]
+    fn archaic_adverbs_do_not_shadow_an_inflection() {
+        let s = spec();
+        assert!(!has(&s, "needs ADV # ;"), "needs listed as an adverb");
+        let lx = morph_fst::Lexer::compile(&s).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(lx.analyze("needs").tokens(), ["need<V>", "s<3SG>"]);
     }
 
     #[test]
