@@ -200,8 +200,9 @@ canonical tuple per spelling, the lexer's top-ranked reading, so the other readi
 The model must then learn to write that reading under the canonical tuple.
 Accuracy is unaffected, but some meaning is lost. Scoring every reading
 instead would grow exponentially with the number of ambiguous words in a
-sentence. Keep canonical tuples, and measure how often English text hits a
-cross-lemma ambiguity.
+sentence. Keep canonical tuples. On the session corpus, 3.8% of word tokens
+have a second reading under a different base word (see
+[Measured so far](#measured-so-far)).
 
 ## Editability
 
@@ -300,6 +301,30 @@ after it. Every tokenizer decodes the held-out text back exactly.
 The encoder side is reproducible with
 `cargo run --release --example encoder -- corpus.txt`, which uses the same split.
 
+### Ambiguity rate
+
+On the same split, every word token in the held-out 30 MB (3.78M tokens, 6,454
+distinct forms) was checked against all the readings the English lexer gives
+its spelling:
+
+| Word tokens | Share | Forms |
+|---|---:|---:|
+| Unambiguous | 76.7% | |
+| Same lemma, other inflection only ("walked": past or participle) | 9.3% | 1,189 |
+| A reading with another lemma, any kind | 14.0% | 1,770 |
+| …of which two different base words, one stem each | **3.8%** | 368 |
+
+- Most of the 14.0% is the same word segmented another way (`user` as
+  `use + er`, `report` as `re + port`). No meaning is lost there.
+- The 3.8% is the real cost of canonical tuples. Most of it is a verb form
+  beside a listed word: `running` (run + PROG or the adjective), `left`,
+  `found`, `fixed`, `building`, `setting`. The rest are cases like `are` (be or
+  the unit), `does` (do or doe + PL), and `should`/`would` beside
+  shall/will + PAST.
+- A few canonical readings come from the lexer's ranking and look wrong:
+  `needs` keeps lemma `needs` rather than need + 3SG, and `works` keeps
+  work + PL rather than 3SG.
+
 ## Plan
 
 Each step has a gate. Failing a gate stops the project or changes the design.
@@ -315,8 +340,8 @@ Each step has a gate. Failing a gate stops the project or changes the design.
 
    **Partly done** ([Measured so far](#measured-so-far)). Slots per byte is
    0.222, below every BPE measured (0.243 for o200k, 0.254 for a same-text
-   BPE-32k). Fallback pieces are 39.8% of tokens: under half, but large. The
-   ambiguity rate is still to be measured.
+   BPE-32k). Fallback pieces are 39.8% of tokens: under half, but large.
+   Cross-lemma ambiguous spellings are 3.8% of word tokens.
 
 2. **Generation mode in morph-fst.** Build-time listing of the surface forms
    for each lemma and tag set (needs API approval). Then compile the table for
@@ -360,7 +385,7 @@ availability on this machine has not been checked.
   stably than one softmax. Mitigations are tied embeddings and a shared hidden
   state.
 - **Ambiguity cost.** Canonical tuples hide one reading of words like
-  "leaves". Step 1 measures how often this happens.
+  "leaves". Measured at 3.8% of word tokens on the session corpus.
 
 **Prior work:**
 
