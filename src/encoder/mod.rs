@@ -19,6 +19,13 @@ pub const CLITICS: [&str; 14] = [
 
 pub const MAX_VARIANTS: usize = 8;
 
+/// Sightings in training before a punctuation run becomes a unit: one
+/// sighting is no evidence.
+pub const MIN_COUNT: u64 = 2;
+
+/// Punctuation runs kept as units; `Unit::Punct` indexes them with a `u8`.
+pub const MAX_PUNCT: usize = 255;
+
 pub const MAX_UNITS: usize = 200_000;
 
 pub const MEMO: usize = 1 << 16;
@@ -31,6 +38,7 @@ pub enum Unit {
     Clitic(u8),
     Digits { value: u16, len: u8 },
     Spaces(u8),
+    Punct(u8),
     Piece(u32),
 }
 
@@ -49,6 +57,8 @@ pub struct Encoder {
     inflections: Vec<String>,
     forms: HashMap<String, Form>,
     spell: HashMap<Form, String>,
+    punct: Vec<String>,
+    punct_id: HashMap<String, u8>,
     pieces: Pieces,
 }
 
@@ -118,8 +128,37 @@ impl Encoder {
     pub fn from_text(lx: &Lexer, text: &str, max_lemmas: usize, merges: usize) -> Encoder {
         let words = slots(text).into_iter().filter(|s| s.kind == Kind::Word).map(|s| &text[s.span]);
         let mut enc = Encoder::build(lx, words, max_lemmas);
+        enc.learn_punct(text);
         enc.train_pieces(text, merges);
         enc
+    }
+
+    /// Keep the most frequent punctuation runs of `text` as units.
+    pub fn learn_punct(&mut self, text: &str) {
+        let slots = slots(text);
+        let mut counts: HashMap<&str, u64> = HashMap::new();
+        let mut i = 0;
+        while i < slots.len() {
+            if slots[i].kind != Kind::Punct {
+                i += 1;
+                continue;
+            }
+            let m = punct_end(&slots, i);
+            let run = &text[slots[i].span.start..slots[m - 1].span.end];
+            if run.len() <= MAX_PIECE {
+                *counts.entry(run).or_default() += 1;
+            }
+            i = m;
+        }
+        let mut ranked: Vec<(&str, u64)> = counts.into_iter().filter(|c| c.1 >= MIN_COUNT).collect();
+        ranked.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+        ranked.truncate(MAX_PUNCT);
+        self.punct = ranked.into_iter().map(|r| r.0.to_string()).collect();
+        self.punct_id = self.punct.iter().enumerate().map(|(k, p)| (p.clone(), k as u8)).collect();
+    }
+
+    pub fn punctuation(&self) -> &[String] {
+        &self.punct
     }
 
     pub fn train_pieces(&mut self, text: &str, merges: usize) {
@@ -189,6 +228,7 @@ impl Encoder {
                 }
                 Unit::Digits { .. } => return None,
                 Unit::Spaces(n) => out.extend(std::iter::repeat_n(b' ', usize::from(n))),
+                Unit::Punct(k) => out.extend_from_slice(self.punct.get(usize::from(k))?.as_bytes()),
                 Unit::Piece(id) => out.extend_from_slice(self.pieces.piece(id)?),
             }
         }
@@ -208,6 +248,16 @@ impl Encoder {
                 if !glued {
                     digits(text, &slots[i..r], &mut out);
                     i = r;
+                    continue;
+                }
+            }
+            if s.kind == Kind::Punct {
+                let m = punct_end(&slots, i);
+                let free = !slots.get(m).is_some_and(|n| self.joins(text, &slots[m - 1], n));
+                let run = &text[s.span.start..slots[m - 1].span.end];
+                if let Some(&k) = self.punct_id.get(run).filter(|_| free) {
+                    out.push(Step::Done(Token { space: s.space, case: Case::Lower, unit: Unit::Punct(k) }));
+                    i = m;
                     continue;
                 }
             }
@@ -269,6 +319,14 @@ fn push_pieces(ids: &[u32], space: Space, out: &mut Vec<Token>) {
         let space = if k == 0 { space } else { Space::None };
         out.push(Token { space, case: Case::Lower, unit: Unit::Piece(id) });
     }
+}
+
+fn punct_end(slots: &[Slot], i: usize) -> usize {
+    let mut j = i + 1;
+    while j < slots.len() && slots[j].kind == Kind::Punct && slots[j].space == Space::None {
+        j += 1;
+    }
+    j
 }
 
 fn digit_end(slots: &[Slot], i: usize) -> usize {
@@ -422,6 +480,20 @@ mod tests {
     }
 
     #[test]
+    fn punctuation_runs_are_units() {
+        let Some(e) = encoder() else { return };
+        let units = |s: &str| -> Vec<Unit> { e.encode(s).iter().map(|t| t.unit).collect() };
+        assert!(matches!(units("dogs.")[..], [Unit::Word { .. }, Unit::Punct(_)]), "{:?}", units("dogs."));
+        assert!(matches!(units("::")[..], [Unit::Punct(_)]));
+        assert!(units("dogs, home").iter().any(|u| matches!(u, Unit::Punct(_))));
+        assert!(units("^~^").iter().all(|u| matches!(u, Unit::Piece(_))), "unseen run");
+        assert!(units("/home/dogs").iter().all(|u| matches!(u, Unit::Piece(_))), "code stays a piece run");
+        for s in ["dogs.", "(the dogs)", "a -> b", "^~^", "x::y", "dogs.\n\n", ".."] {
+            assert_eq!(e.decode(&e.encode(s)).as_deref(), Some(s));
+        }
+    }
+
+    #[test]
     fn pieces_never_cross_a_space() {
         let Some(e) = encoder() else { return };
         let t = e.encode("blorfing blorfing");
@@ -482,5 +554,7 @@ mod tests {
         assert_eq!(e.decode(&[half]), None);
         let none = Token { space: Space::None, case: Case::Lower, unit: Unit::Piece(u32::MAX) };
         assert_eq!(e.decode(&[none]), None);
+        let punct = Token { space: Space::None, case: Case::Lower, unit: Unit::Punct(u8::MAX) };
+        assert_eq!(e.decode(&[punct]), None);
     }
 }

@@ -50,15 +50,15 @@ Each slot is a tuple of factors:
 |---|---|---|---|
 | Space | whitespace before the token: none, space, newline, blank line, tab | space | 5 |
 | Case | lower, Title, UPPER | Title | 3 |
-| Kind | word, clitic, digit group, space run, fallback piece | word | 5 |
+| Kind | word, clitic, digit group, punctuation run, space run, fallback piece | word | 6 |
 | Lemma | base word | refurbish | `max_lemmas` (~50k) |
 | Inflection | a combination of PL, 3SG, PAST, PTCP, PROG, CMP, SUP, POSS | PAST | as found in the corpus |
 | Variant | which spelling when there are several (dreamed/dreamt, color/colour), most frequent first | 0 | up to 8 |
 | Fallback | byte-level subword piece | — | 256 + merges (~8k) |
 
 Lemma, inflection and variant belong to word tokens. The other kinds carry
-their own value: a clitic's index, a digit group's value and length, a space
-run's length, or a piece ID.
+their own value: a clitic's index, a digit group's value and length, a
+punctuation run's index, a space run's length, or a piece ID.
 
 The model's input for a slot is the sum of its factor embeddings.
 
@@ -71,9 +71,11 @@ Lexical rules that go beyond morphemes:
   becomes it + 's.
 - camelCase splits into words with no space between them: "fooBar" becomes
   foo + Bar, "HTTPServer" becomes HTTP + Server, "iPhone" becomes i + Phone.
-- Punctuation, unknown words and anything still in mixed case go to fallback.
-  A fallback run continues through punctuation and unknown words attached with
-  no space, and through a known word only right after a code joiner
+- A punctuation run (`.`, `,`, `**`, `::`, `->`) is one unit, chosen from the
+  up to 255 runs seen at least twice in training. A run outside that list, or
+  one attached to a word that continues a fallback run, is spelled by pieces.
+- Unknown words and anything still in mixed case go to fallback. A fallback
+  run continues through punctuation and unknown words attached with no space, and through a known word only right after a code joiner
   (`/ \ . _ : @ # $ % = ~`). So "::" is one run, and paths and snake_case
   identifiers ("serde_json::to_string") are piece runs, while prose such as
   "(the" and "well-known" keeps its table words.
@@ -114,8 +116,8 @@ This is the chain rule, so it can express any joint distribution over slots.
 - Space and case come first because they depend on context, not on the word.
   After a period a capital is likely before the word is chosen, as with BPE's
   " The".
-- Kind routes the rest: a word, a clitic, a digit group, a space run or a
-  fallback piece.
+- Kind routes the rest: a word, a clitic, a digit group, a punctuation run,
+  a space run or a fallback piece.
 - Lemma is the one large choice. Its ~50k-way head costs the same as BPE's
   50k vocabulary, and its weights can be tied to the lemma input embedding.
 - Inflection and variant are small heads conditioned on the lemma.
@@ -293,8 +295,15 @@ after it. Every tokenizer decodes the held-out text back exactly.
 - Speeds are single-threaded, from one run each; tiktoken is 0.14.0 with
   `encode_ordinary`. The same-text BPE speeds are left out: encoding 30 MB as
   one string is not representative of that library.
-- The encoder's tokens are 56.8% words, 39.8% fallback pieces, 2.5% digit
-  groups and 0.7% clitics.
+- The encoder's tokens are 56.8% words, 18.6% punctuation runs, 21.3%
+  fallback pieces, 2.5% digit groups and 0.7% clitics. Most of the remaining
+  fallback is code: identifiers, paths, URLs and hex ids (16.6% of tokens).
+  Words the grammar only guesses (`Claude`, `API`) are 1.9%, and words it
+  knows but the 10 MB never showed are 1.3%.
+- Entering frequent unknown words as whole lemmas would cut fallback to
+  16.5%, but it lengthens sequences to 0.226 tokens per byte: it breaks up
+  piece runs such as `` `mcp__semantic-cache-mcp` ``. Limiting it to
+  capitalized words gives 19.7% at 0.223. Neither is built.
 - Tokens per byte measures sequence length only. Each encoder token carries
   several factors to predict, so it says nothing yet about bits per byte.
 
@@ -338,10 +347,10 @@ Each step has a gate. Failing a gate stops the project or changes the design.
    **Gate:** slots per byte is at or below BPE's, and table coverage is high
    enough that fallback does not dominate.
 
-   **Partly done** ([Measured so far](#measured-so-far)). Slots per byte is
-   0.222, below every BPE measured (0.243 for o200k, 0.254 for a same-text
-   BPE-32k). Fallback pieces are 39.8% of tokens: under half, but large.
-   Cross-lemma ambiguous spellings are 3.7% of word tokens.
+   **Done** ([Measured so far](#measured-so-far)). Slots per byte is 0.222,
+   below every BPE measured (0.243 for o200k, 0.254 for a same-text BPE-32k).
+   Fallback pieces are 21.3% of tokens, most of them code. Cross-lemma
+   ambiguous spellings are 3.7% of word tokens.
 
 2. **Generation mode in morph-fst.** Build-time listing of the surface forms
    for each lemma and tag set (needs API approval). Then compile the table for

@@ -27,8 +27,9 @@ fn measure(enc: &Encoder, held: &str, trained: usize, built: f64) {
     println!("built from {:.1} MB in {built:.1} s; measured on {mb:.1} MB held out", trained as f64 / 1e6);
     println!("    {:.3} tokens per byte, encode {:.1} MB/s", tokens.len() as f64 / held.len().max(1) as f64, mb / secs);
     println!(
-        "    tokens: {:.1}% words, {:.1}% clitics, {:.1}% digit groups, {:.1}% fallback pieces",
+        "    tokens: {:.1}% words, {:.1}% punctuation, {:.1}% clitics, {:.1}% digit groups, {:.1}% fallback pieces",
         share(|u| matches!(u, Unit::Word { .. })),
+        share(|u| matches!(u, Unit::Punct(_))),
         share(|u| matches!(u, Unit::Clitic(_))),
         share(|u| matches!(u, Unit::Digits { .. })),
         share(|u| matches!(u, Unit::Piece(_))),
@@ -69,6 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Unit::Clitic(k) => format!("clitic {}", morph_fst::encoder::CLITICS[usize::from(k)]),
             Unit::Digits { value, len } => format!("digits {value:0w$}", w = usize::from(len)),
             Unit::Spaces(n) => format!("{n} spaces"),
+            Unit::Punct(k) => format!("punct  {:?}", enc.punctuation()[usize::from(k)]),
             Unit::Piece(id) => format!("piece {:?}", String::from_utf8_lossy(enc.pieces().piece(id).unwrap_or_default())),
         };
         println!("    {:<9} {:<6} {what}", format!("{:?}", t.space), format!("{:?}", t.case));
