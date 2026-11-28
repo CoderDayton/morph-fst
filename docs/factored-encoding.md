@@ -1,6 +1,8 @@
 # Factored lexical encoding
 
-Status: proposal. Nothing here is built yet.
+Status: experimental. The encoder and decoder are built (`src/encoder/`,
+hidden from the API docs). The grammar-driven generation mode and the model
+comparison are not.
 
 ## Summary
 

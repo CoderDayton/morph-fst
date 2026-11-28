@@ -88,12 +88,31 @@ morph-fst tokenize --spec english "unhappiness blorfing"
 morph-fst new rus -o russian.mcfu      # downloads UniMorph's Russian table and builds a lexer
 ```
 
+## Encoder (experimental)
+
+`morph_fst::encoder` turns text into tokens for a language model, as an alternative to BPE. Each word takes one token that carries its lemma, inflection, spelling variant, case and leading space as separate fields, so "walked", " Walk" and "WALKS" all share the lemma `walk`. Digits, contractions and punctuation get their own tokens, and words outside the table fall back to subword pieces. Decoding is lossless.
+
+```rust
+use morph_fst::{encoder::Encoder, Lexer};
+
+let lx = Lexer::bundled("english")?;
+let corpus = std::fs::read_to_string("corpus.txt")?;
+
+// Up to 50k lemmas from the corpus, plus 8k merges for the fallback pieces.
+let enc = Encoder::from_text(&lx, &corpus, 50_000, 8_000);
+let tokens = enc.encode("They walked home.");
+assert_eq!(enc.decode(&tokens).as_deref(), Some("They walked home."));
+```
+
+The module is hidden from the API docs and may change. The design and its plan for testing the encoder against BPE are in [Factored lexical encoding](docs/factored-encoding.md).
+
 ## Docs
 
 - [How it works](docs/how-it-works.md): the idea, the two modes, where the code lives, limitations.
 - [Guide](docs/guide.md): the API, tokenizer, search, building a language, command line, bundled languages.
 - [The grammar language](docs/grammar.md): writing a `.morph` file.
 - [Results](docs/results.md): accuracy on real English and 18 languages, speed, how it is tested.
+- [Factored lexical encoding](docs/factored-encoding.md): the experimental encoder for language models.
 - [Changelog](CHANGELOG.md)
 
 ## License
